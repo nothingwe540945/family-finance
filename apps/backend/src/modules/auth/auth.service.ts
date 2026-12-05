@@ -13,7 +13,7 @@ import { Prisma } from '../../generated/prisma/client.js';
 import { LoginDto } from '../../common/dto/login.dto.js';
 import { JwtService } from '@nestjs/jwt';
 import { RegisterByInvitationDto } from '../../common/dto/register-by-invitation.dto.js';
-import { createHash } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 
 @Injectable()
 export class AuthService {
@@ -198,6 +198,112 @@ export class AuthService {
       role: familyMember.role,
     });
 
-    return { accessToken: jwtToken, tokenType: 'Bearer' };
+    const token = randomBytes(32).toString('hex');
+
+    const tokenHash = createHash('sha256').update(token).digest('hex');
+
+    await this.prisma.refreshToken.create({
+      data: {
+        userId: user.id,
+        tokenHash: tokenHash,
+        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      },
+    });
+
+    return {
+      accessToken: jwtToken,
+      tokenType: 'Bearer',
+      refreshToken: token,
+    };
+  }
+
+  async refresh(token: string) {
+    const tokenHash = createHash('sha256').update(token).digest('hex');
+
+    const refreshToken = await this.prisma.refreshToken.findUnique({
+      where: {
+        tokenHash,
+      },
+    });
+
+    if (!refreshToken) {
+      throw new UnauthorizedException('Недействительный токен');
+    }
+
+    if (refreshToken.expiresAt.getTime() <= Date.now()) {
+      throw new UnauthorizedException('Токен истёк');
+    }
+
+    if (refreshToken.revokedAt !== null) {
+      throw new UnauthorizedException('Токен отозван');
+    }
+
+    const user = await this.prisma.user.findUnique({
+      where: {
+        id: refreshToken.userId,
+      },
+      select: {
+        email: true,
+      },
+    });
+
+    if (!user) {
+      throw new UnauthorizedException('Пользователь не найден');
+    }
+
+    const familyMember = await this.prisma.familyMember.findUnique({
+      where: {
+        userId: refreshToken.userId,
+      },
+    });
+
+    if (!familyMember) {
+      throw new UnauthorizedException('Семья не найдена');
+    }
+
+    const payload = {
+      sub: refreshToken.userId,
+      email: user.email,
+      familyId: familyMember.familyId,
+      role: familyMember.role,
+    };
+
+    const newToken = randomBytes(32).toString('hex');
+    const newTokenHash = createHash('sha256').update(newToken).digest('hex');
+
+    await this.prisma.$transaction(async (tx) => {
+      const revoked = await tx.refreshToken.updateMany({
+        where: {
+          id: refreshToken.id,
+          revokedAt: null,
+          expiresAt: {
+            gt: new Date(),
+          },
+        },
+        data: {
+          revokedAt: new Date(),
+        },
+      });
+
+      if (revoked.count !== 1) {
+        throw new UnauthorizedException('Токен уже использован или истёк');
+      }
+
+      await tx.refreshToken.create({
+        data: {
+          userId: refreshToken.userId,
+          tokenHash: newTokenHash,
+          expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+        },
+      });
+    });
+
+    const accessToken = await this.jwt.signAsync(payload);
+
+    return {
+      accessToken,
+      tokenType: 'Bearer',
+      refreshToken: newToken,
+    };
   }
 }
