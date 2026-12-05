@@ -1,0 +1,613 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// ENUMS
+// ============================================================
+
+enum FamilyRole {
+  ADMIN
+  MEMBER
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+enum AccountType {
+  BANK_CARD
+  CASH
+  SAVINGS
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+  TRANSFER
+}
+
+enum PaymentFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum PaymentStatus {
+  UPCOMING
+  PARTIALLY_PAID
+  PAID
+  SKIPPED
+  CANCELLED
+}
+
+enum ReservationEventType {
+  RESERVE
+  RELEASE
+  CONSUME
+}
+
+enum SavingsGoalStatus {
+  ACTIVE
+  COMPLETED
+  PAUSED
+  CANCELLED
+}
+
+enum SavingsEntryType {
+  ALLOCATION
+  RELEASE
+}
+
+enum IdempotencyStatus {
+  PROCESSING
+  COMPLETED
+}
+
+enum CategoryType {
+  INCOME
+  EXPENSE
+}
+
+// ============================================================
+// USERS AND FAMILY
+// ============================================================
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique @db.VarChar(255)
+  passwordHash String   @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  familyMembership FamilyMember?
+
+  createdFamilies Family[] @relation("FamilyCreator")
+
+  invitationsSent     FamilyInvitation[] @relation("InvitationSender")
+  invitationsAccepted FamilyInvitation[] @relation("InvitationAcceptor")
+
+  refreshTokens      RefreshToken[]
+  passwordResetTokens PasswordResetToken[]
+
+  transactionsCreated Transaction[] @relation("TransactionCreator")
+  transactionsVoided  Transaction[] @relation("TransactionVoider")
+
+  accountsCreated Account[] @relation("AccountCreator")
+
+  savingsEntriesCreated SavingsEntry[] @relation("SavingsEntryCreator")
+
+  auditLogs AuditLog[]
+
+  idempotencyRecords IdempotencyRecord[]
+}
+
+model Family {
+  id   String @id @default(uuid()) @db.Uuid
+  name String @db.VarChar(100)
+
+  // Часовой пояс семьи.
+  timezone String @db.VarChar(100)
+
+  createdByUserId String @db.Uuid
+  createdByUser   User   @relation("FamilyCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  members     FamilyMember[]
+  invitations FamilyInvitation[]
+
+  accounts     Account[]
+  categories   Category[]
+  transactions Transaction[]
+
+  paymentTemplates PaymentTemplate[]
+  payments         Payment[]
+
+  reservationEvents ReservationEvent[]
+
+  budgets Budget[]
+
+  savingsGoals   SavingsGoal[]
+  savingsEntries SavingsEntry[]
+
+  auditLogs AuditLog[]
+}
+
+model FamilyMember {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  userId String @unique @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  role FamilyRole @default(MEMBER)
+
+  joinedAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([familyId, role])
+}
+
+model FamilyInvitation {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  email     String @db.VarChar(255)
+  tokenHash String @unique @db.VarChar(255)
+
+  status InvitationStatus @default(PENDING)
+
+  invitedByUserId String @db.Uuid
+  invitedBy       User   @relation("InvitationSender", fields: [invitedByUserId], references: [id], onDelete: Restrict)
+
+  acceptedByUserId String? @db.Uuid
+  acceptedBy       User?   @relation("InvitationAcceptor", fields: [acceptedByUserId], references: [id], onDelete: SetNull)
+
+  expiresAt  DateTime  @db.Timestamptz(3)
+  acceptedAt DateTime? @db.Timestamptz(3)
+  revokedAt  DateTime? @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([familyId, status])
+  @@index([email])
+}
+
+// ============================================================
+// AUTHENTICATION AND SECURITY
+// ============================================================
+
+model RefreshToken {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  tokenHash String @unique @db.VarChar(255)
+
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, expiresAt])
+}
+
+model PasswordResetToken {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  tokenHash String @unique @db.VarChar(255)
+
+  expiresAt DateTime  @db.Timestamptz(3)
+  usedAt    DateTime? @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, expiresAt])
+}
+
+model IdempotencyRecord {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  key         String @db.VarChar(255)
+  requestHash String @db.VarChar(255)
+
+  status IdempotencyStatus @default(PROCESSING)
+
+  responseStatus Int?
+  responseBody   Json?
+
+  completedAt DateTime? @db.Timestamptz(3)
+  expiresAt   DateTime  @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([userId, key])
+  @@index([expiresAt])
+}
+
+// ============================================================
+// ACCOUNTS
+// ============================================================
+
+model Account {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  name     String      @db.VarChar(100)
+  type     AccountType
+  currency String      @default("RUB") @db.VarChar(3)
+
+  isActive Boolean @default(true)
+
+  createdByUserId String @db.Uuid
+  createdBy       User   @relation("AccountCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  openingBalance AccountOpeningBalance?
+
+  outgoingTransactions Transaction[] @relation("TransactionSourceAccount")
+  incomingTransfers    Transaction[] @relation("TransactionDestinationAccount")
+
+  @@index([familyId, isActive])
+}
+
+model AccountOpeningBalance {
+  id String @id @default(uuid()) @db.Uuid
+
+  accountId String  @unique @db.Uuid
+  account   Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  amount     Decimal  @db.Decimal(14, 2)
+  effectiveAt DateTime @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
+// ============================================================
+// CATEGORIES
+// ============================================================
+
+model Category {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  name String @db.VarChar(100)
+
+  // INCOME или EXPENSE. Переводы не используют категории.
+  type CategoryType
+
+  color String? @db.VarChar(20)
+  icon  String? @db.VarChar(50)
+
+  isActive Boolean @default(true)
+
+  transactions Transaction[]
+  budgetLimits BudgetCategoryLimit[]
+  payments Payment[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([familyId, name, type])
+  @@index([familyId, isActive])
+}
+
+// ============================================================
+// TRANSACTIONS
+// ============================================================
+
+model Transaction {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  type TransactionType
+
+  // Для дохода и расхода — счёт операции.
+  // Для перевода — счёт, с которого переводят деньги.
+  accountId String  @db.Uuid
+  account   Account @relation("TransactionSourceAccount", fields: [accountId], references: [id], onDelete: Restrict)
+
+  // Заполняется только для перевода между счетами.
+  destinationAccountId String?  @db.Uuid
+  destinationAccount   Account? @relation("TransactionDestinationAccount", fields: [destinationAccountId], references: [id], onDelete: Restrict)
+
+  categoryId String?   @db.Uuid
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  amount      Decimal  @db.Decimal(14, 2)
+  description String?  @db.VarChar(500)
+  occurredAt  DateTime @db.Timestamptz(3)
+
+  createdByUserId String @db.Uuid
+  createdBy       User   @relation("TransactionCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  // Мягкая отмена вместо физического удаления.
+  voidedAt DateTime? @db.Timestamptz(3)
+
+  voidedByUserId String? @db.Uuid
+  voidedBy       User?   @relation("TransactionVoider", fields: [voidedByUserId], references: [id], onDelete: SetNull)
+
+  voidReason String? @db.VarChar(500)
+
+  paymentPart PaymentPart?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([familyId, occurredAt])
+  @@index([accountId, occurredAt])
+  @@index([categoryId])
+}
+
+// ============================================================
+// PAYMENT TEMPLATES
+// ============================================================
+
+model PaymentTemplate {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  name String @db.VarChar(150)
+
+  amount Decimal @db.Decimal(14, 2)
+
+  frequency PaymentFrequency
+  interval  Int              @default(1)
+
+  startDate DateTime  @db.Date
+  endDate   DateTime? @db.Date
+
+  // Дополнительные параметры повторения.
+  // dayOfWeek: 1–7, dayOfMonth: 1–31, monthOfYear: 1–12.
+  dayOfWeek   Int?
+  dayOfMonth  Int?
+  monthOfYear Int?
+
+  nextDueDate DateTime @db.Date
+
+  isActive Boolean @default(true)
+
+  payments Payment[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([familyId, isActive])
+  @@index([nextDueDate, isActive])
+}
+
+// ============================================================
+// PAYMENTS AND PAYMENT PARTS
+// ============================================================
+
+model Payment {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  templateId String?         @db.Uuid
+  template   PaymentTemplate? @relation(fields: [templateId], references: [id], onDelete: Restrict)
+
+  name String @db.VarChar(150)
+
+  // Исходная дата не меняется при переносе платежа.
+  originalDueDate DateTime @db.Date
+
+  // Текущая дата оплаты может переноситься.
+  dueDate DateTime @db.Date
+
+  amount Decimal @db.Decimal(14, 2)
+
+  status PaymentStatus @default(UPCOMING)
+
+  parts PaymentPart[]
+
+  reservationEvents ReservationEvent[]
+
+  categoryId String?   @db.Uuid
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([templateId, dueDate])
+  @@index([familyId, dueDate, status])
+}
+
+model PaymentPart {
+  id String @id @default(uuid()) @db.Uuid
+
+  paymentId String  @db.Uuid
+  payment   Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  // Сумма части оплаты берётся из связанной Transaction.
+  transactionId String      @unique @db.Uuid
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+
+  reservationEvents ReservationEvent[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([paymentId])
+}
+
+// ============================================================
+// CASH FLOW RESERVATIONS
+// ============================================================
+
+model ReservationEvent {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  paymentId String  @db.Uuid
+  payment   Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  paymentPartId String?     @db.Uuid
+  paymentPart   PaymentPart? @relation(fields: [paymentPartId], references: [id], onDelete: Restrict)
+
+  type ReservationEventType
+
+  amount Decimal @db.Decimal(14, 2)
+
+  // Снимок бюджетного месяца, к которому относится событие.
+  budgetYear  Int
+  budgetMonth Int
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([familyId, budgetYear, budgetMonth])
+  @@index([paymentId, createdAt])
+  @@index([paymentPartId])
+}
+
+// ============================================================
+// BUDGETS
+// ============================================================
+
+model Budget {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  year  Int
+  month Int
+
+  categoryLimits BudgetCategoryLimit[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([familyId, year, month])
+}
+
+model BudgetCategoryLimit {
+  id String @id @default(uuid()) @db.Uuid
+
+  budgetId String @db.Uuid
+  budget   Budget @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+
+  categoryId String   @db.Uuid
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  limit Decimal @db.Decimal(14, 2)
+
+  @@unique([budgetId, categoryId])
+  @@index([categoryId])
+}
+
+// ============================================================
+// SAVINGS
+// ============================================================
+
+model SavingsGoal {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  name String @db.VarChar(150)
+
+  targetAmount Decimal @db.Decimal(14, 2)
+
+  // Приоритет распределения накоплений.
+  priority Int @default(1)
+
+  targetDate DateTime? @db.Date
+
+  status SavingsGoalStatus @default(ACTIVE)
+
+  entries SavingsEntry[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([familyId, status, priority])
+}
+
+model SavingsEntry {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String @db.Uuid
+  family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  goalId String?     @db.Uuid
+  goal   SavingsGoal? @relation(fields: [goalId], references: [id], onDelete: Restrict)
+
+  type SavingsEntryType
+
+  amount Decimal @db.Decimal(14, 2)
+
+  occurredAt DateTime @db.Timestamptz(3)
+
+  createdByUserId String @db.Uuid
+  createdBy       User   @relation("SavingsEntryCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([familyId, occurredAt])
+  @@index([goalId, occurredAt])
+}
+
+// ============================================================
+// AUDIT LOG
+// ============================================================
+
+model AuditLog {
+  id String @id @default(uuid()) @db.Uuid
+
+  familyId String? @db.Uuid
+  family   Family? @relation(fields: [familyId], references: [id], onDelete: SetNull)
+
+  actorUserId String? @db.Uuid
+  actor       User?   @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  action     String @db.VarChar(100)
+  entityType String @db.VarChar(100)
+  entityId   String? @db.VarChar(100)
+
+  // Дополнительные данные события без паролей и токенов.
+  metadata Json?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([familyId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([entityType, entityId])
+}

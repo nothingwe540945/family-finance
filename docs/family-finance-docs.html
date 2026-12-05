@@ -1,0 +1,2051 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Family Finance — Project Documentation</title>
+
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --sidebar: #111827;
+        --text: #202938;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --primary: #4169e1;
+        --primary-light: #edf2ff;
+        --green: #16845b;
+        --green-bg: #e8f7ef;
+        --orange: #a45b10;
+        --orange-bg: #fff4e5;
+        --purple: #7546bd;
+        --purple-bg: #f2ecff;
+        --code-bg: #172033;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 30px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.65;
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 28px 20px;
+        background: var(--sidebar);
+        color: #fff;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 35px;
+      }
+
+      .brand-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: #4169e1;
+        font-size: 21px;
+      }
+
+      .brand-name {
+        font-size: 16px;
+        font-weight: 750;
+      }
+      .brand-caption {
+        color: #94a3b8;
+        font-size: 11px;
+      }
+
+      .nav-title {
+        margin: 25px 0 10px;
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+
+      .nav-link {
+        display: block;
+        padding: 9px 12px;
+        margin: 3px 0;
+        border-radius: 7px;
+        color: #cbd5e1;
+        font-size: 13px;
+        transition: 0.2s;
+      }
+
+      .nav-link:hover {
+        background: #263248;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .nav-link.active {
+        background: #263d75;
+        color: #fff;
+      }
+
+      .sidebar-footer {
+        margin-top: 35px;
+        padding-top: 18px;
+        border-top: 1px solid #293447;
+        color: #64748b;
+        font-size: 11px;
+      }
+
+      main {
+        width: 100%;
+        max-width: 1150px;
+        padding: 55px 65px 90px;
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 42px;
+        margin-bottom: 40px;
+        border-radius: 18px;
+        background: linear-gradient(130deg, #172b50, #3156a4);
+        color: white;
+      }
+
+      .hero-label {
+        color: #b8caff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 12px 0;
+        font-size: clamp(32px, 5vw, 46px);
+        line-height: 1.15;
+      }
+
+      .hero p {
+        max-width: 650px;
+        color: #d7e2ff;
+        font-size: 15px;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 25px;
+      }
+
+      .hero-meta span {
+        padding: 6px 12px;
+        border: 1px solid #ffffff35;
+        border-radius: 30px;
+        color: #e4ecff;
+        font-size: 11px;
+      }
+
+      section {
+        margin-bottom: 55px;
+      }
+
+      .section-number {
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 1px;
+      }
+
+      h2 {
+        margin: 4px 0 20px;
+        font-size: 27px;
+        line-height: 1.3;
+      }
+      h3 {
+        margin: 28px 0 12px;
+        font-size: 18px;
+      }
+      h4 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      p {
+        margin: 8px 0 15px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 20px 0;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card {
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      .card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .card-icon {
+        margin-bottom: 10px;
+        font-size: 23px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .badge-mvp {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .badge-planned {
+        background: var(--orange-bg);
+        color: var(--orange);
+      }
+      .badge-idea {
+        background: var(--purple-bg);
+        color: var(--purple);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin: 20px 0;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: white;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 12px 15px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      ul,
+      ol {
+        padding-left: 22px;
+      }
+      li {
+        margin: 6px 0;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 22px;
+        border-radius: 12px;
+        background: var(--code-bg);
+        color: #dbeafe;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      code {
+        padding: 2px 5px;
+        border-radius: 4px;
+        background: #e9eef8;
+        color: #3156a4;
+        font-family: Consolas, monospace;
+        font-size: 0.9em;
+      }
+
+      pre code {
+        padding: 0;
+        background: none;
+        color: inherit;
+      }
+
+      .callout {
+        padding: 18px 20px;
+        margin: 20px 0;
+        border-left: 4px solid var(--primary);
+        border-radius: 0 9px 9px 0;
+        background: var(--primary-light);
+      }
+
+      .callout strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+      .callout p {
+        margin: 0;
+        color: #475569;
+        font-size: 13px;
+      }
+
+      .callout.warning {
+        border-color: #e59b35;
+        background: var(--orange-bg);
+      }
+
+      .finance-example {
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: white;
+      }
+
+      .finance-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      .finance-row:last-child {
+        border-bottom: none;
+      }
+
+      .finance-total {
+        color: var(--green);
+        font-size: 22px;
+        font-weight: 750;
+      }
+
+      .footer {
+        padding-top: 25px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: relative;
+          height: auto;
+        }
+        .sidebar nav {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 3px;
+        }
+        .nav-title {
+          grid-column: 1 / -1;
+        }
+        .sidebar-footer {
+          display: none;
+        }
+        main {
+          padding: 35px 25px 60px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .grid,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 28px 22px;
+        }
+        .hero h1 {
+          font-size: 32px;
+        }
+        main {
+          padding: 25px 16px 45px;
+        }
+        .sidebar nav {
+          grid-template-columns: 1fr;
+        }
+        h2 {
+          font-size: 23px;
+        }
+      }
+
+      @media print {
+        .sidebar {
+          display: none;
+        }
+        .layout {
+          display: block;
+        }
+        main {
+          max-width: none;
+          padding: 0;
+        }
+        .hero {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        section {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- БОКОВАЯ НАВИГАЦИЯ -->
+
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">₽</div>
+          <div>
+            <div class="brand-name">Family Finance</div>
+            <div class="brand-caption">Project Documentation</div>
+          </div>
+        </div>
+
+        <nav>
+          <div class="nav-title">Общее</div>
+          <a class="nav-link active" href="#overview">Обзор проекта</a>
+          <a class="nav-link" href="#principles">Принципы продукта</a>
+          <a class="nav-link" href="#stack">Технологический стек</a>
+
+          <div class="nav-title">Архитектура</div>
+          <a class="nav-link" href="#structure">Структура проекта</a>
+          <a class="nav-link" href="#backend">Backend</a>
+          <a class="nav-link" href="#frontend">Frontend</a>
+          <a class="nav-link" href="#database">База данных</a>
+
+          <div class="nav-title">Функциональность</div>
+          <a class="nav-link" href="#users">Пользователи</a>
+          <a class="nav-link" href="#accounts">Счета</a>
+          <a class="nav-link" href="#transactions">Операции</a>
+          <a class="nav-link" href="#categories">Категории</a>
+          <a class="nav-link" href="#payments">Payment Planner</a>
+          <a class="nav-link" href="#cashflow">Cash Flow Planner</a>
+          <a class="nav-link" href="#budget">Бюджет</a>
+          <a class="nav-link" href="#savings">Накопления</a>
+          <a class="nav-link" href="#analytics">Аналитика</a>
+
+          <div class="nav-title">Разработка</div>
+          <a class="nav-link" href="#admin">Администрирование</a>
+          <a class="nav-link" href="#scope">MVP и идеи</a>
+          <a class="nav-link" href="#infrastructure">Инфраструктура</a>
+          <a class="nav-link" href="#todo">Открытые вопросы</a>
+          <a class="nav-link" href="#roadmap">План разработки</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          Версия документа 1.1<br />
+          1 декабря 2026
+        </div>
+      </aside>
+
+      <!-- ОСНОВНОЙ КОНТЕНТ -->
+
+      <main>
+        <header class="hero" id="overview">
+          <div class="hero-label">Project Specification · 2026</div>
+          <h1>Family Finance</h1>
+          <p>
+            Семейный финансовый менеджер для учёта, планирования и анализа общих
+            доходов, расходов, обязательств и накоплений.
+          </p>
+          <div class="hero-meta">
+            <span>React + TypeScript</span>
+            <span>NestJS</span>
+            <span>PostgreSQL</span>
+            <span>Prisma</span>
+            <span>Monorepo</span>
+          </div>
+        </header>
+
+        <!-- 1. ОБЗОР -->
+
+        <section>
+          <div class="section-number">01 / PRODUCT</div>
+          <h2>Концепция проекта</h2>
+
+          <p>
+            Family Finance — единое финансовое пространство семьи. Приложение
+            помогает контролировать реальные деньги, планировать будущие расходы
+            и двигаться к финансовым целям.
+          </p>
+
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-icon">💰</div>
+              <h4>Что у нас есть?</h4>
+              <p>Общий баланс, счета и фактические остатки.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">📊</div>
+              <h4>Что можно потратить?</h4>
+              <p>Свободные деньги после резервирования обязательств.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🎯</div>
+              <h4>К чему мы идём?</h4>
+              <p>Накопления, цели и финансовое планирование.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ПРИНЦИПЫ -->
+
+        <section id="principles">
+          <div class="section-number">02 / PRINCIPLES</div>
+          <h2>Принципы продукта</h2>
+
+          <div class="callout">
+            <strong>Главный архитектурный принцип</strong>
+            <p>
+              Семейный бюджет один. Счета — места хранения реальных денег, а не
+              отдельные бюджеты. Планирование и резервирование происходят на
+              уровне семьи, фактические операции привязываются к конкретным
+              счетам.
+            </p>
+          </div>
+
+          <ul>
+            <li>Один общий семейный бюджет без разделения денег супругов.</li>
+            <li>Два отдельных аккаунта с общим доступом к финансам.</li>
+            <li>Резервирование не списывает реальные деньги.</li>
+            <li>Фактические операции изменяют баланс конкретных счетов.</li>
+            <li>История финансовых данных должна сохраняться.</li>
+            <li>Необязательные возможности не должны раздувать MVP.</li>
+          </ul>
+        </section>
+
+        <!-- 3. СТЕК -->
+
+        <section id="stack">
+          <div class="section-number">03 / TECHNOLOGY</div>
+          <h2>Технологический стек</h2>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Область</th>
+                  <th>Технология</th>
+                  <th>Назначение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Frontend</td>
+                  <td>React</td>
+                  <td>Пользовательский интерфейс</td>
+                </tr>
+                <tr>
+                  <td>Язык</td>
+                  <td>TypeScript</td>
+                  <td>Типизация</td>
+                </tr>
+                <tr>
+                  <td>Сборка</td>
+                  <td>Vite</td>
+                  <td>Сборка и dev-сервер</td>
+                </tr>
+                <tr>
+                  <td>Маршрутизация</td>
+                  <td>React Router</td>
+                  <td>SPA-навигация</td>
+                </tr>
+                <tr>
+                  <td>Стили</td>
+                  <td>Tailwind CSS</td>
+                  <td>Стилизация</td>
+                </tr>
+                <tr>
+                  <td>UI</td>
+                  <td>shadcn/ui</td>
+                  <td>Компоненты интерфейса</td>
+                </tr>
+                <tr>
+                  <td>Серверное состояние</td>
+                  <td>TanStack Query</td>
+                  <td>Запросы и кеширование</td>
+                </tr>
+                <tr>
+                  <td>Формы</td>
+                  <td>React Hook Form</td>
+                  <td>Управление формами</td>
+                </tr>
+                <tr>
+                  <td>Валидация</td>
+                  <td>Zod</td>
+                  <td>Проверка данных</td>
+                </tr>
+                <tr>
+                  <td>Графики</td>
+                  <td>Recharts</td>
+                  <td>Финансовая аналитика</td>
+                </tr>
+                <tr>
+                  <td>Backend</td>
+                  <td>Node.js + NestJS</td>
+                  <td>Серверная логика</td>
+                </tr>
+                <tr>
+                  <td>API</td>
+                  <td>REST</td>
+                  <td>Обмен данными</td>
+                </tr>
+                <tr>
+                  <td>Database</td>
+                  <td>PostgreSQL</td>
+                  <td>Хранение данных</td>
+                </tr>
+                <tr>
+                  <td>ORM</td>
+                  <td>Prisma</td>
+                  <td>Работа с БД</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Тестирование</h3>
+          <p class="muted">
+            Предварительно выбранный набор инструментов. Внедрение будет
+            происходить постепенно по мере реализации функциональности.
+          </p>
+
+          <div class="grid">
+            <div class="card">
+              <h4>Jest</h4>
+              <p>Backend unit-тесты.</p>
+            </div>
+            <div class="card">
+              <h4>Supertest</h4>
+              <p>Backend API и integration-тесты.</p>
+            </div>
+            <div class="card">
+              <h4>Vitest</h4>
+              <p>Frontend-тесты.</p>
+            </div>
+            <div class="card">
+              <h4>React Testing Library</h4>
+              <p>Тестирование React-компонентов.</p>
+            </div>
+            <div class="card">
+              <h4>Playwright</h4>
+              <p>End-to-End тестирование в браузере.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Особое внимание тестированию</strong>
+            <p>
+              В первую очередь тщательно проверяются платежи, частичная оплата,
+              переводы, резервирование Cash Flow и накопления. Ошибки в этих
+              областях могут приводить к двойному учёту денег.
+            </p>
+          </div>
+        </section>
+
+        <!-- 4. СТРУКТУРА -->
+
+        <section id="structure">
+          <div class="section-number">04 / MONOREPO</div>
+          <h2>Структура проекта</h2>
+
+          <p>
+            Frontend и Backend располагаются в одном Git-репозитории. Для
+            управления пакетами используется npm workspaces.
+          </p>
+
+          <pre><code>family-finance/
+│
+├── apps/
+│   ├── frontend/
+│   │   └── src/
+│   │       ├── app/
+│   │       ├── pages/
+│   │       ├── features/
+│   │       └── shared/
+│   │
+│   └── backend/
+│       └── src/
+│           ├── auth/
+│           ├── users/
+│           ├── family/
+│           ├── accounts/
+│           ├── transactions/
+│           ├── categories/
+│           ├── payments/
+│           ├── cash-flow/
+│           ├── budgets/
+│           ├── savings/
+│           ├── analytics/
+│           └── audit/
+│
+├── packages/
+│   └── shared/
+│
+├── package.json
+└── README.md</code></pre>
+
+          <div class="callout">
+            <strong>packages/shared</strong>
+            <p>
+              Общие TypeScript-типы, enum, константы и Zod-схемы. Бизнес-логика
+              и работа с БД остаются на Backend.
+            </p>
+          </div>
+
+          <p>
+            <code>apps/frontend/src/shared</code> содержит общий код интерфейса
+            Frontend. <code>packages/shared</code> содержит код, который может
+            использоваться как Frontend, так и Backend.
+          </p>
+        </section>
+
+        <!-- 5. BACKEND -->
+
+        <section id="backend">
+          <div class="section-number">05 / BACKEND</div>
+          <h2>Архитектура Backend</h2>
+
+          <p>
+            Используем модульный монолит на NestJS. Это одно серверное
+            приложение, разделённое на функциональные модули.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Модуль</th>
+                  <th>Ответственность</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Auth</td>
+                  <td>Регистрация, вход, авторизация, восстановление пароля</td>
+                </tr>
+                <tr>
+                  <td>Users</td>
+                  <td>Пользователи и профили</td>
+                </tr>
+                <tr>
+                  <td>Family</td>
+                  <td>Семейное пространство и приглашения</td>
+                </tr>
+                <tr>
+                  <td>Accounts</td>
+                  <td>Финансовые счета</td>
+                </tr>
+                <tr>
+                  <td>Transactions</td>
+                  <td>Доходы, расходы и переводы</td>
+                </tr>
+                <tr>
+                  <td>Categories</td>
+                  <td>Категории</td>
+                </tr>
+                <tr>
+                  <td>Payments</td>
+                  <td>Регулярные и будущие платежи, частичная оплата</td>
+                </tr>
+                <tr>
+                  <td>Cash Flow</td>
+                  <td>Резервирование и расчёт свободных денег</td>
+                </tr>
+                <tr>
+                  <td>Budgets</td>
+                  <td>Общий бюджет и лимиты</td>
+                </tr>
+                <tr>
+                  <td>Savings</td>
+                  <td>Накопления, цели и распределение рекомендаций</td>
+                </tr>
+                <tr>
+                  <td>Analytics</td>
+                  <td>Статистика и показатели</td>
+                </tr>
+                <tr>
+                  <td>Audit</td>
+                  <td>Журнал действий</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Общие правила Backend</h3>
+          <ul>
+            <li>
+              Backend является единственным источником истины для финансовых
+              данных.
+            </li>
+            <li>
+              Проверка принадлежности сущностей семейному пространству
+              обязательна.
+            </li>
+            <li>Расчёты балансов и резервов выполняются на сервере.</li>
+            <li>Критичные финансовые изменения должны быть атомарными.</li>
+            <li>
+              Операции, платежи и связанные записи должны сохранять целостность.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 6. FRONTEND -->
+
+        <section id="frontend">
+          <div class="section-number">06 / FRONTEND</div>
+          <h2>Архитектура Frontend</h2>
+
+          <p>
+            Используем Feature-based Architecture. Код разделяется по
+            функциональным областям.
+          </p>
+
+          <div class="grid">
+            <div class="card">
+              <h4>app</h4>
+              <p>Инициализация, провайдеры, маршрутизация.</p>
+            </div>
+            <div class="card">
+              <h4>pages</h4>
+              <p>Страницы и маршруты приложения.</p>
+            </div>
+            <div class="card">
+              <h4>features</h4>
+              <p>Функциональные области: счета, платежи, бюджет, накопления.</p>
+            </div>
+            <div class="card">
+              <h4>shared</h4>
+              <p>Общие UI-компоненты, хуки и утилиты.</p>
+            </div>
+          </div>
+
+          <h3>Управление состоянием</h3>
+          <ul>
+            <li>
+              TanStack Query — серверные данные, кеширование и синхронизация.
+            </li>
+            <li>useState и useReducer — локальное состояние интерфейса.</li>
+            <li>
+              React Context — только для простых общих данных при необходимости.
+            </li>
+            <li>
+              Redux Toolkit заранее не добавляем; решение пересматривается
+              только при реальной необходимости.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 7. DATABASE -->
+
+        <section id="database">
+          <div class="section-number">07 / DATABASE</div>
+          <h2>База данных</h2>
+
+          <p>
+            PostgreSQL + Prisma. Полная ER-модель и связи между таблицами будут
+            спроектированы отдельным этапом.
+          </p>
+
+          <div class="callout warning">
+            <strong>Важно</strong>
+            <p>
+              Пока перечислены концептуальные сущности, а не окончательные
+              Prisma-модели. Их поля, связи, ограничения и индексы ещё предстоит
+              определить.
+            </p>
+          </div>
+
+          <h3>Основные группы сущностей</h3>
+          <ul>
+            <li>User, Family, FamilyMember, FamilyInvitation.</li>
+            <li>Account.</li>
+            <li>Transaction.</li>
+            <li>Category.</li>
+            <li>PaymentTemplate, Payment.</li>
+            <li>Budget и лимиты категорий.</li>
+            <li>SavingsGoal и история накоплений.</li>
+            <li>AuditLog.</li>
+          </ul>
+
+          <h3>Особенности финансовых связей</h3>
+          <ul>
+            <li>
+              Один Payment может иметь несколько связанных расходных
+              Transaction.
+            </li>
+            <li>
+              Каждая подтверждённая часть оплаты создаёт отдельную Transaction.
+            </li>
+            <li>
+              Один пользователь состоит не более чем в одном семейном
+              пространстве.
+            </li>
+            <li>
+              Резервы и распределения накоплений относятся к семейному бюджету.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 8. USERS -->
+
+        <section id="users">
+          <div class="section-number">08 / USERS</div>
+          <h2>Пользователи и семейное пространство</h2>
+
+          <p>
+            В MVP два отдельных аккаунта, работающих в одном семейном
+            пространстве. Все финансы общие: отдельные личные бюджеты супругов
+            не создаются.
+          </p>
+
+          <div class="grid">
+            <div class="card">
+              <h4>Admin</h4>
+              <p>
+                Управление участниками, ролями, категориями, настройками
+                семейного пространства и просмотр журнала действий.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Member</h4>
+              <p>
+                Работа с общими счетами, операциями, платежами, бюджетом и
+                накоплениями.
+              </p>
+            </div>
+          </div>
+
+          <h3>Регистрация и присоединение</h3>
+          <ol>
+            <li>Первый пользователь регистрируется по Email и паролю.</li>
+            <li>Создаётся семейное пространство.</li>
+            <li>
+              Второму участнику отправляется приглашение по ссылке или Email.
+            </li>
+            <li>
+              Второй пользователь создаёт аккаунт и присоединяется к семье.
+            </li>
+            <li>
+              Первоначальный Admin назначается вручную при настройке семейного
+              пространства.
+            </li>
+          </ol>
+
+          <h3>Правила ролей</h3>
+          <ul>
+            <li>
+              Один пользователь может состоять только в одном семейном
+              пространстве.
+            </li>
+            <li>Одновременно может существовать только один Admin.</li>
+            <li>
+              Создатель семейного пространства не получает роль Admin
+              автоматически.
+            </li>
+            <li>
+              Первоначальный Admin назначается вручную при первоначальной
+              настройке.
+            </li>
+            <li>
+              До назначения Admin семейное пространство находится в состоянии
+              первоначальной настройки.
+            </li>
+            <li>До назначения Admin административные действия недоступны.</li>
+            <li>Admin может передать свою роль второму участнику.</li>
+            <li>После передачи роли прежний Admin становится Member.</li>
+          </ul>
+
+          <div class="callout warning">
+            <strong>Техническая задача</strong>
+            <p>
+              Необходимо спроектировать безопасный механизм первоначального
+              назначения Admin. Создание семейного пространства само по себе не
+              должно автоматически предоставлять создателю административную
+              роль.
+            </p>
+          </div>
+
+          <h3>Безопасность</h3>
+          <ul>
+            <li>JWT с Access Token и Refresh Token.</li>
+            <li>Access Token хранится в памяти Frontend.</li>
+            <li>Refresh Token хранится в HttpOnly, Secure, SameSite cookie.</li>
+            <li>Ротация Refresh Token.</li>
+            <li>
+              CSRF-защита для cookie-аутентификации там, где она необходима.
+            </li>
+            <li>Хеширование паролей Argon2id.</li>
+            <li>Восстановление пароля по одноразовой ссылке на Email.</li>
+            <li>Срок действия ссылки восстановления — 30 минут.</li>
+            <li>Хранение хеша токена восстановления, а не самого токена.</li>
+            <li>Отзыв Refresh Token после смены пароля.</li>
+            <li>Ограничение частоты попыток входа и восстановления пароля.</li>
+            <li>
+              Проверка принадлежности данных семейному пространству на Backend.
+            </li>
+          </ul>
+
+          <h3>Приглашения</h3>
+          <ul>
+            <li>Приглашение отправляется по Email.</li>
+            <li>Срок действия приглашения — 7 дней.</li>
+            <li>Приглашение одноразовое.</li>
+            <li>Admin может отменить или повторно отправить приглашение.</li>
+          </ul>
+
+          <p class="muted">
+            Подтверждение Email и расширенное управление сессиями и устройствами
+            не входят в MVP.
+          </p>
+        </section>
+
+        <!-- 9. ACCOUNTS -->
+
+        <section id="accounts">
+          <div class="section-number">09 / ACCOUNTS</div>
+          <h2>Финансовые счета</h2>
+
+          <p>
+            Счета представляют места хранения фактических денег семьи. Они не
+            являются самостоятельными бюджетами.
+          </p>
+
+          <ul>
+            <li>Банковские карты и счета.</li>
+            <li>Наличные.</li>
+            <li>Накопительные счета.</li>
+            <li>Другие необходимые типы.</li>
+          </ul>
+
+          <h3>Поля счёта</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Поле</th>
+                  <th>Описание</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ID</td>
+                  <td>Уникальный идентификатор.</td>
+                </tr>
+                <tr>
+                  <td>Name</td>
+                  <td>Название счёта.</td>
+                </tr>
+                <tr>
+                  <td>Type</td>
+                  <td>Тип счёта.</td>
+                </tr>
+                <tr>
+                  <td>Initial Balance</td>
+                  <td>Начальный баланс.</td>
+                </tr>
+                <tr>
+                  <td>Current Balance</td>
+                  <td>Текущий баланс.</td>
+                </tr>
+                <tr>
+                  <td>Currency</td>
+                  <td>RUB.</td>
+                </tr>
+                <tr>
+                  <td>Created At</td>
+                  <td>Дата создания.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Начальный баланс не является доходом</strong>
+            <p>
+              Он задаёт точку отсчёта для истории изменений и не попадает в
+              статистику доходов.
+            </p>
+          </div>
+
+          <p>
+            В MVP — одна валюта RUB. Исторические операции до начала
+            использования приложения не импортируются.
+          </p>
+
+          <p>
+            Доходы и расходы обязательно привязываются к конкретному счёту.
+            Переводы между своими счетами изменяют балансы двух счетов, но не
+            являются доходом или расходом семьи.
+          </p>
+
+          <p class="muted">
+            Удаление и архивация счетов пока отложены в «Идеи». При этом
+            архитектура должна сохранять историю операций и связи со счётом,
+            чтобы последующее добавление архивации не приводило к потере данных.
+          </p>
+        </section>
+
+        <!-- 10. TRANSACTIONS -->
+
+        <section id="transactions">
+          <div class="section-number">10 / TRANSACTIONS</div>
+          <h2>Финансовые операции</h2>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Тип</th>
+                  <th>Баланс</th>
+                  <th>Аналитика</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Income</strong></td>
+                  <td>Увеличивает баланс счёта.</td>
+                  <td>Доход.</td>
+                </tr>
+                <tr>
+                  <td><strong>Expense</strong></td>
+                  <td>Уменьшает баланс счёта.</td>
+                  <td>Расход.</td>
+                </tr>
+                <tr>
+                  <td><strong>Transfer</strong></td>
+                  <td>Уменьшает один счёт и увеличивает другой.</td>
+                  <td>Не доход и не расход.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Правила операций</h3>
+          <ul>
+            <li>Создание, редактирование и удаление.</li>
+            <li>Пересчёт баланса при изменении или удалении.</li>
+            <li>Корректировка обеих сторон перевода.</li>
+            <li>Запрет перевода на тот же счёт.</li>
+            <li>История изменений в Audit Log.</li>
+            <li>
+              Каждая операция относится к конкретному семейному пространству.
+            </li>
+            <li>
+              При регистрации дохода вручную задаётся дата следующего ожидаемого
+              поступления.
+            </li>
+          </ul>
+
+          <div class="callout">
+            <strong>Перевод между своими счетами</strong>
+            <p>
+              Не меняет общий баланс семьи. Меняется только распределение
+              реальных денег между счетами.
+            </p>
+          </div>
+
+          <h3>Нерегулярные доходы</h3>
+          <p>
+            Доходы не привязаны к фиксированному расписанию. При каждом
+            поступлении пользователь указывает сумму, дату, счёт и дату
+            следующего ожидаемого поступления. Следующая дата может
+            корректироваться вручную.
+          </p>
+        </section>
+
+        <!-- 11. CATEGORIES -->
+
+        <section id="categories">
+          <div class="section-number">11 / CATEGORIES</div>
+          <h2>Категории</h2>
+
+          <p>В MVP используется плоский список категорий.</p>
+
+          <div class="grid">
+            <div class="card">
+              <h4>Доходы</h4>
+              <p>Зарплата, подработка, подарки и прочее.</p>
+            </div>
+            <div class="card">
+              <h4>Расходы</h4>
+              <p>Продукты, транспорт, жильё, здоровье, развлечения.</p>
+            </div>
+          </div>
+
+          <ul>
+            <li>Категории доходов и расходов разделены.</li>
+            <li>Создание, редактирование и удаление.</li>
+            <li>Защита истории операций при удалении категории.</li>
+            <li>Платёж получает категорию при создании.</li>
+            <li>
+              Операция расхода при подтверждении оплаты наследует категорию
+              платежа.
+            </li>
+          </ul>
+
+          <p class="muted">
+            Вложенные категории — например, «Жильё → Коммунальные услуги» —
+            находятся в разделе «Идеи».
+          </p>
+        </section>
+
+        <!-- 12. PAYMENTS -->
+
+        <section id="payments">
+          <div class="section-number">12 / PAYMENT PLANNER</div>
+          <h2>Планировщик платежей</h2>
+
+          <p>
+            Payment Planner управляет регулярными и разовыми обязательствами.
+            Плановый платёж становится фактическим расходом только после
+            подтверждения оплаты пользователем.
+          </p>
+
+          <h3>Основные сущности</h3>
+          <div class="grid">
+            <div class="card">
+              <h4>PaymentTemplate</h4>
+              <p>
+                Шаблон регулярного платежа: название, ожидаемая сумма,
+                категория, периодичность, даты действия.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Payment</h4>
+              <p>
+                Конкретный платёж: дата, плановая сумма, статус, сумма уже
+                оплаченных частей, остаток обязательства и связи с расходными
+                операциями.
+              </p>
+            </div>
+          </div>
+
+          <h3>Повторение в MVP</h3>
+          <ul>
+            <li>Ежедневно.</li>
+            <li>Еженедельно.</li>
+            <li>Ежемесячно.</li>
+            <li>Ежегодно.</li>
+          </ul>
+
+          <p>
+            Для шаблона задаются дата начала и необязательная дата окончания.
+            Разовые платежи создаются без шаблона.
+          </p>
+
+          <h3>Плановая и фактическая сумма</h3>
+
+          <div class="finance-example">
+            <div class="finance-row">
+              <span>Плановая сумма</span>
+              <strong>5 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Фактическая сумма</span>
+              <strong>5 350 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Разница</span>
+              <strong>+350 ₽</strong>
+            </div>
+          </div>
+
+          <ul>
+            <li>Каждый платёж обязательно имеет плановую сумму.</li>
+            <li>Плановая сумма используется для резервирования.</li>
+            <li>Фактическая сумма указывается при подтверждении оплаты.</li>
+            <li>Плановая и фактическая суммы могут отличаться.</li>
+            <li>
+              При подтверждении пользователь выбирает счёт фактической оплаты.
+            </li>
+            <li>После подтверждения создаётся связанная операция расхода.</li>
+            <li>После оплаты соответствующая часть резерва закрывается.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Важное правило</strong>
+            <p>
+              Резервирование платежей выполняется на уровне семьи. Конкретный
+              счёт выбирается при фиксации фактической оплаты. Резервирование не
+              должно уменьшать баланс отдельного счёта.
+            </p>
+          </div>
+
+          <h3>Частичная оплата</h3>
+          <p>
+            Один платёж можно оплачивать несколькими частями. Это позволяет
+            учитывать ситуации, когда обязательство не погашается одной
+            операцией.
+          </p>
+
+          <div class="finance-example">
+            <h4>Пример: платёж на 10 000 ₽</h4>
+            <div class="finance-row">
+              <span>Плановая сумма</span>
+              <strong>10 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Первая оплата</span>
+              <strong>3 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Вторая оплата</span>
+              <strong>2 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Всего оплачено</span>
+              <strong>5 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <strong>Остаток обязательства</strong>
+              <span class="finance-total">5 000 ₽</span>
+            </div>
+          </div>
+
+          <ul>
+            <li>Пользователь указывает сумму каждой части оплаты.</li>
+            <li>Для каждой части выбирается фактический счёт оплаты.</li>
+            <li>
+              Каждая подтверждённая часть создаёт отдельную расходную операцию.
+            </li>
+            <li>Каждая расходная операция связана с исходным платежом.</li>
+            <li>Сумма подтверждённых частей накапливается.</li>
+            <li>
+              Остаток обязательства рассчитывается как плановая сумма за вычетом
+              подтверждённых оплат.
+            </li>
+            <li>Резерв уменьшается на подтверждённую сумму.</li>
+            <li>
+              Резерв для неоплаченного остатка пересчитывается с учётом
+              доступных средств.
+            </li>
+            <li>После полного погашения платёж получает статус «Оплачен».</li>
+            <li>Нельзя повторно учитывать одну и ту же часть оплаты.</li>
+            <li>Нельзя создавать дублирующие расходные операции.</li>
+            <li>Первоначальная дата платежа сохраняется в истории.</li>
+          </ul>
+
+          <div class="callout warning">
+            <strong>Защита от двойного учёта</strong>
+            <p>
+              Частичная оплата не должна создавать второй платёж или повторно
+              резервировать уже оплаченную сумму. Каждая подтверждённая часть
+              учитывается ровно один раз.
+            </p>
+          </div>
+
+          <h3>Статусы</h3>
+          <ul>
+            <li>Предстоит.</li>
+            <li>Ожидает подтверждения.</li>
+            <li>Частично оплачен.</li>
+            <li>Оплачен.</li>
+            <li>Просрочен.</li>
+            <li>Отменён или пропущен.</li>
+          </ul>
+
+          <p>
+            Неоплаченные обязательства, в том числе остаток частично оплаченного
+            платежа, переносятся между периодами. Первоначальная дата платежа
+            сохраняется в истории.
+          </p>
+        </section>
+
+        <!-- 13. CASH FLOW -->
+
+        <section id="cashflow">
+          <div class="section-number">13 / CASH FLOW PLANNER</div>
+          <h2>Планирование движения денег</h2>
+
+          <p>
+            Cash Flow Planner — ключевая функциональность Family Finance.
+            Финансовый период рассчитывается от одного поступления дохода до
+            следующего ожидаемого поступления.
+          </p>
+
+          <h3>Пример расчёта</h3>
+
+          <div class="finance-example">
+            <h4>Доход 5 декабря — 40 000 ₽</h4>
+            <p class="muted">Следующий доход ожидается 12 декабря.</p>
+
+            <div class="finance-row">
+              <span>Коммунальные услуги · 7 декабря</span>
+              <strong>7 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Кредит · 10 декабря</span>
+              <strong>5 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Интернет · 20 декабря</span>
+              <span class="muted">Следующий период</span>
+            </div>
+            <div class="finance-row">
+              <strong>Общий резерв</strong>
+              <strong>12 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <strong>Свободные деньги</strong>
+              <span class="finance-total">28 000 ₽</span>
+            </div>
+          </div>
+
+          <h3>Правила резервирования</h3>
+          <ul>
+            <li>Платежи до следующего дохода входят в текущий период.</li>
+            <li>
+              Платежи за пределами периода не уменьшают текущие свободные
+              деньги.
+            </li>
+            <li>Ближайшие платежи резервируются первыми.</li>
+            <li>Действующий резерв не резервируется повторно.</li>
+            <li>При нехватке средств показывается дефицит.</li>
+            <li>
+              Пользователь может вручную менять порядок и сумму резервирования.
+            </li>
+            <li>
+              При изменениях показывается предупреждение о непокрытых
+              обязательствах.
+            </li>
+            <li>Неоплаченные обязательства переносятся в следующие периоды.</li>
+            <li>Свободный остаток переносится дальше.</li>
+            <li>Автоматических списаний нет.</li>
+          </ul>
+
+          <h3>Пересчёт резервов</h3>
+          <ul>
+            <li>Изменение плановой суммы запускает пересчёт.</li>
+            <li>
+              Изменение даты платежа меняет порядок распределения резервов.
+            </li>
+            <li>
+              Отмена платежа освобождает резерв, но запись остаётся в истории.
+            </li>
+            <li>
+              Частичная оплата уменьшает резерв на фактически оплаченную сумму.
+            </li>
+            <li>Оставшаяся часть обязательства и её резерв пересчитываются.</li>
+            <li>Оплаченная часть не должна резервироваться повторно.</li>
+          </ul>
+
+          <h3>Три независимых показателя</h3>
+
+          <div class="grid grid-3">
+            <div class="card">
+              <h4>Баланс счетов</h4>
+              <p>Фактические деньги на счетах.</p>
+            </div>
+            <div class="card">
+              <h4>Резерв</h4>
+              <p>Деньги, выделенные на будущие обязательства.</p>
+            </div>
+            <div class="card">
+              <h4>Свободные деньги</h4>
+              <p>Сумма, которую можно потратить без нарушения покрытия.</p>
+            </div>
+          </div>
+
+          <div class="callout warning">
+            <strong>Резерв — не банковская операция</strong>
+            <p>
+              Резервирование не изменяет баланс конкретного счёта. При
+              фактической оплате резерв закрывается в соответствующей части,
+              создаётся расход и обновляется баланс выбранного счёта.
+            </p>
+          </div>
+
+          <h3>Уровень резервирования</h3>
+          <p>
+            Все резервы рассчитываются на уровне единого семейного бюджета.
+            Приложение не распределяет обязательства по отдельным счетам
+            заранее. Счёт указывается только при регистрации фактической оплаты.
+          </p>
+        </section>
+
+        <!-- 14. BUDGET -->
+
+        <section id="budget">
+          <div class="section-number">14 / BUDGET</div>
+          <h2>Семейный бюджет</h2>
+
+          <p>
+            Комбинированная модель: общий месячный лимит семьи и отдельные
+            лимиты по категориям.
+          </p>
+
+          <div class="finance-example">
+            <div class="finance-row">
+              <span>Общий бюджет</span><strong>100 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Продукты</span><strong>25 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Транспорт</span><strong>8 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Развлечения</span><strong>10 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Жильё</span><strong>30 000 ₽</strong>
+            </div>
+          </div>
+
+          <h3>Принципы учёта</h3>
+          <ul>
+            <li>Общий лимит задаётся на месяц.</li>
+            <li>Дополнительно задаются лимиты отдельных категорий.</li>
+            <li>
+              Фактические расходы учитываются отдельно от плановых платежей.
+            </li>
+            <li>
+              Пользователь должен видеть плановые и фактические значения
+              раздельно.
+            </li>
+          </ul>
+
+          <div class="callout warning">
+            <strong>Требует уточнения</strong>
+            <p>
+              Нужно отдельно согласовать, как плановые и зарезервированные
+              платежи влияют на показатели бюджета. Факт и план должны
+              отображаться раздельно. Доступный остаток может учитывать оба
+              показателя, но конкретное правило ещё не утверждено.
+            </p>
+          </div>
+        </section>
+
+        <!-- 15. SAVINGS -->
+
+        <section id="savings">
+          <div class="section-number">15 / SAVINGS MANAGER</div>
+          <h2>Накопления и финансовые цели</h2>
+
+          <h3>Правило 10%</h3>
+
+          <div class="callout">
+            <strong>Единое правило накоплений</strong>
+            <p>
+              Рекомендуем откладывать 10% каждого поступившего дохода. Если
+              активных целей нет — в общий резерв. Если цели есть — та же сумма
+              распределяется между ними по установленным приоритетам.
+            </p>
+          </div>
+
+          <ul>
+            <li>
+              10% рассчитывается от всего поступившего дохода до вычета
+              расходов.
+            </li>
+            <li>Это рекомендация, а не автоматическое банковское списание.</li>
+            <li>
+              Цели определяют назначение денег, а не увеличивают процент
+              накоплений.
+            </li>
+            <li>
+              10% — общая сумма рекомендации на все активные цели, а не 10% на
+              каждую.
+            </li>
+            <li>
+              Если активных целей нет, рекомендация направляется в общий резерв.
+            </li>
+          </ul>
+
+          <h3>Распределение по приоритету</h3>
+          <ol>
+            <li>Приложение рассчитывает общую рекомендацию — 10% от дохода.</li>
+            <li>
+              Если есть активные цели, сначала финансируется цель с наивысшим
+              приоритетом.
+            </li>
+            <li>
+              После достижения целевой суммы дальнейшая рекомендация
+              направляется следующей активной цели.
+            </li>
+            <li>Пользователь может менять приоритет целей.</li>
+            <li>
+              Одна и та же сумма рекомендации не может учитываться для
+              нескольких целей одновременно.
+            </li>
+          </ol>
+
+          <div class="finance-example">
+            <h4>Пример распределения</h4>
+            <div class="finance-row">
+              <span>Поступивший доход</span>
+              <strong>40 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Общая рекомендация 10%</span>
+              <strong>4 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Цель №1 — приоритет выше</span>
+              <strong>4 000 ₽</strong>
+            </div>
+            <div class="finance-row">
+              <span>Цель №2</span>
+              <strong>0 ₽</strong>
+            </div>
+          </div>
+
+          <p class="muted">
+            Это иллюстрация распределения при условии, что первой цели требуется
+            не менее 4 000 ₽. Если до достижения цели осталось меньше, остаток
+            рекомендации направляется следующей цели.
+          </p>
+
+          <h3>Цели накопления</h3>
+          <ul>
+            <li>Название и целевая сумма.</li>
+            <li>Уже накопленная сумма.</li>
+            <li>Желаемый срок.</li>
+            <li>Приоритет и статус.</li>
+            <li>Прогресс и рекомендуемые пополнения.</li>
+            <li>Расчёт достижимости срока.</li>
+          </ul>
+
+          <h3>Изъятие накоплений</h3>
+          <p>
+            Изъятие уменьшает накопления, но не считается доходом. Фактический
+            расход отражается отдельной операцией. История пополнений и изъятий
+            должна быть прозрачной.
+          </p>
+
+          <ul>
+            <li>Внутреннее снятие с цели меняет назначение денег.</li>
+            <li>Перевод между счетами не является расходом семьи.</li>
+            <li>
+              Фактическая покупка или оплата отражается отдельной расходной
+              операцией.
+            </li>
+            <li>
+              Нельзя дважды уменьшать общий баланс семьи из-за одного и того же
+              расхода.
+            </li>
+            <li>
+              Рекомендация накопить деньги не должна отображаться как
+              фактическое пополнение.
+            </li>
+          </ul>
+
+          <div class="callout warning">
+            <strong
+              >Накопления не должны создавать ложное ощущение доступности
+              денег</strong
+            >
+            <p>
+              При недостатке средств на обязательства приложение не должно
+              показывать рекомендованную сумму накоплений как гарантированно
+              обеспеченную. Рекомендация не является обязательным списанием.
+            </p>
+          </div>
+        </section>
+
+        <!-- 16. ANALYTICS -->
+
+        <section id="analytics">
+          <div class="section-number">16 / ANALYTICS</div>
+          <h2>Dashboard и аналитика</h2>
+
+          <h3>Главная страница</h3>
+          <div class="grid">
+            <div class="card">
+              <h4>Общий баланс</h4>
+              <p>Все фактические деньги семьи на счетах.</p>
+            </div>
+            <div class="card">
+              <h4>Свободные деньги</h4>
+              <p>Доступный остаток после резервирования.</p>
+            </div>
+            <div class="card">
+              <h4>Доходы и расходы</h4>
+              <p>Итоги за месяц.</p>
+            </div>
+            <div class="card">
+              <h4>Ближайшие платежи</h4>
+              <p>Предстоящие обязательства.</p>
+            </div>
+            <div class="card">
+              <h4>Накопления</h4>
+              <p>Общий резерв и цели.</p>
+            </div>
+            <div class="card">
+              <h4>Бюджет</h4>
+              <p>Состояние лимитов.</p>
+            </div>
+          </div>
+
+          <h3>Отдельная аналитика</h3>
+          <ul>
+            <li>Доходы и расходы.</li>
+            <li>Структура расходов.</li>
+            <li>Динамика накоплений.</li>
+            <li>Выполнение бюджета.</li>
+            <li>Чистый денежный поток.</li>
+            <li>Изменение общего баланса счетов.</li>
+            <li>Доля накоплений.</li>
+            <li>Прогноз свободных денег до следующего дохода.</li>
+          </ul>
+
+          <p>
+            Основной период — месяц. Дополнительно неделя, год и произвольный
+            период.
+          </p>
+
+          <p class="muted">
+            Сравнение текущего и предыдущего месяца — запланировано.
+          </p>
+
+          <div class="callout warning">
+            <strong
+              >Важно: баланс счетов и чистый капитал — разные показатели</strong
+            >
+            <p>
+              В MVP полноценный учёт долгов и обязательств как отдельных
+              финансовых обязательств не реализуется. Поэтому корректно
+              показывать общий баланс счетов, а не называть его чистым капиталом
+              (Net Worth).
+            </p>
+          </div>
+        </section>
+
+        <!-- 17. ADMIN -->
+
+        <section id="admin">
+          <div class="section-number">17 / ADMINISTRATION</div>
+          <h2>Административная панель</h2>
+
+          <p>Административная панель доступна пользователю с ролью Admin.</p>
+
+          <ul>
+            <li>Управление участниками и ролями.</li>
+            <li>Управление категориями.</li>
+            <li>Настройки семейного пространства.</li>
+            <li>Просмотр журнала действий.</li>
+          </ul>
+
+          <h3>Audit Log</h3>
+          <p>Журнал фиксирует:</p>
+          <ul>
+            <li>Кто выполнил действие.</li>
+            <li>Когда оно произошло.</li>
+            <li>Что было создано, изменено или удалено.</li>
+            <li>Старые и новые значения, если это возможно.</li>
+          </ul>
+
+          <h3>Правила журнала</h3>
+          <ul>
+            <li>
+              Журнал действий нельзя редактировать обычными пользователями.
+            </li>
+            <li>Admin может просматривать записи.</li>
+            <li>Удаление записей через интерфейс не предусмотрено.</li>
+            <li>Пароли, токены и секреты не записываются.</li>
+          </ul>
+
+          <p class="muted">
+            В первую очередь журнал фиксирует изменения операций, категорий и
+            платежей. Расширение аудита на другие сущности можно определить при
+            проектировании.
+          </p>
+        </section>
+
+        <!-- 18. MVP -->
+
+        <section id="scope">
+          <div class="section-number">18 / SCOPE</div>
+          <h2>Границы функциональности</h2>
+
+          <h3><span class="badge badge-mvp">MVP</span> Первая версия</h3>
+          <ul>
+            <li>Общее семейное пространство и два аккаунта.</li>
+            <li>Роли и базовая авторизация.</li>
+            <li>Счета и начальные балансы.</li>
+            <li>Доходы, расходы и переводы.</li>
+            <li>Категории.</li>
+            <li>Payment Planner, включая частичную оплату.</li>
+            <li>Cash Flow Planner.</li>
+            <li>Общий бюджет и лимиты категорий.</li>
+            <li>Накопления и цели с распределением по приоритетам.</li>
+            <li>Dashboard и базовая аналитика.</li>
+            <li>Журнал действий.</li>
+            <li>Адаптивная веб-версия.</li>
+            <li>Восстановление пароля.</li>
+            <li>Приглашение второго пользователя.</li>
+          </ul>
+
+          <h3><span class="badge badge-planned">Запланировано</span></h3>
+          <ul>
+            <li>Уведомления.</li>
+            <li>Сравнение месяцев.</li>
+            <li>Расширенное управление активными сессиями и устройствами.</li>
+          </ul>
+
+          <h3><span class="badge badge-idea">Идеи</span></h3>
+          <ul>
+            <li>Подтверждение Email.</li>
+            <li>Отдельные приложения Android/iOS.</li>
+            <li>Вложенные категории.</li>
+            <li>Удаление и архивация счетов.</li>
+          </ul>
+        </section>
+
+        <!-- 19. INFRASTRUCTURE -->
+
+        <section id="infrastructure">
+          <div class="section-number">19 / INFRASTRUCTURE</div>
+          <h2>Инфраструктура</h2>
+
+          <p>
+            Сейчас проект разрабатывается локально. Docker, хостинг и деплой
+            будут рассматриваться на завершающем этапе разработки.
+          </p>
+
+          <ul>
+            <li>Цель — бесплатная инфраструктура на первых этапах.</li>
+            <li>
+              Учитываем квоты, ограничения хранилища и возможный sleep
+              бесплатных сервисов.
+            </li>
+            <li>Ежедневные автоматические резервные копии.</li>
+            <li>Возможность создать копию вручную.</li>
+            <li>Хранение копий отдельно от основного сервера.</li>
+            <li>Предусматриваем восстановление данных из резервной копии.</li>
+          </ul>
+
+          <div class="callout warning">
+            <strong>Безопасность важнее бесплатности</strong>
+            <p>
+              Нельзя жертвовать защитой финансовых данных и надёжностью
+              резервного копирования ради экономии.
+            </p>
+          </div>
+        </section>
+
+        <!-- 20. OPEN QUESTIONS -->
+
+        <section id="todo">
+          <div class="section-number">20 / OPEN QUESTIONS</div>
+          <h2>Что ещё предстоит спроектировать</h2>
+
+          <div class="callout">
+            <strong>Уже согласовано</strong>
+            <p>
+              Частичная оплата платежей; распределение общей рекомендации 10%
+              между активными целями по приоритету; ручное назначение
+              первоначального Admin без автоматического предоставления этой роли
+              создателю семейного пространства.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Область</th>
+                  <th>Открытый вопрос</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Backend</td>
+                  <td>Границы модулей, сервисы и взаимодействие.</td>
+                </tr>
+                <tr>
+                  <td>Frontend</td>
+                  <td>Страницы, маршруты и структура Features.</td>
+                </tr>
+                <tr>
+                  <td>База данных</td>
+                  <td>Полная ER-модель, связи, ограничения и индексы.</td>
+                </tr>
+                <tr>
+                  <td>API</td>
+                  <td>Контракты запросов, ответов и ошибок.</td>
+                </tr>
+                <tr>
+                  <td>Авторизация</td>
+                  <td>
+                    Жизненный цикл сессий, восстановление пароля и технический
+                    механизм первоначального ручного назначения Admin.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Cash Flow</td>
+                  <td>
+                    Формулы и пограничные случаи, включая пересчёт резерва после
+                    частичной оплаты.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Бюджет</td>
+                  <td>
+                    Влияние плановых, зарезервированных и фактических расходов
+                    на показатели бюджета.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Накопления</td>
+                  <td>
+                    Техническая модель резервов, пополнений, изъятий и
+                    распределения рекомендаций по приоритетам.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Тестирование</td>
+                  <td>Постепенное внедрение выбранного набора инструментов.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 21. ROADMAP -->
+
+        <section id="roadmap">
+          <div class="section-number">21 / ROADMAP</div>
+          <h2>План дальнейшей разработки</h2>
+
+          <ol>
+            <li>
+              Завершить проектирование Backend: модули и их ответственность.
+            </li>
+            <li>
+              Завершить проектирование Frontend: страницы, маршруты и Features.
+            </li>
+            <li>Построить ER-диаграмму PostgreSQL.</li>
+            <li>Спроектировать и согласовать модели Prisma.</li>
+            <li>Описать REST API.</li>
+            <li>Детально проверить Cash Flow, платежи, бюджет и накопления.</li>
+            <li>
+              Спроектировать защиту финансовых операций от двойного учёта.
+            </li>
+            <li>Уточнить механизм первоначального назначения Admin.</li>
+            <li>Проверить целостность архитектуры.</li>
+            <li>Перейти к реализации.</li>
+          </ol>
+
+          <div class="callout">
+            <strong>Перед началом разработки</strong>
+            <p>
+              Необходимо проверить согласованность всех финансовых сущностей и
+              правил расчёта денег. Особенно Cash Flow Planner: ошибки в его
+              логике могут повлиять практически на все показатели приложения.
+              Отдельно проверить частичные оплаты, резервы и накопления, чтобы
+              одна сумма не учитывалась несколько раз.
+            </p>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <strong>Family Finance — Project Documentation</strong>
+          <p>
+            Версия 1.1 · 1 декабря 2026<br />
+            Документ отражает согласованные решения на этапе проектирования.
+            Неокончательные архитектурные детали будут уточняться.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      // Подсветка текущего раздела в боковом меню
+      const sections = document.querySelectorAll("main section, main header");
+      const links = document.querySelectorAll(".nav-link");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            links.forEach((link) => {
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") === `#${entry.target.id}`,
+              );
+            });
+          });
+        },
+        {
+          rootMargin: "-15% 0px -70% 0px",
+        },
+      );
+
+      sections.forEach((section) => {
+        if (section.id) observer.observe(section);
+      });
+    </script>
+  </body>
+</html>
