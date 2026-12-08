@@ -65,4 +65,18 @@ export class AuthController {
       tokenType: result.tokenType,
     };
   }
+
+  @Post('logout')
+  async logout(@Res({ passthrough: true }) res: Response, @Req() req: Request) {
+    if (!req.cookies.refreshToken) {
+      throw new UnauthorizedException('Куки не найдены');
+    }
+    res.clearCookie('refreshToken', {
+      path: '/',
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+    });
+    return 'Выход совершен';
+  }
 }
