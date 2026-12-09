@@ -313,6 +313,7 @@ model Category {
   transactions Transaction[]
   budgetLimits BudgetCategoryLimit[]
   payments Payment[]
+  paymentTemplates PaymentTemplate[]
 
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
@@ -376,6 +377,9 @@ model Transaction {
 
 model PaymentTemplate {
   id String @id @default(uuid()) @db.Uuid
+
+  categoryId String? @db.Uuid
+  category Category? @relation(fields: [categoryId], references: [id], onDelete: Restrict)
 
   familyId String @db.Uuid
   family   Family @relation(fields: [familyId], references: [id], onDelete: Cascade)

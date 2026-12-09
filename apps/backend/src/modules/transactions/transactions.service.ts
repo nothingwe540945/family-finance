@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateTransactionsDto } from '../../common/dto/create-transactions.dto.js';
 import type { JwtPayload } from '../../common/types/jwt-payload.interface.js';
 import type { CategoryType } from '../../generated/prisma/enums.js';
@@ -19,6 +23,38 @@ export class TransactionsService {
 
     if (!account) {
       throw new NotFoundException('Счёт не найден');
+    }
+
+    if (data.type === 'TRANSFER') {
+      const accountDestination = await this.prisma.account.findFirst({
+        where: {
+          id: data.destinationAccountId,
+          familyId: user.familyId,
+          isActive: true,
+        },
+      });
+
+      if (!accountDestination) {
+        throw new NotFoundException('Счёт получателя не найден');
+      }
+
+      if (accountDestination.id === account.id) {
+        throw new ConflictException('Перевод на собственный счёт невозможен');
+      }
+
+      return await this.prisma.transaction.create({
+        data: {
+          accountId: data.accountId,
+          amount: data.amount,
+          description: data.description,
+          categoryId: null,
+          occurredAt: data.occurredAt,
+          destinationAccountId: accountDestination.id,
+          type: data.type,
+          familyId: user.familyId,
+          createdByUserId: user.sub,
+        },
+      });
     }
 
     const category = await this.prisma.category.findFirst({
@@ -56,6 +92,11 @@ export class TransactionsService {
       },
       orderBy: {
         occurredAt: 'desc',
+      },
+      include: {
+        account: true,
+        destinationAccount: true,
+        category: true,
       },
     });
   }

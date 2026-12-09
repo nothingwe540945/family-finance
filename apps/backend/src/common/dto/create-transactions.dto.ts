@@ -4,7 +4,6 @@ import {
   IsEnum,
   IsString,
   IsUUID,
-  Validate,
   ValidateIf,
 } from 'class-validator';
 import { TransactionType } from '../../generated/prisma/enums.js';
@@ -19,6 +18,10 @@ export class CreateTransactionsDto {
   @IsUUID()
   @ValidateIf((object) => object.type === 'INCOME' || object.type === 'EXPENSE')
   categoryId: string;
+
+  @IsUUID()
+  @ValidateIf((object) => object.type === 'TRANSFER')
+  destinationAccountId: string;
 
   @IsDecimal()
   amount: string;

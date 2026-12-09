@@ -6,11 +6,11 @@ import {
   Res,
   UnauthorizedException,
 } from '@nestjs/common';
-import { RegisterDto } from '../../common/dto/register.dto.js';
-import { AuthService } from './auth.service.js';
 import type { Request, Response } from 'express';
 import { LoginDto } from '../../common/dto/login.dto.js';
 import { RegisterByInvitationDto } from '../../common/dto/register-by-invitation.dto.js';
+import { RegisterDto } from '../../common/dto/register.dto.js';
+import { AuthService } from './auth.service.js';
 
 @Controller('auth')
 export class AuthController {
@@ -71,12 +71,14 @@ export class AuthController {
     if (!req.cookies.refreshToken) {
       throw new UnauthorizedException('Куки не найдены');
     }
+    await this.authService.logout(req.cookies.refreshToken);
+
     res.clearCookie('refreshToken', {
       path: '/',
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
     });
-    return 'Выход совершен';
+    return 'Выход совершён';
   }
 }

@@ -6,6 +6,7 @@ import { AccountsModule } from './modules/accounts/accounts.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { CategoriesModule } from './modules/categories/categories.module.js';
 import { FamilyModule } from './modules/family/family.module.js';
+import { PaymentTemplatesModule } from './modules/payment-template/payment-templates.module.js';
 import { TransactionsModule } from './modules/transactions/transactions.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 
@@ -20,6 +21,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
     AccountsModule,
     CategoriesModule,
     TransactionsModule,
+    PaymentTemplatesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
