@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Param,
+  ParseUUIDPipe,
   Patch,
   Post,
   UseGuards,
@@ -33,7 +34,7 @@ export class AccountsController {
   @UseGuards(JwtAuthGuard)
   @Patch(':id')
   updateAccount(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Body() data: UpdateAccountDto,
     @CurrentUser() user: JwtPayload,
   ) {

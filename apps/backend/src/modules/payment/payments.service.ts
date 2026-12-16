@@ -1,7 +1,15 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { CreatePaymentPartDto } from '../../common/dto/create-payment-part.dto.js';
 import { JwtPayload } from '../../common/types/jwt-payload.interface.js';
 import { getNextDueDate } from '../../common/utils/get-next-due-date.js';
+import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+
+type GeneratedPayment = Awaited<ReturnType<PrismaService['payment']['upsert']>>;
 
 @Injectable()
 export class PaymentsService {
@@ -26,7 +34,7 @@ export class PaymentsService {
       currentDate,
     );
 
-    const results = [];
+    const results: GeneratedPayment[] = [];
 
     for (const paymentTemplate of paymentTemplates) {
       let currentDueDate = paymentTemplate.nextDueDate;
@@ -102,5 +110,164 @@ export class PaymentsService {
     }
 
     return results;
+  }
+
+  getPayments(user: JwtPayload) {
+    return this.prisma.payment.findMany({
+      where: {
+        familyId: user.familyId,
+      },
+      orderBy: {
+        dueDate: 'asc',
+      },
+      include: {
+        category: true,
+        template: true,
+        parts: {
+          include: {
+            transaction: true,
+          },
+        },
+      },
+    });
+  }
+
+  async getPayment(id: string, user: JwtPayload) {
+    const payment = await this.prisma.payment.findFirst({
+      where: {
+        id: id,
+        familyId: user.familyId,
+      },
+      include: {
+        category: true,
+        template: true,
+        parts: {
+          include: {
+            transaction: true,
+          },
+        },
+      },
+    });
+
+    if (!payment) {
+      throw new NotFoundException('Платёж не найден');
+    }
+
+    return payment;
+  }
+
+  async createPaymentPart(
+    id: string,
+    data: CreatePaymentPartDto,
+    user: JwtPayload,
+  ) {
+    try {
+      return await this.prisma.$transaction(
+        async (tx) => {
+          const payment = await tx.payment.findFirst({
+            where: {
+              id: id,
+              familyId: user.familyId,
+            },
+            include: {
+              category: true,
+              template: true,
+              parts: {
+                include: {
+                  transaction: true,
+                },
+              },
+            },
+          });
+
+          if (!payment) {
+            throw new NotFoundException('Платёж не найден');
+          }
+
+          if (payment.status === 'SKIPPED' || payment.status === 'CANCELLED') {
+            throw new ConflictException('Данный тип платежа нельзя оплатить');
+          }
+
+          const paid = payment.parts.reduce(
+            (accumulator, currentValue) =>
+              accumulator.plus(currentValue.transaction.amount),
+            new Prisma.Decimal(0),
+          );
+
+          const remaining = payment.amount.minus(paid);
+
+          if (remaining.lessThanOrEqualTo(0)) {
+            throw new ConflictException('Платёж уже полностью оплачен');
+          }
+
+          const account = await tx.account.findFirst({
+            where: {
+              id: data.accountId,
+              familyId: user.familyId,
+              isActive: true,
+            },
+          });
+
+          if (!account) {
+            throw new NotFoundException('Счёт не найден');
+          }
+
+          const amount = new Prisma.Decimal(data.amount);
+
+          if (!amount.greaterThan(0) || !amount.lessThanOrEqualTo(remaining)) {
+            throw new ConflictException(
+              'Сумма платежа должна быть положительной и не превышать остаток.',
+            );
+          }
+
+          const createdTransaction = await tx.transaction.create({
+            data: {
+              familyId: user.familyId,
+              type: 'EXPENSE',
+              accountId: data.accountId,
+              categoryId: payment.categoryId,
+              amount: amount,
+              description: data.description,
+              occurredAt: new Date(),
+              createdByUserId: user.sub,
+            },
+          });
+
+          const createdPaymentPart = await tx.paymentPart.create({
+            data: {
+              paymentId: payment.id,
+              transactionId: createdTransaction.id,
+            },
+          });
+
+          const newRemaining = remaining.minus(amount);
+
+          await tx.payment.update({
+            where: {
+              id: payment.id,
+            },
+            data: {
+              status: newRemaining.equals(0) ? 'PAID' : 'PARTIALLY_PAID',
+            },
+          });
+
+          return createdPaymentPart;
+        },
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        },
+      );
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2034'
+      ) {
+        throw new ConflictException(
+          'Конфликт параллельных операций. Повторите запрос.',
+        );
+      }
+
+      throw error;
+    }
   }
 }
