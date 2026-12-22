@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { CreateTransactionsDto } from '../../common/dto/create-transactions.dto.js';
+import { VoidTransactionDto } from '../../common/dto/void-transaction.dto.js';
 import type { JwtPayload } from '../../common/types/jwt-payload.interface.js';
 import type { CategoryType } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -84,7 +85,7 @@ export class TransactionsService {
     });
   }
 
-  async getTransactions(user: JwtPayload) {
+  getTransactions(user: JwtPayload) {
     return this.prisma.transaction.findMany({
       where: {
         familyId: user.familyId,
@@ -97,6 +98,46 @@ export class TransactionsService {
         account: true,
         destinationAccount: true,
         category: true,
+      },
+    });
+  }
+
+  async voidTransaction(
+    id: string,
+    user: JwtPayload,
+    data: VoidTransactionDto,
+  ) {
+    const transaction = await this.prisma.transaction.findFirst({
+      where: {
+        id: id,
+        familyId: user.familyId,
+      },
+      include: { paymentPart: { select: { id: true } } },
+    });
+
+    if (!transaction) {
+      throw new NotFoundException('Операция не найдена');
+    }
+
+    if (transaction.voidedAt) {
+      throw new ConflictException('Операция уже отменена');
+    }
+
+    if (transaction.paymentPart) {
+      throw new ConflictException(
+        'Операцию, созданную оплатой платежа, нельзя отменить',
+      );
+    }
+
+    return this.prisma.transaction.update({
+      where: {
+        id: id,
+        familyId: user.familyId,
+      },
+      data: {
+        voidedAt: new Date(),
+        voidedByUserId: user.sub,
+        voidReason: data.voidReason ?? null,
       },
     });
   }
