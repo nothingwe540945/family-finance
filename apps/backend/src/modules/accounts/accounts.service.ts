@@ -1,14 +1,13 @@
 import {
   BadRequestException,
-  ConflictException,
-  GoneException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateAccountDto } from '../../common/dto/create-account.dto.js';
-import type { JwtPayload } from '../../common/types/jwt-payload.interface.js';
 import { UpdateAccountDto } from '../../common/dto/update-account.dto.js';
+import type { JwtPayload } from '../../common/types/jwt-payload.interface.js';
+import { Prisma } from '../../generated/prisma/client.js';
+import { PrismaService } from '../../prisma/prisma.service.js';
 
 @Injectable()
 export class AccountsService {
@@ -38,7 +37,7 @@ export class AccountsService {
   }
 
   async getAccounts(user: JwtPayload) {
-    return this.prisma.account.findMany({
+    const accounts = await this.prisma.account.findMany({
       where: {
         familyId: user.familyId,
       },
@@ -46,6 +45,61 @@ export class AccountsService {
         openingBalance: true,
       },
     });
+
+    const accountsWithBalance = accounts.map((account) => ({
+      ...account,
+      balance: account.openingBalance?.amount ?? new Prisma.Decimal(0),
+    }));
+
+    const transactions = await this.prisma.transaction.findMany({
+      where: {
+        familyId: user.familyId,
+        voidedAt: null,
+      },
+    });
+
+    const result = accountsWithBalance.map((account) => {
+      const accountTransactions = transactions.filter(
+        (transaction) =>
+          (transaction.accountId === account.id ||
+            transaction.destinationAccountId === account.id) &&
+          (!account.openingBalance ||
+            transaction.occurredAt >= account.openingBalance.effectiveAt),
+      );
+
+      const balance = accountTransactions.reduce((balance, transaction) => {
+        if (transaction.type === 'INCOME') {
+          return balance.plus(transaction.amount);
+        }
+
+        if (transaction.type === 'EXPENSE') {
+          return balance.minus(transaction.amount);
+        }
+
+        if (
+          transaction.type === 'TRANSFER' &&
+          transaction.accountId === account.id
+        ) {
+          return balance.minus(transaction.amount);
+        }
+
+        if (
+          transaction.type === 'TRANSFER' &&
+          transaction.destinationAccountId === account.id
+        ) {
+          return balance.plus(transaction.amount);
+        }
+
+        return balance;
+      }, account.balance);
+
+      return {
+        ...account,
+        balance,
+      };
+    });
+
+    return result;
   }
 
   async updateAccount(id: string, user: JwtPayload, data: UpdateAccountDto) {
@@ -74,5 +128,14 @@ export class AccountsService {
         type: data.type,
       },
     });
+  }
+
+  async getTotalBalance(user: JwtPayload) {
+    const accounts = await this.getAccounts(user);
+
+    return accounts.reduce(
+      (total, account) => total.plus(account.balance),
+      new Prisma.Decimal(0),
+    );
   }
 }

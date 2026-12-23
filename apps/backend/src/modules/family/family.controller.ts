@@ -1,12 +1,13 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
-import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
+import { Body, Controller, Get, Patch, Post, UseGuards } from '@nestjs/common';
 import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { AcceptInvitationDto } from '../../common/dto/accept-token.dto.js';
+import { CreateInvitationDto } from '../../common/dto/create-invitation.dto.js';
+import { UpdateNextExpectedIncomeDto } from '../../common/dto/update-next-expected-income.dto.js';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
 import type { JwtPayload } from '../../common/types/jwt-payload.interface.js';
 import { FamilyService } from './family.service.js';
-import { RolesGuard } from '../../common/guards/roles.guard.js';
-import { Roles } from '../../common/decorators/roles.decorator.js';
-import { CreateInvitationDto } from '../../common/dto/create-invitation.dto.js';
-import { AcceptInvitationDto } from '../../common/dto/accept-token.dto.js';
 
 @Controller('family')
 export class FamilyController {
@@ -45,5 +46,17 @@ export class FamilyController {
     @Body() data: AcceptInvitationDto,
   ) {
     return this.familyService.acceptInvitation(data.token, user.sub);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('next-expected-income')
+  updateNextExpectedIncome(
+    @CurrentUser() user: JwtPayload,
+    @Body() data: UpdateNextExpectedIncomeDto,
+  ) {
+    return this.familyService.updateNextExpectedIncome(
+      user.familyId,
+      data.nextExpectedIncomeDate,
+    );
   }
 }

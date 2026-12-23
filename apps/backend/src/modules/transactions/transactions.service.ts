@@ -71,6 +71,30 @@ export class TransactionsService {
       throw new NotFoundException('Категория не найдена');
     }
 
+    if (data.type === 'INCOME') {
+      const [transaction] = await this.prisma.$transaction([
+        this.prisma.transaction.create({
+          data: {
+            accountId: data.accountId,
+            amount: data.amount,
+            description: data.description,
+            categoryId: category.id,
+            occurredAt: data.occurredAt,
+            type: data.type,
+            familyId: user.familyId,
+            createdByUserId: user.sub,
+          },
+        }),
+        this.prisma.family.update({
+          where: { id: user.familyId },
+          data: {
+            nextExpectedIncomeDate: new Date(data.nextExpectedIncomeDate!),
+          },
+        }),
+      ]);
+      return transaction;
+    }
+
     return await this.prisma.transaction.create({
       data: {
         accountId: data.accountId,

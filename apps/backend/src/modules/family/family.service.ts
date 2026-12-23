@@ -4,8 +4,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from '../../prisma/prisma.service.js';
 import { createHash, randomBytes } from 'crypto';
+import { PrismaService } from '../../prisma/prisma.service.js';
 
 @Injectable()
 export class FamilyService {
@@ -21,6 +21,7 @@ export class FamilyService {
         name: true,
         timezone: true,
         createdAt: true,
+        nextExpectedIncomeDate: true,
       },
     });
 
@@ -71,8 +72,6 @@ export class FamilyService {
 
       const token = randomBytes(32).toString('hex');
       const tokenHash = createHash('sha256').update(token).digest('hex');
-
-      
 
       const createdInvitation = await tx.familyInvitation.create({
         data: {
@@ -174,5 +173,13 @@ export class FamilyService {
     });
 
     return acceptedInvitation;
+  }
+
+  async updateNextExpectedIncome(familyId: string, date: string) {
+    return this.prisma.family.update({
+      where: { id: familyId },
+      data: { nextExpectedIncomeDate: new Date(date) },
+      select: { id: true, nextExpectedIncomeDate: true },
+    });
   }
 }

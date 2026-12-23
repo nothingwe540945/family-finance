@@ -1,6 +1,8 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { CreatePaymentPartDto } from '../../common/dto/create-payment-part.dto.js';
@@ -14,6 +16,8 @@ type GeneratedPayment = Awaited<ReturnType<PrismaService['payment']['upsert']>>;
 @Injectable()
 export class PaymentsService {
   constructor(private readonly prisma: PrismaService) {}
+
+  private readonly logger = new Logger(PaymentsService.name);
 
   getDuePaymentTemplates(user: JwtPayload, currentDate: Date) {
     return this.prisma.paymentTemplate.findMany({
@@ -39,73 +43,82 @@ export class PaymentsService {
     for (const paymentTemplate of paymentTemplates) {
       let currentDueDate = paymentTemplate.nextDueDate;
 
-      while (
-        currentDueDate <= currentDate &&
-        (paymentTemplate.endDate === null ||
-          currentDueDate <= paymentTemplate.endDate)
-      ) {
-        const nextDueDate = getNextDueDate(
-          currentDueDate,
-          paymentTemplate.frequency,
-          paymentTemplate.interval,
+      try {
+        while (
+          currentDueDate <= currentDate &&
+          (paymentTemplate.endDate === null ||
+            currentDueDate <= paymentTemplate.endDate)
+        ) {
+          const nextDueDate = getNextDueDate(
+            currentDueDate,
+            paymentTemplate.frequency,
+            paymentTemplate.interval,
 
-          paymentTemplate.dayOfMonth ?? undefined,
-          paymentTemplate.monthOfYear ?? undefined,
-        );
+            paymentTemplate.dayOfMonth ?? undefined,
+            paymentTemplate.monthOfYear ?? undefined,
+          );
 
-        const isFinished =
-          paymentTemplate.endDate !== null &&
-          nextDueDate > paymentTemplate.endDate;
+          const isFinished =
+            paymentTemplate.endDate !== null &&
+            nextDueDate > paymentTemplate.endDate;
+          try {
+            const result = await this.prisma.$transaction(async (tx) => {
+              const result = await tx.paymentTemplate.updateMany({
+                where: {
+                  id: paymentTemplate.id,
+                  familyId: user.familyId,
+                  nextDueDate: currentDueDate,
+                },
+                data: {
+                  nextDueDate: nextDueDate,
+                  isActive: !isFinished,
+                },
+              });
 
-        try {
-          const result = await this.prisma.$transaction(async (tx) => {
-            const result = await tx.paymentTemplate.updateMany({
-              where: {
-                id: paymentTemplate.id,
-                familyId: user.familyId,
-                nextDueDate: currentDueDate,
-              },
-              data: {
-                nextDueDate: nextDueDate,
-                isActive: !isFinished,
-              },
-            });
+              if (result.count === 0) {
+                throw new ConflictException('Шаблон уже изменён');
+              }
 
-            if (result.count === 0) {
-              throw new ConflictException('Шаблон уже изменён');
-            }
-
-            const item = await tx.payment.upsert({
-              where: {
-                templateId_dueDate: {
+              const item = await tx.payment.upsert({
+                where: {
+                  templateId_dueDate: {
+                    templateId: paymentTemplate.id,
+                    dueDate: currentDueDate,
+                  },
+                },
+                create: {
+                  familyId: paymentTemplate.familyId,
                   templateId: paymentTemplate.id,
+                  name: paymentTemplate.name,
+                  amount: paymentTemplate.amount,
+                  categoryId: paymentTemplate.categoryId,
+                  originalDueDate: currentDueDate,
                   dueDate: currentDueDate,
                 },
-              },
-              create: {
-                familyId: paymentTemplate.familyId,
-                templateId: paymentTemplate.id,
-                name: paymentTemplate.name,
-                amount: paymentTemplate.amount,
-                categoryId: paymentTemplate.categoryId,
-                originalDueDate: currentDueDate,
-                dueDate: currentDueDate,
-              },
-              update: {},
+                update: {},
+              });
+              return item;
             });
-            return item;
-          });
 
-          results.push(result);
-        } catch (error) {
-          if (error instanceof ConflictException) {
-            break;
-          } else {
-            throw error;
+            results.push(result);
+          } catch (error) {
+            if (error instanceof ConflictException) {
+              break;
+            } else {
+              throw error;
+            }
           }
-        }
 
-        currentDueDate = nextDueDate;
+          currentDueDate = nextDueDate;
+        }
+      } catch (error) {
+        if (error instanceof BadRequestException) {
+          this.logger.warn(
+            `Шаблон ${paymentTemplate.id} («${paymentTemplate.name}») пропущен: ${error.message}`,
+          );
+          continue; // теперь это continue для for
+        }
+        throw error;
       }
     }
 

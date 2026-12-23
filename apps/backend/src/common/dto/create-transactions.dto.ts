@@ -1,9 +1,10 @@
 import {
   IsDateString,
-  IsDecimal,
+  IsDefined,
   IsEnum,
   IsString,
   IsUUID,
+  Matches,
   ValidateIf,
 } from 'class-validator';
 import { TransactionType } from '../../generated/prisma/enums.js';
@@ -23,7 +24,7 @@ export class CreateTransactionsDto {
   @ValidateIf((object) => object.type === 'TRANSFER')
   destinationAccountId: string;
 
-  @IsDecimal()
+  @Matches(/^(?=.*[1-9])\d+(\.\d{1,2})?$/)
   amount: string;
 
   @IsString()
@@ -31,4 +32,9 @@ export class CreateTransactionsDto {
 
   @IsDateString()
   occurredAt: string;
+
+  @ValidateIf((object) => object.type === 'INCOME')
+  @IsDefined()
+  @IsDateString()
+  nextExpectedIncomeDate?: string;
 }

@@ -144,6 +144,8 @@ model Family {
   savingsEntries SavingsEntry[]
 
   auditLogs AuditLog[]
+
+  nextExpectedIncomeDate DateTime? @db.Date
 }
 
 model FamilyMember {
