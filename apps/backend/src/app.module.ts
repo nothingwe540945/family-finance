@@ -10,6 +10,7 @@ import { FamilyModule } from './modules/family/family.module.js';
 import { PaymentTemplatesModule } from './modules/payment-template/payment-templates.module.js';
 import { PaymentsModule } from './modules/payment/payments.module.js';
 import { ReservationsModule } from './modules/reservations/reservations.module.js';
+import { SavingsModule } from './modules/savings/savings.module.js';
 import { TransactionsModule } from './modules/transactions/transactions.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 
@@ -28,6 +29,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
     PaymentsModule,
     ReservationsModule,
     BudgetsModule,
+    SavingsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
