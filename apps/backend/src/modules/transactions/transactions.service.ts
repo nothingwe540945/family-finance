@@ -6,6 +6,7 @@ import {
 import { CreateTransactionsDto } from '../../common/dto/create-transactions.dto.js';
 import { VoidTransactionDto } from '../../common/dto/void-transaction.dto.js';
 import type { JwtPayload } from '../../common/types/jwt-payload.interface.js';
+import { Prisma } from '../../generated/prisma/client.js';
 import type { CategoryType } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 
@@ -92,7 +93,11 @@ export class TransactionsService {
           },
         }),
       ]);
-      return transaction;
+
+      const part = transaction.amount
+        .mul('0.1')
+        .toDecimalPlaces(2, Prisma.Decimal.ROUND_HALF_UP);
+      return { ...transaction, savingsRecommendation: part };
     }
 
     return await this.prisma.transaction.create({
