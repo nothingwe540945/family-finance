@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Finance — веб-концепция D «Семейный планер»</title>
+    <link rel="stylesheet" href="../fonts/fonts.css" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./d.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-planner" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6.5" y="5" width="23" height="26" rx="6.5" />
+          <path d="M12 5v26" opacity=".55" />
+          <path d="M17.5 13h6.5M17.5 18h6.5M17.5 23h4" />
+          <path d="M22.5 5H28v8.5l-2.75-2L22.5 13.5V5Z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" rx="1.8" /><rect x="14" y="3" width="7" height="5" rx="1.8" /><rect x="14" y="12" width="7" height="9" rx="1.8" /><rect x="3" y="16" width="7" height="5" rx="1.8" />
+        </symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12v18l-2.2-1.4L13.6 21 12 19.6 10.4 21l-2.2-1.4L6 21V3Z" /><path d="M9 8h6M9 12h6M9 16h3" />
+        </symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h14" /><path d="m14 4 4 4-4 4" /><path d="M20 16H6" /><path d="m10 20-4-4 4-4" />
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+        </symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="6" width="18" height="14" rx="3" /><path d="M3 10h18" /><path d="M16 15h2" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.2 2.7-5.4 6-5.4s6 2.2 6 5.4" /><path d="M16 5.2a3.2 3.2 0 0 1 0 6.2" /><path d="M17.5 14.9c2.1.6 3.5 2.2 3.5 4.6" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" />
+        </symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z" /><path d="M10 19a2.2 2.2 0 0 0 4 0" />
+        </symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12h16" /><path d="m14 6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12.5 4.5 4.5L19 7.5" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.7" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />
+        </symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6L4.5 10.8 10.2 9 12 3.5Z" /><path d="M19 16.5v3M17.5 18h3" />
+        </symbol>
+        <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 3 3 10.5l6.7 2.4L12 20l3.2-6.3L21 3Z" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 5 6v5c0 4.4 2.9 8.1 7 10 4.1-1.9 7-5.6 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" /><path d="M15 8l4 4-4 4" /><path d="M19 12H9" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="board">
+      <header class="board-head">
+        <div>
+          <p class="board-kicker">Family Finance · веб-концепция D · desktop 1440 × 1024</p>
+          <h1>Семейный планер</h1>
+          <p class="board-lead">
+            Тёплый дружелюбный планер: недельная лента, закладка свободных денег, цели и рукописные
+            пометки Caveat. Светлая бумага, лаванда, персик и мята; Onest для цифр и заголовков,
+            Golos Text для текста.
+          </p>
+        </div>
+        <nav class="board-nav">
+          <a href="./index.html">← Все веб-концепции</a>
+          <a href="./concept-c.html">← Вариант C</a>
+        </nav>
+      </header>
+
+      <!-- 01 · ВХОД -->
+      <section class="artboard" data-frame="login">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">01</span> Вход</h2>
+          <p class="artboard-meta">Слева — спокойная форма на бумажной сетке, справа — живой «планер» с закладками и стикерами. На мобильном форма идёт первой.</p>
+        </div>
+        <div class="stage">
+          <div class="frame d-frame">
+            <div class="d-login">
+              <section class="d-login-form">
+                <div class="d-brand">
+                  <span class="d-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-planner" /></svg></span>
+                  <span class="d-brand-text"><strong>Family Finance</strong><small>планер нашей семьи</small></span>
+                </div>
+
+                <div class="d-form-wrap">
+                  <div class="d-form">
+                    <span class="d-hand">с возвращением!</span>
+                    <h1>Входите — <em>у нас всё записано.</em></h1>
+                    <p class="d-form-lead">
+                      Общий планер для двоих: платежи, свободные деньги и накопления на одном листе.
+                      Без таблиц и лишних слов.
+                    </p>
+                    <div class="d-form-body">
+                      <label class="d-field">
+                        <span>Email</span>
+                        <div class="d-input">
+                          <svg class="ic"><use href="#i-mail" /></svg>
+                          <input type="email" placeholder="anna@example.com" />
+                        </div>
+                      </label>
+                      <label class="d-field">
+                        <span>Пароль</span>
+                        <div class="d-input is-focus">
+                          <svg class="ic"><use href="#i-lock" /></svg>
+                          <input type="password" placeholder="Ваш пароль" />
+                          <svg class="ic"><use href="#i-eye" /></svg>
+                        </div>
+                      </label>
+                      <button class="d-btn d-btn--primary d-btn--block" type="button">Войти <svg class="ic"><use href="#i-arrow-right" /></svg></button>
+                      <div class="d-divider">или</div>
+                      <button class="d-btn d-btn--ghost d-btn--block" type="button">Создать семейный бюджет</button>
+                      <p class="d-form-note">Есть приглашение от партнёра? <a href="./index.html">Присоединиться по ссылке</a></p>
+                    </div>
+                    <p class="d-form-secure"><svg class="ic"><use href="#i-lock" /></svg>Доступ только для участников вашей семьи</p>
+                  </div>
+                </div>
+
+                <div class="d-login-foot">
+                  <span>Family Finance · 2026</span>
+                  <span>Семейный бюджет на двоих</span>
+                </div>
+              </section>
+
+              <section class="d-login-visual">
+                <div class="d-login-pill"><svg class="ic"><use href="#i-calendar" /></svg><b>12 января</b> · следующий доход</div>
+                <div class="d-login-phrase">всё под контролем</div>
+                <svg class="d-login-arrow" viewBox="0 0 92 52" fill="none" aria-hidden="true">
+                  <path d="M86 8C64 4 40 12 27 31" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="m20 21 7 11 11-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+                <div class="d-board">
+                  <span class="d-tape"></span>
+                  <span class="d-board-ribbon"></span>
+                  <div class="d-board-head">
+                    <div>
+                      <span class="d-hand">наша неделя</span>
+                      <h3>21 — 27 декабря</h3>
+                    </div>
+                    <div class="d-avatars"><span class="d-av d-av--peach">А</span><span class="d-av d-av--mint">М</span></div>
+                  </div>
+
+                  <div class="d-board-week">
+                    <div class="d-bweek"><span>Пн</span><strong>21</strong><span class="d-bweek-dot"></span></div>
+                    <div class="d-bweek"><span>Вт</span><strong>22</strong><span class="d-bweek-dot"></span></div>
+                    <div class="d-bweek"><span>Ср</span><strong>23</strong><span class="d-bweek-dot"></span></div>
+                    <div class="d-bweek has-overdue"><span>Чт</span><strong>24</strong><span class="d-bweek-dot"></span></div>
+                    <div class="d-bweek is-today"><span>Пт</span><strong>25</strong><span class="d-bweek-dot"></span></div>
+                    <div class="d-bweek"><span>Сб</span><strong>26</strong><span class="d-bweek-dot"></span></div>
+                    <div class="d-bweek"><span>Вс</span><strong>27</strong><span class="d-bweek-dot"></span></div>
+                  </div>
+
+                  <div class="d-blist">
+                    <div class="d-brow is-overdue">
+                      <span class="d-brow-date">24 дек</span>
+                      <span class="d-brow-info"><strong>Ипотека</strong><small>просрочен · оплатить сегодня</small></span>
+                      <span class="d-brow-amount">27 000 ₽</span>
+                    </div>
+                    <div class="d-brow">
+                      <span class="d-brow-date">30 дек</span>
+                      <span class="d-brow-info"><strong>Интернет</strong><small>ежемесячно · по шаблону</small></span>
+                      <span class="d-brow-amount">900 ₽</span>
+                    </div>
+                    <div class="d-brow">
+                      <span class="d-brow-date">4 янв</span>
+                      <span class="d-brow-info"><strong>Страховка</strong><small>разовый платёж</small></span>
+                      <span class="d-brow-amount">6 500 ₽</span>
+                    </div>
+                    <div class="d-brow">
+                      <span class="d-brow-date">8 янв</span>
+                      <span class="d-brow-info"><strong>Мобильная связь</strong><small>ежемесячно · по шаблону</small></span>
+                      <span class="d-brow-amount">1 800 ₽</span>
+                    </div>
+                  </div>
+
+                  <div class="d-board-free">
+                    <span>Свободные деньги</span>
+                    <strong>148 300 ₽</strong>
+                  </div>
+                </div>
+
+                <div class="d-note d-note--peach">
+                  <span class="d-tape d-tape--mint"></span>
+                  не забыть: ипотека<br />24-го!
+                  <small>уже просрочена — оплатить сегодня</small>
+                </div>
+                <div class="d-note d-note--mint">
+                  <span class="d-tape d-tape--lilac"></span>
+                  на отпуск уже<br />46 200 ₽
+                  <small>цель 120 000 ₽ · 38,5%</small>
+                </div>
+
+                <div class="d-plant" aria-hidden="true">
+                  <svg viewBox="0 0 200 240">
+                    <ellipse cx="98" cy="228" rx="58" ry="9" fill="rgba(23,18,43,.22)" />
+                    <path d="M96 162c-4-34-26-56-64-62 6 30 28 54 64 62Z" fill="#6fcaa4" />
+                    <path d="M96 162c4-38 26-62 62-70-4 34-26 60-62 70Z" fill="#bfe6d0" />
+                    <path d="M96 160c-2-44 10-76 38-98 6 34-8 70-38 98Z" fill="#3f8f6e" />
+                    <path d="M96 160c-4-40-22-68-52-82 0 32 18 64 52 82Z" fill="#2f6b55" />
+                    <path d="M96 160c6-30 22-48 48-56-4 24-20 44-48 56Z" fill="#8fdbb9" />
+                    <path d="M96 160c-2-26-14-44-34-56 2 22 14 42 34 56Z" fill="#4fa582" opacity=".85" />
+                    <path d="M62 160h68l-9 58c-.5 3-3 5-6 5H77c-3 0-5.5-2-6-5l-9-58Z" fill="#ffc08a" />
+                    <rect x="56" y="150" width="80" height="18" rx="9" fill="#ffd2a6" />
+                    <path d="M100 158v62" stroke="rgba(138,74,34,.22)" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <div class="d-login-tagline">спокойно и по-семейному</div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · DASHBOARD -->
+      <section class="artboard" data-frame="dashboard">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">02</span> Обзор</h2>
+          <p class="artboard-meta">Недельная лента, закладка свободных денег, платежи по дням, цели и правило 10%. Верхняя навигация 74 px, контент 1352 px.</p>
+        </div>
+        <div class="stage">
+          <div class="frame d-frame">
+            <div class="d-app">
+              <header class="d-topbar">
+                <div class="d-brand">
+                  <span class="d-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-planner" /></svg></span>
+                  <span class="d-brand-text"><strong>Family Finance</strong><small>планер нашей семьи</small></span>
+                </div>
+                <nav class="d-nav">
+                  <div class="d-nav-item is-active"><svg class="ic"><use href="#i-grid" /></svg>Обзор</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-receipt" /></svg>Платежи<span class="d-nav-badge">4</span></div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-swap" /></svg>Операции</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-target" /></svg>Накопления</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-wallet" /></svg>Счета</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-users" /></svg>Семья</div>
+                </nav>
+                <div class="d-top-right">
+                  <button class="d-icon-btn" type="button"><svg class="ic"><use href="#i-bell" /></svg></button>
+                  <div class="d-avatars"><span class="d-av d-av--peach d-av--sm">А</span><span class="d-av d-av--mint d-av--sm">М</span></div>
+                  <button class="d-btn d-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Операция</button>
+                </div>
+              </header>
+
+              <main class="d-main">
+                <div class="d-pagehead">
+                  <div>
+                    <div class="d-pagehead-title">
+                      <h1>Декабрь</h1>
+                      <span class="d-hand">привет, Аня и Миша!</span>
+                    </div>
+                    <p class="d-pagehead-sub">Пятница, 25 декабря · до следующего дохода 18 дней</p>
+                  </div>
+                  <div class="d-pagehead-actions">
+                    <div class="d-chip"><svg class="ic"><use href="#i-calendar" /></svg>Декабрь 2026<svg class="ic ic--trail"><use href="#i-chevron-down" /></svg></div>
+                    <button class="d-btn d-btn--ghost" type="button">Оплатить платёж</button>
+                  </div>
+                </div>
+
+                <section class="d-weekcard" aria-label="Неделя 21–27 декабря">
+                  <div class="d-week-day"><span>Пн</span><strong>21</strong><span class="d-week-tag">—</span></div>
+                  <div class="d-week-day"><span>Вт</span><strong>22</strong><span class="d-week-tag">—</span></div>
+                  <div class="d-week-day"><span>Ср</span><strong>23</strong><span class="d-week-tag">—</span></div>
+                  <div class="d-week-day is-overdue"><span>Чт</span><strong>24</strong><span class="d-week-tag">Ипотека</span></div>
+                  <div class="d-week-day is-today"><span>Пт</span><strong>25</strong><span class="d-week-tag">Сегодня</span></div>
+                  <div class="d-week-day"><span>Сб</span><strong>26</strong><span class="d-week-tag">—</span></div>
+                  <div class="d-week-day"><span>Вс</span><strong>27</strong><span class="d-week-tag">—</span></div>
+                  <div class="d-week-note">
+                    <svg class="d-week-arrow" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+                      <path d="M42 24C31 8 18 7 6 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                      <path d="m13 8-8 7 10 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="d-hand">не забудь<br /><b>про ипотеку</b></span>
+                  </div>
+                </section>
+
+                <div class="d-dash">
+                  <div class="d-dash-left">
+                    <section class="d-bookmark">
+                      <svg class="d-bm-art" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+                        <circle cx="224" cy="76" r="58" stroke="rgba(23,18,43,.15)" stroke-width="1.2" />
+                        <circle cx="224" cy="76" r="92" stroke="rgba(23,18,43,.11)" stroke-width="1.2" />
+                        <circle cx="224" cy="76" r="126" stroke="rgba(23,18,43,.08)" stroke-width="1.2" />
+                        <circle cx="224" cy="76" r="156" stroke="rgba(23,18,43,.06)" stroke-width="1.2" />
+                      </svg>
+                      <div class="d-bm-head">
+                        <p class="d-bm-label"><i></i>Свободные деньги<span>до 12 января</span></p>
+                        <div class="d-bm-actions">
+                          <button class="d-btn d-btn--sm d-btn--onpurple" type="button"><svg class="ic"><use href="#i-plus" /></svg>Добавить операцию</button>
+                          <button class="d-btn d-btn--sm d-btn--outline-ink" type="button">Оплатить</button>
+                        </div>
+                      </div>
+                      <div class="d-bm-row">
+                        <div>
+                          <p class="d-bm-value">148 300 ₽</p>
+                          <p class="d-bm-formula">Баланс <b>184 500 ₽</b> − резерв <b>36 200 ₽</b></p>
+                        </div>
+                        <span class="d-bm-hand">
+                          <svg viewBox="0 0 34 26" fill="none" aria-hidden="true">
+                            <path d="M30 5C22 6 14 11 8 22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                            <path d="m6 14 1 9 9-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                          можно тратить спокойно
+                        </span>
+                      </div>
+                      <div class="d-bm-foot">
+                        <span>Доходы<b>120 000 ₽</b></span>
+                        <span>Расходы<b>57 700 ₽</b></span>
+                        <span>Осталось в месяце<b>62 300 ₽</b></span>
+                        <span>Следующий доход<b>12 января</b></span>
+                      </div>
+                    </section>
+
+                    <section class="d-card d-paycard">
+                      <div class="d-card-head">
+                        <div>
+                          <h2>Ближайшие платежи</h2>
+                          <p>4 обязательства до 12 января</p>
+                        </div>
+                        <span class="d-link">Все платежи <svg class="ic"><use href="#i-arrow-right" /></svg></span>
+                      </div>
+                      <div class="d-paylist">
+                        <div class="d-payrow">
+                          <div class="d-date-chip is-overdue"><strong>24</strong><span>дек</span></div>
+                          <div class="d-payrow-info">
+                            <div class="d-payrow-title"><strong>Ипотека</strong><span class="d-pill d-pill--danger">Просрочен · 1 день</span></div>
+                            <p class="d-payrow-meta">Жильё · ежемесячно · по шаблону</p>
+                          </div>
+                          <span class="d-payrow-amount">27 000 ₽</span>
+                          <button class="d-paybtn is-primary" type="button">Оплатить</button>
+                        </div>
+                        <div class="d-payrow">
+                          <div class="d-date-chip"><strong>30</strong><span>дек</span></div>
+                          <div class="d-payrow-info">
+                            <div class="d-payrow-title"><strong>Интернет</strong><span class="d-pill d-pill--neutral">Через 5 дней</span></div>
+                            <p class="d-payrow-meta">Связь · ежемесячно · по шаблону</p>
+                          </div>
+                          <span class="d-payrow-amount">900 ₽</span>
+                          <button class="d-paybtn" type="button">Оплатить</button>
+                        </div>
+                        <div class="d-payrow">
+                          <div class="d-date-chip"><strong>4</strong><span>янв</span></div>
+                          <div class="d-payrow-info">
+                            <div class="d-payrow-title"><strong>Страховка</strong><span class="d-pill d-pill--neutral">Через 10 дней</span></div>
+                            <p class="d-payrow-meta">Страхование · разовый платёж</p>
+                          </div>
+                          <span class="d-payrow-amount">6 500 ₽</span>
+                          <button class="d-paybtn" type="button">Оплатить</button>
+                        </div>
+                        <div class="d-payrow">
+                          <div class="d-date-chip"><strong>8</strong><span>янв</span></div>
+                          <div class="d-payrow-info">
+                            <div class="d-payrow-title"><strong>Мобильная связь</strong><span class="d-pill d-pill--neutral">Через 14 дней</span></div>
+                            <p class="d-payrow-meta">Связь · ежемесячно · по шаблону</p>
+                          </div>
+                          <span class="d-payrow-amount">1 800 ₽</span>
+                          <button class="d-paybtn" type="button">Оплатить</button>
+                        </div>
+                      </div>
+                      <p class="d-payfoot"><svg class="ic"><use href="#i-info" /></svg>Оплата создаёт расход, закрывает часть резерва и не отключает шаблон.</p>
+                    </section>
+                  </div>
+
+                  <div class="d-dash-right">
+                    <section class="d-card d-flow">
+                      <div class="d-card-head">
+                        <h2>Доходы и расходы</h2>
+                        <span class="d-pill d-pill--lilac">Декабрь</span>
+                      </div>
+                      <div class="d-flow-grid">
+                        <div>
+                          <span class="d-flow-label"><i></i>Доходы</span>
+                          <p class="d-flow-value is-income">120 000 ₽</p>
+                        </div>
+                        <div>
+                          <span class="d-flow-label is-expense"><i></i>Расходы</span>
+                          <p class="d-flow-value">57 700 ₽</p>
+                        </div>
+                      </div>
+                      <div class="d-flow-bars">
+                        <div class="d-progress"><span style="width: 100%"></span></div>
+                        <div class="d-progress is-peach"><span style="width: 48.1%"></span></div>
+                      </div>
+                      <div class="d-flow-foot"><span>В месяце осталось</span><b>62 300 ₽</b></div>
+                    </section>
+
+                    <section class="d-card d-goals">
+                      <div class="d-card-head">
+                        <div>
+                          <h2>Наши цели</h2>
+                          <p>15 000 ₽ в общем резерве · 68 400 ₽ на целях</p>
+                        </div>
+                        <p class="d-goals-total">83 400 ₽</p>
+                      </div>
+                      <div class="d-goal-list">
+                        <div class="d-goal-item">
+                          <span class="d-goal-icon"><svg class="ic"><use href="#i-plane" /></svg></span>
+                          <div class="d-goal-main">
+                            <div class="d-goal-top"><strong>Отпуск</strong><span><b>46 200</b> / 120 000 ₽</span></div>
+                            <div class="d-progress"><span style="width: 38.5%"></span></div>
+                          </div>
+                        </div>
+                        <div class="d-goal-item">
+                          <span class="d-goal-icon is-mint"><svg class="ic"><use href="#i-shield" /></svg></span>
+                          <div class="d-goal-main">
+                            <div class="d-goal-top"><strong>Подушка безопасности</strong><span><b>22 200</b> / 50 000 ₽</span></div>
+                            <div class="d-progress is-mint"><span style="width: 44.4%"></span></div>
+                          </div>
+                        </div>
+                        <div class="d-goal-item is-reserve">
+                          <span class="d-goal-icon is-peach"><svg class="ic"><use href="#i-wallet" /></svg></span>
+                          <div class="d-goal-main">
+                            <div class="d-goal-top"><strong>Общий резерв</strong><span><b>15 000 ₽</b> · без цели и срока</span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d-goals-foot">
+                        <span>3 копилки</span>
+                        <span class="d-link">Все накопления <svg class="ic"><use href="#i-arrow-right" /></svg></span>
+                      </div>
+                    </section>
+
+                    <section class="d-rule">
+                      <span class="d-tape"></span>
+                      <div class="d-rule-copy">
+                        <span class="d-rule-label"><svg class="ic"><use href="#i-sparkle" /></svg>Правило 10%</span>
+                        <div class="d-rule-value"><strong>12 000 ₽</strong><span>с дохода 120 000 ₽</span></div>
+                        <p class="d-rule-text">Можно отложить на цель или в общий резерв — как удобнее сейчас.</p>
+                        <div class="d-rule-actions">
+                          <button class="d-btn d-btn--primary d-btn--sm" type="button">На цель</button>
+                          <button class="d-btn d-btn--ghost d-btn--sm" type="button">В резерв</button>
+                        </div>
+                      </div>
+                      <div class="d-rule-badge-wrap">
+                        <div class="d-rule-badge"><strong>10%</strong><span>с дохода</span></div>
+                        <span class="d-hand">пусть приживётся</span>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </main>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · ПЛАТЕЖИ -->
+      <section class="artboard" data-frame="payments">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">03</span> Платежи</h2>
+          <p class="artboard-meta">Список обязательств, разбор резерва и шаблоны. Резерв — это сумма будущих платежей, а не списанные со счетов деньги.</p>
+        </div>
+        <div class="stage">
+          <div class="frame d-frame">
+            <div class="d-app">
+              <header class="d-topbar">
+                <div class="d-brand">
+                  <span class="d-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-planner" /></svg></span>
+                  <span class="d-brand-text"><strong>Family Finance</strong><small>планер нашей семьи</small></span>
+                </div>
+                <nav class="d-nav">
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-grid" /></svg>Обзор</div>
+                  <div class="d-nav-item is-active"><svg class="ic"><use href="#i-receipt" /></svg>Платежи<span class="d-nav-badge">4</span></div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-swap" /></svg>Операции</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-target" /></svg>Накопления</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-wallet" /></svg>Счета</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-users" /></svg>Семья</div>
+                </nav>
+                <div class="d-top-right">
+                  <button class="d-icon-btn" type="button"><svg class="ic"><use href="#i-bell" /></svg></button>
+                  <div class="d-avatars"><span class="d-av d-av--peach d-av--sm">А</span><span class="d-av d-av--mint d-av--sm">М</span></div>
+                  <button class="d-btn d-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Операция</button>
+                </div>
+              </header>
+
+              <main class="d-main">
+                <div class="d-pagehead">
+                  <div>
+                    <div class="d-pagehead-title">
+                      <h1>Платежи</h1>
+                      <span class="d-hand">оплата в один шаг!</span>
+                    </div>
+                    <p class="d-pagehead-sub">4 обязательства до 12 января · резерв уже учтён в свободных деньгах</p>
+                  </div>
+                  <div class="d-pagehead-actions">
+                    <div class="d-chip"><svg class="ic"><use href="#i-calendar" /></svg>Декабрь — Январь<svg class="ic ic--trail"><use href="#i-chevron-down" /></svg></div>
+                    <button class="d-btn d-btn--ghost" type="button">Шаблоны</button>
+                    <button class="d-btn d-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Разовый платёж</button>
+                  </div>
+                </div>
+
+                <section class="d-summary">
+                  <div class="d-summary-card is-lilac">
+                    <small>Резерв на обязательства</small>
+                    <strong>36 200 ₽<span>4 платежа</span></strong>
+                  </div>
+                  <div class="d-summary-card">
+                    <small>Свободные деньги</small>
+                    <strong>148 300 ₽<span>после резерва</span></strong>
+                  </div>
+                  <div class="d-summary-card is-mint">
+                    <small>До следующего дохода</small>
+                    <strong>18 дней<span>12 января</span></strong>
+                  </div>
+                  <div class="d-summary-note">
+                    <span class="d-hand">оплатим ипотеку —<br />и выдохнем!</span>
+                    <svg viewBox="0 0 36 32" fill="none" aria-hidden="true">
+                      <path d="M18 4l3.6 8.4L30 14l-8.4 1.6L18 24l-3.6-8.4L6 14l8.4-1.6L18 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                      <path d="M9 26v4M7 28h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </section>
+
+                <section class="d-paygrid">
+                  <div class="d-pay-left">
+                    <div class="d-card d-tablecard">
+                      <div class="d-tabs">
+                        <div class="d-tab is-active">Предстоящие <b>4</b></div>
+                        <div class="d-tab">Оплаченные</div>
+                        <div class="d-tab">Пропущенные и отменённые</div>
+                        <span class="d-tab-note">Показаны платежи до 12 января</span>
+                      </div>
+                      <div class="d-thead"><span>Дата</span><span>Платёж</span><span>Сумма</span><span></span></div>
+                      <div class="d-tbody">
+                        <div class="d-trow">
+                          <div class="d-date-chip is-overdue"><strong>24</strong><span>дек</span></div>
+                          <div class="d-payrow-info">
+                            <div class="d-payrow-title"><strong>Ипотека</strong><span class="d-pill d-pill--danger">Просрочен · 1 день</span></div>
+                            <p class="d-payrow-meta">Жильё <i></i> ежемесячно <i></i> по шаблону</p>
+                          </div>
+                          <span class="d-payrow-amount">27 000 ₽</span>
+                          <button class="d-paybtn is-primary" type="button">Оплатить</button>
+                        </div>
+                        <div class="d-trow">
+                          <div class="d-date-chip"><strong>30</strong><span>дек</span></div>
+                          <div class="d-payrow-info">
+                            <div class="d-payrow-title"><strong>Интернет</strong><span class="d-pill d-pill--neutral">Через 5 дней</span></div>
+                            <p class="d-payrow-meta">Связь <i></i> ежемесячно <i></i> по шаблону</p>
+                          </div>
+                          <span class="d-payrow-amount">900 ₽</span>
+                          <button class="d-paybtn" type="button">Оплатить</button>
+                        </div>
+                        <div class="d-trow">
+                          <div class="d-date-chip"><strong>4</strong><span>янв</span></div>
+                          <div class="d-payrow-info">
+                            <div class="d-payrow-title"><strong>Страховка</strong><span class="d-pill d-pill--neutral">Через 10 дней</span></div>
+                            <p class="d-payrow-meta">Страхование <i></i> разовый платёж</p>
+                          </div>
+                          <span class="d-payrow-amount">6 500 ₽</span>
+                          <button class="d-paybtn" type="button">Оплатить</button>
+                        </div>
+                        <div class="d-trow">
+                          <div class="d-date-chip"><strong>8</strong><span>янв</span></div>
+                          <div class="d-payrow-info">
+                            <div class="d-payrow-title"><strong>Мобильная связь</strong><span class="d-pill d-pill--neutral">Через 14 дней</span></div>
+                            <p class="d-payrow-meta">Связь <i></i> ежемесячно <i></i> по шаблону</p>
+                          </div>
+                          <span class="d-payrow-amount">1 800 ₽</span>
+                          <button class="d-paybtn" type="button">Оплатить</button>
+                        </div>
+                      </div>
+                      <p class="d-tablefoot"><svg class="ic"><use href="#i-info" /></svg>Оплата создаёт расход, закрывает часть резерва и не отключает шаблон. Счёт для оплаты выбирается при подтверждении.</p>
+                    </div>
+
+                    <div class="d-rules">
+                      <div class="d-ruleitem">
+                        <span class="d-ruleitem-icon"><svg class="ic"><use href="#i-receipt" /></svg></span>
+                        <div><strong>Оплата — это расход</strong><span>Сумма попадает в операции и уменьшает баланс выбранного счёта.</span></div>
+                      </div>
+                      <div class="d-ruleitem">
+                        <span class="d-ruleitem-icon"><svg class="ic"><use href="#i-shield" /></svg></span>
+                        <div><strong>Резерв закрывается</strong><span>Оплаченная часть обязательства больше не резервируется.</span></div>
+                      </div>
+                      <div class="d-ruleitem">
+                        <span class="d-ruleitem-icon is-peach"><svg class="ic"><use href="#i-wallet" /></svg></span>
+                        <div><strong>Счёт — при оплате</strong><span>Резерв общий для семьи и не привязан к счёту заранее.</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-payrail">
+                    <div class="d-card d-rescard">
+                      <div class="d-card-head">
+                        <div>
+                          <h2>Из чего складывается резерв</h2>
+                          <p>Обязательства до 12 января</p>
+                        </div>
+                        <span class="d-pill d-pill--calm">100% покрыто</span>
+                      </div>
+                      <div class="d-res-total"><strong>36 200 ₽</strong><span>на 4 платежа</span></div>
+                      <div class="d-segbar">
+                        <span style="width: 74.6%; background: #8c7ae6"></span>
+                        <span style="width: 18%; background: #ffc08a"></span>
+                        <span style="width: 5%; background: #6fcaa4"></span>
+                        <span style="width: 2.4%; background: #ffd66e"></span>
+                      </div>
+                      <div class="d-legrow">
+                        <div><i style="background: #8c7ae6"></i>Ипотека<b>27 000 ₽</b></div>
+                        <div><i style="background: #ffc08a"></i>Страховка<b>6 500 ₽</b></div>
+                        <div><i style="background: #6fcaa4"></i>Мобильная связь<b>1 800 ₽</b></div>
+                        <div><i style="background: #ffd66e"></i>Интернет<b>900 ₽</b></div>
+                      </div>
+                      <div class="d-formula"><b>184 500 ₽</b><span>−</span><b>36 200 ₽</b><span>=</span><em>148 300 ₽</em><span>свободно</span></div>
+                    </div>
+
+                    <div class="d-card d-tplcard">
+                      <div class="d-card-head">
+                        <div>
+                          <h2>Шаблоны платежей</h2>
+                          <p>Повторяются автоматически</p>
+                        </div>
+                        <span class="d-link">Все <svg class="ic"><use href="#i-arrow-right" /></svg></span>
+                      </div>
+                      <div class="d-tpllist">
+                        <div class="d-tplrow">
+                          <span class="d-tplicon"><svg class="ic"><use href="#i-receipt" /></svg></span>
+                          <div><strong>Ипотека</strong><small>каждый месяц · 28 число</small></div>
+                          <b>27 000 ₽</b>
+                        </div>
+                        <div class="d-tplrow">
+                          <span class="d-tplicon is-mint"><svg class="ic"><use href="#i-receipt" /></svg></span>
+                          <div><strong>Интернет</strong><small>каждый месяц · 30 число</small></div>
+                          <b>900 ₽</b>
+                        </div>
+                        <div class="d-tplrow">
+                          <span class="d-tplicon is-peach"><svg class="ic"><use href="#i-receipt" /></svg></span>
+                          <div><strong>Мобильная связь</strong><small>каждый месяц · 8 число</small></div>
+                          <b>1 800 ₽</b>
+                        </div>
+                      </div>
+                      <div class="d-tplfoot"><svg class="ic"><use href="#i-sparkle" /></svg><span class="d-hand">Шаблоны создают платежи сами — вам остаётся подтвердить.</span></div>
+                    </div>
+                  </div>
+                </section>
+              </main>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · НАКОПЛЕНИЯ -->
+      <section class="artboard" data-frame="savings">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">04</span> Накопления</h2>
+          <p class="artboard-meta">Цели, общий резерв и рекомендация 10% с дохода. Накопления не смешиваются со свободными деньгами.</p>
+        </div>
+        <div class="stage">
+          <div class="frame d-frame">
+            <div class="d-app">
+              <header class="d-topbar">
+                <div class="d-brand">
+                  <span class="d-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-planner" /></svg></span>
+                  <span class="d-brand-text"><strong>Family Finance</strong><small>планер нашей семьи</small></span>
+                </div>
+                <nav class="d-nav">
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-grid" /></svg>Обзор</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-receipt" /></svg>Платежи<span class="d-nav-badge">4</span></div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-swap" /></svg>Операции</div>
+                  <div class="d-nav-item is-active"><svg class="ic"><use href="#i-target" /></svg>Накопления</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-wallet" /></svg>Счета</div>
+                  <div class="d-nav-item"><svg class="ic"><use href="#i-users" /></svg>Семья</div>
+                </nav>
+                <div class="d-top-right">
+                  <button class="d-icon-btn" type="button"><svg class="ic"><use href="#i-bell" /></svg></button>
+                  <div class="d-avatars"><span class="d-av d-av--peach d-av--sm">А</span><span class="d-av d-av--mint d-av--sm">М</span></div>
+                  <button class="d-btn d-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Операция</button>
+                </div>
+              </header>
+
+              <main class="d-main">
+                <div class="d-pagehead">
+                  <div>
+                    <div class="d-pagehead-title">
+                      <h1>Накопления</h1>
+                      <span class="d-hand">копим понемногу!</span>
+                    </div>
+                    <p class="d-pagehead-sub">Цели и общий резерв · правило 10% с каждого дохода</p>
+                  </div>
+                  <div class="d-pagehead-actions">
+                    <button class="d-btn d-btn--ghost" type="button"><svg class="ic"><use href="#i-plus" /></svg>Новая цель</button>
+                    <button class="d-btn d-btn--primary" type="button">Пополнить накопления</button>
+                  </div>
+                </div>
+
+                <section class="d-sav-hero">
+                  <div class="d-sav-total">
+                    <p class="d-sav-label"><i></i>Всего накоплено</p>
+                    <strong>83 400 ₽</strong>
+                    <div class="d-sav-split">
+                      <span><i style="background: #8c7ae6"></i>На целях <b>68 400 ₽</b></span>
+                      <span><i style="background: #f5a55e"></i>Общий резерв <b>15 000 ₽</b></span>
+                    </div>
+                    <div class="d-sav-bar"><span></span><span></span></div>
+                  </div>
+
+                  <div class="d-sav-rule">
+                    <div class="d-sav-rule-copy">
+                      <span class="d-rule-label"><svg class="ic"><use href="#i-sparkle" /></svg>Правило 10%</span>
+                      <div class="d-rule-value"><strong>12 000 ₽</strong><span>с последнего дохода 120 000 ₽</span></div>
+                      <p class="d-rule-text">Можно отложить на цель или в общий резерв — как удобнее сейчас.</p>
+                      <div class="d-rule-actions">
+                        <button class="d-btn d-btn--primary d-btn--sm" type="button">На цель</button>
+                        <button class="d-btn d-btn--ghost d-btn--sm" type="button">В резерв</button>
+                      </div>
+                    </div>
+                    <div class="d-rule-badge-wrap">
+                      <div class="d-rule-badge"><strong>10%</strong><span>с дохода</span></div>
+                      <span class="d-hand">пусть приживётся</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="d-sav-grid">
+                  <article class="d-goalcard">
+                    <div class="d-goalcard-art">
+                      <svg viewBox="0 0 400 126" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="dTripSky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#c5b7f5" /><stop offset="1" stop-color="#eee8ff" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="400" height="126" fill="url(#dTripSky)" />
+                        <circle cx="302" cy="46" r="46" fill="rgba(255,255,255,.28)" />
+                        <circle cx="302" cy="46" r="28" fill="#ffc08a" />
+                        <circle cx="292" cy="38" r="8" fill="rgba(255,255,255,.34)" />
+                        <g fill="rgba(255,255,255,.72)">
+                          <ellipse cx="74" cy="28" rx="30" ry="10" /><ellipse cx="96" cy="23" rx="20" ry="9" />
+                          <ellipse cx="352" cy="90" rx="28" ry="8" opacity=".7" />
+                        </g>
+                        <path d="M0 104 64 72l54 20 58-34 62 36 60-22 62 28 40-16v46H0Z" fill="#b9abf1" />
+                        <path d="M0 116 58 92l62 16 70-28 66 28 66-18 78 24v26H0Z" fill="#9482e8" />
+                        <path d="M0 126 48 108l68 12 82-24 74 24 62-12 66 18v16H0Z" fill="#7764df" />
+                        <path d="M34 50c54-26 108-22 168-8" fill="none" stroke="rgba(39,33,61,.36)" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" />
+                        <path d="m206 34 18 8-17 8 3-8-4-8Z" fill="#27213d" />
+                        <g fill="rgba(255,255,255,.75)">
+                          <circle cx="34" cy="76" r="2" /><circle cx="356" cy="24" r="2" /><circle cx="238" cy="16" r="1.5" />
+                        </g>
+                      </svg>
+                      <span class="d-goalcard-tag">Отпуск · август 2027</span>
+                    </div>
+                    <div class="d-goalcard-body">
+                      <div class="d-goalcard-head"><h3>Отпуск</h3><span>цель 120 000 ₽</span></div>
+                      <div class="d-goalcard-sum"><strong>46 200 ₽</strong><span>из 120 000 ₽</span></div>
+                      <div class="d-progress"><span style="width: 38.5%"></span></div>
+                      <p class="d-goalcard-desc">Море, поезд и две недели без рабочих чатов.</p>
+                      <div class="d-goalcard-foot">
+                        <span class="d-goalcard-pct"><strong>38,5%</strong> осталось 73 800 ₽</span>
+                        <button class="d-goalbtn" type="button"><svg class="ic"><use href="#i-plus" /></svg>Пополнить</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="d-goalcard">
+                    <div class="d-goalcard-art">
+                      <svg viewBox="0 0 400 126" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="dShieldSky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#c2ecd6" /><stop offset="1" stop-color="#eefaf3" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="400" height="126" fill="url(#dShieldSky)" />
+                        <circle cx="66" cy="60" r="46" fill="rgba(255,255,255,.42)" />
+                        <circle cx="66" cy="60" r="28" fill="none" stroke="rgba(35,104,77,.16)" stroke-width="1.5" />
+                        <circle cx="338" cy="32" r="24" fill="rgba(255,255,255,.55)" />
+                        <circle cx="354" cy="88" r="10" fill="rgba(245,165,94,.6)" />
+                        <circle cx="42" cy="100" r="6" fill="rgba(111,202,164,.75)" />
+                        <path d="M200 10l56 19v35c0 29-21 46-56 58-35-12-56-29-56-58V29l56-19Z" fill="rgba(255,255,255,.86)" stroke="#2f8e69" stroke-width="2.2" stroke-linejoin="round" />
+                        <path d="M200 22l45 15v28c0 23-16 37-45 47-29-10-45-24-45-47V37l45-15Z" fill="rgba(191,230,208,.55)" />
+                        <path d="m177 66 16 16 32-36" fill="none" stroke="#23684d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                        <g fill="rgba(255,255,255,.8)">
+                          <circle cx="118" cy="30" r="2.2" /><circle cx="292" cy="70" r="2" /><circle cx="134" cy="96" r="1.6" />
+                        </g>
+                      </svg>
+                      <span class="d-goalcard-tag">Без срока</span>
+                    </div>
+                    <div class="d-goalcard-body">
+                      <div class="d-goalcard-head"><h3>Подушка безопасности</h3><span>цель 50 000 ₽</span></div>
+                      <div class="d-goalcard-sum"><strong>22 200 ₽</strong><span>из 50 000 ₽</span></div>
+                      <div class="d-progress is-mint"><span style="width: 44.4%"></span></div>
+                      <p class="d-goalcard-desc">Спокойствие на случай сюрпризов — копится понемногу.</p>
+                      <div class="d-goalcard-foot">
+                        <span class="d-goalcard-pct is-mint"><strong>44,4%</strong> осталось 27 800 ₽</span>
+                        <button class="d-goalbtn" type="button"><svg class="ic"><use href="#i-plus" /></svg>Пополнить</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="d-goalcard">
+                    <div class="d-goalcard-art">
+                      <svg viewBox="0 0 400 126" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="dReserveSky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#ffd9b6" /><stop offset="1" stop-color="#fff3e6" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="400" height="126" fill="url(#dReserveSky)" />
+                        <circle cx="200" cy="64" r="58" fill="rgba(255,255,255,.34)" />
+                        <circle cx="200" cy="64" r="44" fill="none" stroke="rgba(138,74,34,.2)" stroke-width="1.6" />
+                        <circle cx="200" cy="64" r="31" fill="none" stroke="rgba(138,74,34,.3)" stroke-width="1.6" />
+                        <circle cx="200" cy="64" r="20" fill="#f5a55e" />
+                        <path d="M200 56v16M192 64h16" stroke="#5a2e12" stroke-width="2.6" stroke-linecap="round" />
+                        <g fill="rgba(255,255,255,.7)">
+                          <ellipse cx="70" cy="34" rx="30" ry="10" /><ellipse cx="330" cy="94" rx="26" ry="8" />
+                        </g>
+                        <g fill="rgba(138,74,34,.32)">
+                          <circle cx="102" cy="92" r="2" /><circle cx="312" cy="28" r="2.2" /><circle cx="336" cy="56" r="1.4" />
+                        </g>
+                        <path d="M46 22l3 7 7 1-5 5 1 7-6-3.5L40 42l1-7-5-5 7-1 3-7Z" fill="rgba(255,255,255,.85)" />
+                      </svg>
+                      <span class="d-goalcard-tag">Без цели</span>
+                    </div>
+                    <div class="d-goalcard-body">
+                      <div class="d-goalcard-head"><h3>Общий резерв</h3><span>в любой момент</span></div>
+                      <div class="d-goalcard-sum"><strong>15 000 ₽</strong><span>отложено</span></div>
+                      <div class="d-progress is-full"><span style="width: 100%"></span></div>
+                      <p class="d-goalcard-desc">Деньги без конкретной цели — можно пополнить или перевести на цель.</p>
+                      <div class="d-goalcard-foot">
+                        <span class="d-goalcard-pct is-peach"><strong>Гибко</strong> без срока и цели</span>
+                        <button class="d-goalbtn" type="button"><svg class="ic"><use href="#i-plus" /></svg>Отложить</button>
+                      </div>
+                    </div>
+                  </article>
+                </section>
+
+                <section class="d-card d-history">
+                  <div class="d-history-head">
+                    <h2>Последние движения</h2>
+                    <span class="d-link">Вся история <svg class="ic"><use href="#i-arrow-right" /></svg></span>
+                  </div>
+                  <div class="d-hcols"><span></span><span>Куда</span><span>Дата</span><span>Тип</span><span>Сумма</span></div>
+                  <div class="d-hlist">
+                    <div class="d-hrow">
+                      <span class="d-hist-icon"><svg class="ic"><use href="#i-plus" /></svg></span>
+                      <strong>Отпуск</strong>
+                      <span>20 декабря 2026</span>
+                      <span>Пополнение</span>
+                      <span class="d-hamount">+6 000 ₽</span>
+                    </div>
+                    <div class="d-hrow">
+                      <span class="d-hist-icon is-mint"><svg class="ic"><use href="#i-plus" /></svg></span>
+                      <strong>Подушка безопасности</strong>
+                      <span>12 декабря 2026</span>
+                      <span>Пополнение</span>
+                      <span class="d-hamount">+2 200 ₽</span>
+                    </div>
+                    <div class="d-hrow">
+                      <span class="d-hist-icon is-peach"><svg class="ic"><use href="#i-plus" /></svg></span>
+                      <strong>Общий резерв</strong>
+                      <span>5 декабря 2026</span>
+                      <span>Пополнение</span>
+                      <span class="d-hamount">+1 500 ₽</span>
+                    </div>
+                    <div class="d-hrow">
+                      <span class="d-hist-icon"><svg class="ic"><use href="#i-plus" /></svg></span>
+                      <strong>Отпуск</strong>
+                      <span>1 декабря 2026</span>
+                      <span>Пополнение</span>
+                      <span class="d-hamount">+4 000 ₽</span>
+                    </div>
+                  </div>
+                </section>
+              </main>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · UI-КИТ -->
+      <section class="artboard" data-frame="kit">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">05</span> UI-кит и адаптация</h2>
+          <p class="artboard-meta">Токены, шрифты, компоненты и сетка «Семейного планера»: светлая бумага, лаванда, персик и мята плюс рукописные пометки.</p>
+        </div>
+        <div class="stage">
+          <div class="frame d-frame">
+            <div class="d-kit">
+              <header class="d-kit-head">
+                <div>
+                  <p class="d-hand">заметки на полях</p>
+                  <h1>UI-кит · Семейный планер</h1>
+                </div>
+                <span>Веб-концепция D · desktop 1440 × 1024<br />Адаптация для tablet и mobile описана в правой колонке</span>
+              </header>
+
+              <div class="d-kit-grid">
+                <div class="d-kit-col">
+                  <div class="d-kit-card">
+                    <div class="d-kit-title"><h3>Бренд и характер</h3><span>01</span></div>
+                    <div class="d-kit-brand-row">
+                      <span class="d-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-planner" /></svg></span>
+                      <span><strong>Family Finance</strong><small>планер нашей семьи</small></span>
+                    </div>
+                    <p class="d-kit-note">Планер с закладкой — знак общего расписания и привычки записывать важное. Лаванда отвечает за деньги, персик — за тёплые акценты, мята — за спокойные статусы.</p>
+                  </div>
+
+                  <div class="d-kit-card">
+                    <div class="d-kit-title"><h3>Типографика</h3><span>Onest · Golos Text · Caveat</span></div>
+                    <div class="d-type-row"><span class="d-type-display">148 300 ₽</span><span>Onest 800 · 73/70</span></div>
+                    <div class="d-type-row"><span class="d-type-h2">Ближайшие платежи</span><span>Onest 700 · 18–24</span></div>
+                    <div class="d-type-row"><span class="d-type-body">Баланс счетов, резерв и обязательства — простыми словами.</span><span>Golos Text · 12–14</span></div>
+                    <div class="d-type-row"><span class="d-type-hand">можно тратить спокойно</span><span>Caveat 600 · пометки</span></div>
+                    <p class="d-kit-note">Onest держит цифры и заголовки, Golos Text — текст и интерфейс. Caveat появляется 1–2 раза на экран, только для человеческих пометок, и никогда не заменяет данные.</p>
+                  </div>
+
+                  <div class="d-kit-card">
+                    <div class="d-kit-title"><h3>Иконки</h3><span>24 px · штрих 1.7</span></div>
+                    <div class="d-kit-icons">
+                      <span class="d-kit-icon"><svg class="ic"><use href="#i-planner" /></svg></span>
+                      <span class="d-kit-icon"><svg class="ic"><use href="#i-grid" /></svg></span>
+                      <span class="d-kit-icon"><svg class="ic"><use href="#i-receipt" /></svg></span>
+                      <span class="d-kit-icon"><svg class="ic"><use href="#i-swap" /></svg></span>
+                      <span class="d-kit-icon"><svg class="ic"><use href="#i-target" /></svg></span>
+                      <span class="d-kit-icon"><svg class="ic"><use href="#i-wallet" /></svg></span>
+                      <span class="d-kit-icon"><svg class="ic"><use href="#i-users" /></svg></span>
+                      <span class="d-kit-icon"><svg class="ic"><use href="#i-shield" /></svg></span>
+                    </div>
+                  </div>
+
+                  <div class="d-kit-card d-kit-rhythm">
+                    <div>
+                      <div class="d-kit-title"><h3>Форма и ритм</h3><span>радиусы · отступы</span></div>
+                      <div class="d-kit-sub">Радиусы: 11 · 14 · 18 · 24</div>
+                      <div class="d-kit-radii">
+                        <span class="d-kit-radius" style="border-radius: 11px">11</span>
+                        <span class="d-kit-radius" style="border-radius: 14px">14</span>
+                        <span class="d-kit-radius" style="border-radius: 18px">18</span>
+                        <span class="d-kit-radius" style="border-radius: 24px">24</span>
+                        <span class="d-kit-radius" style="border-radius: 999px; width: 82px">pill</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="d-kit-sub">Шкала отступов: 4 · 8 · 12 · 16 · 24 · 32 · 40 · 48</div>
+                      <div class="d-kit-space">
+                        <i style="height: 9%"></i><i style="height: 18%"></i><i style="height: 26%"></i>
+                        <i style="height: 34%"></i><i style="height: 50%"></i><i style="height: 67%"></i>
+                        <i style="height: 84%"></i><i style="height: 100%"></i>
+                      </div>
+                      <div class="d-kit-space-scale"><span>4</span><span>8</span><span>12</span><span>16</span><span>24</span><span>32</span><span>40</span><span>48</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-kit-col">
+                  <div class="d-kit-card">
+                    <div class="d-kit-title"><h3>Цвет</h3><span>8 токенов</span></div>
+                    <div class="d-swatches">
+                      <div class="d-swatch"><i style="background: #27213d"></i><b>Чернила</b><span>#27213D</span></div>
+                      <div class="d-swatch"><i style="background: #6c58d9"></i><b>Лаванда+</b><span>#6C58D9</span></div>
+                      <div class="d-swatch"><i style="background: #8c7ae6"></i><b>Лаванда</b><span>#8C7AE6</span></div>
+                      <div class="d-swatch"><i style="background: #ece8fb"></i><b>Туман</b><span>#ECE8FB</span></div>
+                      <div class="d-swatch"><i style="background: #ffc08a"></i><b>Персик</b><span>#FFC08A</span></div>
+                      <div class="d-swatch"><i style="background: #bfe6d0"></i><b>Мята</b><span>#BFE6D0</span></div>
+                      <div class="d-swatch"><i style="background: #fffdf8"></i><b>Бумага</b><span>#FFFDF8</span></div>
+                      <div class="d-swatch"><i style="background: #a94130"></i><b>Тревога</b><span>#A94130</span></div>
+                    </div>
+                  </div>
+
+                  <div class="d-kit-card">
+                    <div class="d-kit-title"><h3>Иллюстрации</h3><span>SVG · без стоков</span></div>
+                    <div class="d-kit-illus">
+                      <div class="d-kit-illus-tile">
+                        <svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                          <rect width="120" height="72" fill="#cbbff7" />
+                          <circle cx="92" cy="22" r="20" fill="rgba(255,255,255,.26)" />
+                          <circle cx="92" cy="22" r="11" fill="#ffc08a" />
+                          <path d="M0 58 24 40l20 12 24-20 24 22 16-10 12 8v20H0Z" fill="#b9abf1" />
+                          <path d="M0 66 22 52l24 10 28-16 24 16 22-8v18H0Z" fill="#806de4" />
+                          <path d="M12 24c18-8 34-7 52-2" fill="none" stroke="rgba(39,33,61,.4)" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" />
+                        </svg>
+                      </div>
+                      <div class="d-kit-illus-tile">
+                        <svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                          <rect width="120" height="72" fill="#c9eedb" />
+                          <circle cx="24" cy="56" r="26" fill="rgba(255,255,255,.42)" />
+                          <circle cx="102" cy="16" r="8" fill="rgba(255,255,255,.6)" />
+                          <circle cx="100" cy="58" r="5" fill="rgba(245,165,94,.7)" />
+                          <path d="M60 11l18 6v12c0 10-7 16-18 20-11-4-18-10-18-20V17l18-6Z" fill="rgba(255,255,255,.9)" stroke="#2f8e69" stroke-width="1.6" stroke-linejoin="round" />
+                          <path d="m52 31 6 6 11-13" fill="none" stroke="#23684d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                      <div class="d-kit-illus-tile">
+                        <svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                          <rect width="120" height="72" fill="#ffe0c2" />
+                          <circle cx="60" cy="36" r="30" fill="rgba(255,255,255,.34)" />
+                          <circle cx="60" cy="36" r="22" fill="none" stroke="rgba(138,74,34,.2)" />
+                          <circle cx="60" cy="36" r="15" fill="none" stroke="rgba(138,74,34,.32)" />
+                          <circle cx="60" cy="36" r="9" fill="#f5a55e" />
+                          <path d="M60 32v8M56 36h8" stroke="#5a2e12" stroke-width="1.8" stroke-linecap="round" />
+                          <path d="M22 18l2 5 5 .7-3.6 3.5.8 5-4.2-2.5-4.2 2.5.8-5L15 23.7l5-.7 2-5Z" fill="rgba(255,255,255,.8)" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-kit-card d-kit-mood">
+                    <div>
+                      <div class="d-kit-title"><h3>Настроение</h3><span>тёплый планер</span></div>
+                      <p>Светлая бумага, лаванда, персик и мята. Как будто открыли общий блокнот на кухонном столе: всё под рукой, ничего не давит, а важное само попадается на глаза.</p>
+                      <span class="d-hand">Планы — на бумаге,<br />спокойствие — в цифрах.</span>
+                    </div>
+                    <div class="d-kit-mood-art" aria-hidden="true">
+                      <div class="d-mood-bookmark">
+                        <small>Свободные деньги</small>
+                        <strong>148 300 ₽</strong>
+                        <span class="d-hand">можно тратить спокойно</span>
+                      </div>
+                      <div class="d-mood-sticker"><span class="d-hand">ипотека<br />24-го!</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-kit-col">
+                  <div class="d-kit-card">
+                    <div class="d-kit-title"><h3>Компоненты</h3><span>состояния</span></div>
+                    <div class="d-kit-btns">
+                      <button class="d-btn d-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Операция</button>
+                      <button class="d-btn d-btn--ghost" type="button">Шаблоны</button>
+                      <button class="d-btn d-btn--primary d-btn--sm" type="button">Оплатить</button>
+                      <button class="d-btn d-btn--soft d-btn--sm" type="button">На цель</button>
+                    </div>
+                    <div class="d-kit-fields">
+                      <label class="d-field"><span>Email</span><div class="d-input"><svg class="ic"><use href="#i-mail" /></svg><input type="email" placeholder="anna@example.com" /></div></label>
+                      <label class="d-field"><span>Пароль · фокус</span><div class="d-input is-focus"><svg class="ic"><use href="#i-lock" /></svg><input type="password" placeholder="••••••••" /></div></label>
+                    </div>
+                    <div class="d-kit-samples">
+                      <span class="d-pill d-pill--danger">Просрочен · 1 день</span>
+                      <span class="d-pill d-pill--calm">Оплачено</span>
+                      <span class="d-pill d-pill--neutral">Через 5 дней</span>
+                      <span class="d-pill d-pill--lilac">10% с дохода</span>
+                      <span class="d-kit-date is-overdue">24 дек</span>
+                      <span class="d-kit-date">30 дек</span>
+                    </div>
+                    <div class="d-kit-progress">
+                      <div><span>Отпуск</span><b>46 200 / 120 000 ₽ · 38,5%</b></div>
+                      <div class="d-progress"><span style="width: 38.5%"></span></div>
+                    </div>
+                  </div>
+
+                  <div class="d-kit-card">
+                    <div class="d-kit-title"><h3>Сетка и адаптация</h3><span>desktop → mobile</span></div>
+                    <div class="d-kit-responsive" aria-hidden="true">
+                      <div class="d-kit-dev-wrap">
+                        <div class="d-kit-dev d-kit-dev--desktop"><span class="d-kit-dev-side"></span><div class="d-kit-dev-body"><b></b><i></i><i></i></div></div>
+                        <span>Desktop · ≥ 1280</span>
+                      </div>
+                      <div class="d-kit-dev-wrap">
+                        <div class="d-kit-dev d-kit-dev--tablet"><span class="d-kit-dev-bar"></span><div class="d-kit-dev-cols"><i></i><i></i><i></i></div></div>
+                        <span>Tablet · 768–1279</span>
+                      </div>
+                      <div class="d-kit-dev-wrap">
+                        <div class="d-kit-dev d-kit-dev--mobile"><span class="d-kit-dev-notch"></span><div class="d-kit-dev-body"><i></i></div><span class="d-kit-dev-tabs"></span></div>
+                        <span>Mobile</span>
+                      </div>
+                    </div>
+                    <div class="d-kit-meta">
+                      <div class="d-kit-meta-item">
+                        <svg class="ic"><use href="#i-grid" /></svg>
+                        <div><strong>Desktop · ≥ 1280 px</strong><span>Верхнее меню 74 px, контент 1352 px, две колонки 1.48fr / 1fr, зазоры 14–18 px.</span></div>
+                      </div>
+                      <div class="d-kit-meta-item">
+                        <svg class="ic"><use href="#i-swap" /></svg>
+                        <div><strong>Tablet · 768–1279 px</strong><span>Меню сжимается до иконок, правая колонка уходит под основную, карточки — в 2 колонки.</span></div>
+                      </div>
+                      <div class="d-kit-meta-item">
+                        <svg class="ic"><use href="#i-users" /></svg>
+                        <div><strong>Mobile · &lt; 768 px</strong><span>Нижняя панель из 4 вкладок, одна колонка, недельная лента листается. Мобильный макет — <b>../04-semeynyy-planer.png</b>.</span></div>
+                      </div>
+                      <div class="d-kit-meta-item">
+                        <svg class="ic"><use href="#i-shield" /></svg>
+                        <div><strong>Доступность</strong><span>Контраст ≥ 4.5:1, фокус-кольцо лавандой, зоны нажатия ≥ 44 px, reduced-motion, суммы через Intl.</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-kit-card d-kit-tone">
+                    <div class="d-kit-title"><h3>Тон текста</h3><span>по-семейному, без вины</span></div>
+                    <div class="d-kit-tone-item">
+                      <span>Ошибка: недостаточно средств</span>
+                      <strong>На счёте пока меньше — выберите другой счёт или пополните этот.</strong>
+                    </div>
+                    <div class="d-kit-tone-item">
+                      <span>Списано 27 000 ₽</span>
+                      <strong>Ипотека оплачена. Резерв уменьшился на 27 000 ₽ — свободные деньги не изменились.</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      (() => {
+        const frameId = new URLSearchParams(location.search).get("frame");
+        const root = document.documentElement;
+        if (frameId) {
+          root.classList.add("export");
+          const target = document.querySelector(`.artboard[data-frame="${frameId}"]`);
+          if (target) {
+            document.querySelectorAll(".artboard").forEach((a) => {
+              if (a !== target) a.remove();
+            });
+          }
+          return;
+        }
+        const layout = () => {
+          document.querySelectorAll(".artboard").forEach((a) => {
+            const stage = a.querySelector(".stage");
+            if (!stage) return;
+            a.style.setProperty("--scale", String(stage.clientWidth / 1440));
+          });
+        };
+        layout();
+        window.addEventListener("resize", layout);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      })();
+    </script>
+  </body>
+</html>

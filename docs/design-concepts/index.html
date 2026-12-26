@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Finance — дизайн-концепции</title>
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: #e8e6e0;
+        color: #20231f;
+        font-family: "Golos Text", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 1780px;
+        margin: 0 auto;
+        padding: 44px 32px 80px;
+      }
+
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px 48px;
+        margin-bottom: 36px;
+      }
+
+      .intro-kicker {
+        margin: 0 0 10px;
+        color: #5d645d;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .intro h1 {
+        margin: 0;
+        max-width: 720px;
+        font-family: "Onest", "Segoe UI", sans-serif;
+        font-size: clamp(28px, 3vw, 44px);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+
+      .intro p {
+        margin: 0;
+        max-width: 480px;
+        color: #555c55;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .concepts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+        gap: 34px;
+        align-items: start;
+      }
+
+      .concept {
+        padding: 24px 22px 26px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.46);
+      }
+
+      html[data-only] .intro {
+        display: none;
+      }
+
+      html[data-only="a"] .concept:not(#a),
+      html[data-only="b"] .concept:not(#b),
+      html[data-only="c"] .concept:not(#c),
+      html[data-only="d"] .concept:not(#d) {
+        display: none;
+      }
+
+      .concept-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .concept-index {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #22261f;
+        color: #f5f3ec;
+        font-family: "Onest", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .concept-title {
+        margin: 0;
+        font-family: "Onest", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .concept-sub {
+        margin: 4px 0 0;
+        color: #5d645d;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+
+      .swatches {
+        display: flex;
+        flex: none;
+        gap: 5px;
+        padding-top: 5px;
+      }
+
+      .swatches span {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      .phone-wrap {
+        display: flex;
+        justify-content: center;
+        padding: 6px 0 4px;
+      }
+
+      .phone {
+        width: 390px;
+        height: 844px;
+        padding: 10px;
+        border-radius: 50px;
+        background: #171916;
+        box-shadow:
+          0 28px 60px rgba(27, 31, 26, 0.2),
+          0 4px 12px rgba(27, 31, 26, 0.12),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      .screen {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        border-radius: 40px;
+        overflow: hidden;
+      }
+
+      .icon {
+        display: block;
+        width: 20px;
+        height: 20px;
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-width: 56px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .nav-label {
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1.1;
+      }
+
+      /* ============================================================
+         A. ДОМАШНИЙ ГРОССБУХ
+         ============================================================ */
+
+      .a-screen {
+        padding: 22px 20px 0 26px;
+        background-color: #eef2ea;
+        background-image: radial-gradient(rgba(25, 37, 31, 0.05) 0.6px, transparent 0.6px);
+        background-size: 4px 4px;
+        color: #19251f;
+        font-family: "Golos Text", "Segoe UI", sans-serif;
+        font-feature-settings: "tnum" 1;
+      }
+
+      .a-screen::before {
+        content: "";
+        position: absolute;
+        top: 22px;
+        bottom: 72px;
+        left: 14px;
+        width: 1px;
+        background: rgba(31, 91, 70, 0.42);
+      }
+
+      .a-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .a-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        color: #506257;
+        font-size: 12px;
+      }
+
+      .a-top strong {
+        color: #19251f;
+        font-weight: 600;
+      }
+
+      .a-hero {
+        padding-bottom: 16px;
+        border-bottom: 1.5px solid rgba(25, 37, 31, 0.55);
+      }
+
+      .a-label {
+        margin: 0 0 4px;
+        color: #506257;
+        font-size: 12.5px;
+        font-weight: 500;
+      }
+
+      .a-hero-value {
+        margin: 0;
+        color: #1f5b46;
+        font-size: 45px;
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+      }
+
+      .a-hero-note {
+        margin: 8px 0 0;
+        color: #506257;
+        font-size: 11.5px;
+      }
+
+      .a-ledger {
+        border-bottom: 1px solid rgba(25, 37, 31, 0.22);
+      }
+
+      .a-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid rgba(25, 37, 31, 0.14);
+      }
+
+      .a-row:last-child {
+        border-bottom: 0;
+      }
+
+      .a-row-name {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .a-row-value {
+        font-size: 14.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .a-month {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 12px 0 11px;
+        border-bottom: 1px solid rgba(25, 37, 31, 0.22);
+      }
+
+      .a-month-label {
+        display: block;
+        margin-bottom: 2px;
+        color: #506257;
+        font-size: 11px;
+      }
+
+      .a-month-value {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .a-month-value.is-income {
+        color: #1f5b46;
+      }
+
+      .a-section {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 14px 0 2px;
+      }
+
+      .a-section h3 {
+        margin: 0;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+
+      .a-section span {
+        color: #4f6257;
+        font-size: 11px;
+      }
+
+      .a-payments {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .a-payment {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 12px;
+        padding: 7.5px 0;
+        border-bottom: 1px dotted rgba(25, 37, 31, 0.24);
+      }
+
+      .a-payment:last-child {
+        border-bottom: 0;
+      }
+
+      .a-payment-name {
+        overflow: hidden;
+        font-size: 13px;
+        font-weight: 500;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .a-payment-date {
+        margin-left: 7px;
+        color: #4f6257;
+        font-size: 11px;
+      }
+
+      .a-payment-date.is-overdue {
+        color: #b94630;
+        font-weight: 600;
+      }
+
+      .a-payment-value {
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .a-savings {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(25, 37, 31, 0.22);
+      }
+
+      .a-savings-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 7px;
+      }
+
+      .a-savings-head h3 {
+        margin: 0;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+
+      .a-savings-head strong {
+        font-size: 14.5px;
+        font-weight: 600;
+      }
+
+      .a-goal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+        color: #506257;
+        font-size: 10.5px;
+      }
+
+      .a-goal-name {
+        width: 68px;
+        flex: none;
+        color: #19251f;
+        font-weight: 500;
+      }
+
+      .a-track {
+        flex: 1;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(31, 91, 70, 0.14);
+        overflow: hidden;
+      }
+
+      .a-fill {
+        height: 100%;
+        background: #1f5b46;
+      }
+
+      .a-fill.is-brass {
+        background: #b78a36;
+      }
+
+      .a-goal-value {
+        flex: none;
+        width: 100px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .a-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 62px;
+        margin: auto -20px 0 -26px;
+        padding: 0 24px 4px 28px;
+        border-top: 1px solid rgba(25, 37, 31, 0.26);
+        background: rgba(238, 242, 234, 0.94);
+        color: #4f6257;
+      }
+
+      .a-nav .nav-item {
+        color: #4f6257;
+        font-size: 10px;
+      }
+
+      .a-nav .nav-item.is-active {
+        color: #1f5b46;
+        font-weight: 700;
+      }
+
+      .a-nav .nav-item.is-active .icon {
+        stroke-width: 2.2;
+      }
+
+      /* ============================================================
+         B. КОНВЕРТЫ
+         ============================================================ */
+
+      .b-screen {
+        padding: 20px 18px 0;
+        background: #faf7ef;
+        color: #141b35;
+        font-family: "Golos Text", "Segoe UI", sans-serif;
+      }
+
+      .b-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .b-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .b-brand {
+        font-family: "Unbounded", "Onest", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .b-period {
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #f5d45e;
+        color: #141b35;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .b-ticket {
+        position: relative;
+        margin: 0 2px;
+        padding: 16px 18px 17px;
+        border-radius: 15px;
+        background: #2548e8;
+        color: #faf7ef;
+        box-shadow: 5px 5px 0 #141b35;
+      }
+
+      .b-ticket::before,
+      .b-ticket::after {
+        content: "";
+        position: absolute;
+        top: 67px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #faf7ef;
+      }
+
+      .b-ticket::before {
+        left: -9px;
+      }
+
+      .b-ticket::after {
+        right: -9px;
+      }
+
+      .b-ticket-label {
+        margin: 0;
+        color: rgba(250, 247, 239, 0.94);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .b-ticket-value {
+        margin: 2px 0 0;
+        color: #f5d45e;
+        font-family: "Unbounded", "Onest", sans-serif;
+        font-size: 33px;
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+      }
+
+      .b-ticket-perf {
+        height: 1px;
+        margin: 11px 0 9px;
+        background-image: linear-gradient(90deg, rgba(250, 247, 239, 0.65) 50%, transparent 50%);
+        background-size: 10px 1px;
+      }
+
+      .b-ticket-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: rgba(250, 247, 239, 0.86);
+        font-size: 10.5px;
+      }
+
+      .b-ticket-foot strong {
+        color: #faf7ef;
+        font-weight: 600;
+      }
+
+      .b-envelopes {
+        position: relative;
+        height: 128px;
+        margin: 18px 2px 0;
+      }
+
+      .b-envelope {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 62%;
+        padding: 12px 14px 13px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .b-envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 24px;
+        background:
+          linear-gradient(to bottom right, transparent 49.5%, rgba(20, 27, 53, 0.22) 50%, transparent 50.5%) 0 0 / 50% 100% no-repeat,
+          linear-gradient(to bottom left, transparent 49.5%, rgba(20, 27, 53, 0.22) 50%, transparent 50.5%) 100% 0 / 50% 100% no-repeat;
+      }
+
+      .b-envelope.is-reserve {
+        top: 0;
+        left: 0;
+        height: 112px;
+        background: #f5d45e;
+        color: #141b35;
+        transform: rotate(-1.6deg);
+        box-shadow: 4px 4px 0 #141b35;
+      }
+
+      .b-envelope.is-savings {
+        right: 0;
+        bottom: 0;
+        height: 112px;
+        border: 2px solid #141b35;
+        background: #fffdf7;
+        color: #141b35;
+        transform: rotate(1.4deg);
+        box-shadow: 4px 4px 0 #2548e8;
+      }
+
+      .b-envelope-label {
+        position: relative;
+        margin: 0;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .b-envelope-value {
+        position: relative;
+        margin: 0;
+        font-family: "Unbounded", "Onest", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+      }
+
+      .b-envelope-note {
+        position: relative;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 9.5px;
+        opacity: 0.72;
+      }
+
+      .b-month {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 12px 2px 0;
+      }
+
+      .b-month-cell {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #fffdf7;
+        border: 1.5px solid #141b35;
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      .b-month-cell strong {
+        font-family: "Unbounded", "Onest", sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
+
+      .b-section {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 16px 2px 7px;
+      }
+
+      .b-section h3 {
+        margin: 0;
+        font-family: "Unbounded", "Onest", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .b-section span {
+        color: #5d6482;
+        font-size: 10.5px;
+      }
+
+      .b-slip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 0 2px 6px;
+        padding: 8px 11px;
+        border: 1.5px solid #141b35;
+        border-radius: 9px;
+        background: #fffdf7;
+        box-shadow: 2px 2px 0 rgba(20, 27, 53, 0.16);
+      }
+
+      .b-slip-main {
+        display: flex;
+        min-width: 0;
+        align-items: baseline;
+        gap: 7px;
+      }
+
+      .b-slip-name {
+        overflow: hidden;
+        font-size: 12px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .b-slip-date {
+        flex: none;
+        color: #5d6482;
+        font-size: 10px;
+      }
+
+      .b-slip-date.is-overdue {
+        color: #c94b2e;
+        font-weight: 700;
+      }
+
+      .b-slip-value {
+        flex: none;
+        font-family: "Unbounded", "Onest", sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        white-space: nowrap;
+      }
+
+      .b-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 61px;
+        margin: auto -18px 0;
+        padding: 0 20px 4px;
+        border-top: 2px solid #141b35;
+        background: #fffdf7;
+        color: #5d6482;
+      }
+
+      .b-nav .nav-item.is-active {
+        color: #2548e8;
+        font-weight: 700;
+      }
+
+      .b-nav .nav-item.is-active .nav-label {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+
+      /* ============================================================
+         C. ВЕЧЕРНИЙ РАЗГОВОР
+         ============================================================ */
+
+      .c-screen {
+        padding: 24px 22px 0;
+        background: #0d1f24;
+        color: #f2e9dc;
+        font-family: "Golos Text", "Segoe UI", sans-serif;
+        font-feature-settings: "tnum" 1;
+      }
+
+      .c-screen::before {
+        content: "";
+        position: absolute;
+        top: 120px;
+        left: 50%;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(154, 220, 197, 0.11), transparent 68%);
+        transform: translateX(-56%);
+        pointer-events: none;
+      }
+
+      .c-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .c-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .c-family {
+        font-size: 12px;
+        font-weight: 500;
+        color: #9cb0ac;
+      }
+
+      .c-avatar {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid rgba(242, 233, 220, 0.22);
+        color: #f2e9dc;
+        font-family: "Onest", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .c-period {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 10px;
+      }
+
+      .c-period-copy {
+        min-width: 0;
+      }
+
+      .c-period-label {
+        margin: 0 0 4px;
+        color: #8fa4a0;
+        font-size: 11.5px;
+      }
+
+      .c-period-date {
+        margin: 0;
+        font-family: "Onest", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .c-dial {
+        position: relative;
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        background: conic-gradient(#9adcc5 0 58%, rgba(242, 233, 220, 0.13) 58% 100%);
+      }
+
+      .c-dial::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        background: #0d1f24;
+      }
+
+      .c-dial-inner {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1;
+      }
+
+      .c-dial-inner strong {
+        font-family: "Onest", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .c-dial-inner span {
+        margin-top: 4px;
+        color: #8fa4a0;
+        font-size: 9.5px;
+      }
+
+      .c-hero {
+        margin: 0 0 14px;
+      }
+
+      .c-label {
+        margin: 0 0 4px;
+        color: #9cb0ac;
+        font-size: 12.5px;
+        font-weight: 500;
+      }
+
+      .c-hero-value {
+        margin: 0;
+        color: #9adcc5;
+        font-family: "Onest", "Segoe UI", sans-serif;
+        font-size: 46px;
+        font-weight: 600;
+        line-height: 1.02;
+        letter-spacing: -0.05em;
+        white-space: nowrap;
+      }
+
+      .c-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 12px 0 13px;
+        border-top: 1px solid rgba(242, 233, 220, 0.14);
+        border-bottom: 1px solid rgba(242, 233, 220, 0.14);
+      }
+
+      .c-stat-label {
+        display: block;
+        margin-bottom: 3px;
+        color: #8fa4a0;
+        font-size: 10.5px;
+      }
+
+      .c-stat-value {
+        font-family: "Onest", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+
+      .c-month {
+        display: flex;
+        gap: 18px;
+        padding: 9px 0 1px;
+        color: #8fa4a0;
+        font-size: 10.5px;
+      }
+
+      .c-month strong {
+        color: #f2e9dc;
+        font-weight: 600;
+      }
+
+      .c-section {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 14px 0 3px;
+      }
+
+      .c-section h3 {
+        margin: 0;
+        color: #f2e9dc;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      .c-section span {
+        color: #8fa4a0;
+        font-size: 10.5px;
+      }
+
+      .c-timeline {
+        position: relative;
+        margin: 0;
+        padding: 0 0 0 0;
+        list-style: none;
+      }
+
+      .c-timeline::before {
+        content: "";
+        position: absolute;
+        top: 17px;
+        bottom: 17px;
+        left: 61px;
+        width: 1px;
+        background: rgba(242, 233, 220, 0.17);
+      }
+
+      .c-payment {
+        position: relative;
+        display: grid;
+        grid-template-columns: 44px 12px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+        min-height: 37px;
+        font-size: 12px;
+      }
+
+      .c-payment-date {
+        color: #9cb0ac;
+        font-size: 10.5px;
+        white-space: nowrap;
+      }
+
+      .c-dot {
+        position: relative;
+        z-index: 1;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #9adcc5;
+        box-shadow: 0 0 0 4px #0d1f24;
+      }
+
+      .c-payment.is-overdue .c-dot {
+        background: #ffb48a;
+      }
+
+      .c-payment-name {
+        overflow: hidden;
+        font-weight: 500;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .c-payment.is-overdue .c-payment-name::after {
+        content: " · просрочен";
+        color: #ffb48a;
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      .c-payment-value {
+        font-family: "Onest", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .c-savings {
+        margin-top: 12px;
+        padding-top: 11px;
+        border-top: 1px solid rgba(242, 233, 220, 0.14);
+      }
+
+      .c-savings-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 7px;
+      }
+
+      .c-savings-head h3 {
+        margin: 0;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      .c-savings-head strong {
+        font-family: "Onest", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .c-goals {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .c-goal-name {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 5px;
+        color: #9cb0ac;
+        font-size: 10px;
+      }
+
+      .c-goal-bar {
+        display: flex;
+        gap: 3px;
+        height: 5px;
+      }
+
+      .c-goal-bar span {
+        display: block;
+        border-radius: 3px;
+        background: #9adcc5;
+      }
+
+      .c-goal-bar span.is-rest {
+        background: rgba(154, 220, 197, 0.2);
+      }
+
+      .c-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 62px;
+        margin: auto -22px 0;
+        padding: 0 24px 4px;
+        border-top: 1px solid rgba(242, 233, 220, 0.14);
+        background: #0d1f24;
+        color: #809591;
+      }
+
+      .c-nav .nav-item.is-active {
+        color: #9adcc5;
+        font-weight: 600;
+      }
+
+      /* ============================================================
+         D. СЕМЕЙНЫЙ ПЛАНЕР
+         ============================================================ */
+
+      .d-screen {
+        padding: 22px 20px 0;
+        background: #f2eff8;
+        color: #27213d;
+        font-family: "Golos Text", "Segoe UI", sans-serif;
+        font-feature-settings: "tnum" 1;
+      }
+
+      .d-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .d-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .d-title {
+        margin: 0;
+        font-family: "Onest", "Segoe UI", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .d-people {
+        display: flex;
+        align-items: center;
+      }
+
+      .d-person {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        margin-left: -7px;
+        border: 2px solid #f2eff8;
+        border-radius: 50%;
+        color: #27213d;
+        font-family: "Onest", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .d-person:first-child {
+        margin-left: 0;
+        background: #ffc08a;
+      }
+
+      .d-person:last-child {
+        background: #bfe6d0;
+      }
+
+      .d-week {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+        margin-bottom: 14px;
+      }
+
+      .d-day {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 0 7px;
+        border-radius: 14px;
+        color: #6f6889;
+        font-size: 9px;
+        font-weight: 500;
+      }
+
+      .d-day strong {
+        display: grid;
+        place-items: center;
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        color: #27213d;
+        font-family: "Onest", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .d-day.is-today {
+        background: #ffffff;
+      }
+
+      .d-day.is-today strong {
+        background: #6c58d9;
+        color: #ffffff;
+      }
+
+      .d-day-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: transparent;
+      }
+
+      .d-day.has-payment .d-day-dot {
+        background: #8c7ae6;
+      }
+
+      .d-day.has-overdue .d-day-dot {
+        background: #c25746;
+      }
+
+      .d-bookmark {
+        position: relative;
+        margin-bottom: 14px;
+        padding: 15px 18px 16px;
+        border-radius: 18px 18px 18px 6px;
+        background: #8c7ae6;
+        color: #27213d;
+      }
+
+      .d-bookmark::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 18px;
+        width: 20px;
+        height: 28px;
+        background: #f2eff8;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      }
+
+      .d-bookmark-label {
+        margin: 0 0 4px;
+        color: #17122b;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .d-bookmark-value {
+        margin: 0;
+        color: #17122b;
+        font-family: "Onest", "Segoe UI", sans-serif;
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+        white-space: nowrap;
+      }
+
+      .d-totals {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        margin-top: 9px;
+        padding-top: 9px;
+        border-top: 1px solid rgba(23, 18, 43, 0.28);
+        color: #17122b;
+        font-size: 10.5px;
+      }
+
+      .d-totals strong {
+        font-weight: 700;
+      }
+
+      .d-section {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 0 0 6px;
+      }
+
+      .d-section h3 {
+        margin: 0;
+        font-family: "Onest", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .d-section span {
+        color: #625a7d;
+        font-size: 10.5px;
+      }
+
+      .d-payments {
+        margin: 0 0 12px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .d-payment {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 9px;
+        padding: 4px 0;
+      }
+
+      .d-date-chip {
+        padding: 4px 0;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #3d3658;
+        font-size: 10px;
+        font-weight: 600;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .d-payment.is-overdue .d-date-chip {
+        background: #ffe3db;
+        color: #a94130;
+      }
+
+      .d-payment-name {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .d-payment-name strong {
+        overflow: hidden;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .d-payment-name span {
+        color: #625a7d;
+        font-size: 9.5px;
+      }
+
+      .d-payment.is-overdue .d-payment-name span {
+        color: #b54a37;
+        font-weight: 600;
+      }
+
+      .d-payment-value {
+        font-family: "Onest", sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .d-goals {
+        padding: 11px 12px 12px;
+        border-radius: 16px;
+        background: #ffffff;
+      }
+
+      .d-goals-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+
+      .d-goals-head h3 {
+        margin: 0;
+        font-family: "Onest", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .d-goals-head strong {
+        font-family: "Onest", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .d-goal {
+        margin-top: 8px;
+      }
+
+      .d-goal:first-of-type {
+        margin-top: 0;
+      }
+
+      .d-goal-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 4px;
+        font-size: 10px;
+        color: #756e8e;
+      }
+
+      .d-goal-line strong {
+        color: #27213d;
+        font-weight: 600;
+      }
+
+      .d-goal-track {
+        height: 6px;
+        border-radius: 4px;
+        background: #edeaf6;
+        overflow: hidden;
+      }
+
+      .d-goal-fill {
+        height: 100%;
+        border-radius: 4px;
+        background: #8c7ae6;
+      }
+
+      .d-goal-fill.is-mint {
+        background: #6fcaa4;
+      }
+
+      .d-month {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 11px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(39, 33, 61, 0.16);
+        color: #756e8e;
+        font-size: 10px;
+      }
+
+      .d-month strong {
+        color: #27213d;
+        font-weight: 700;
+      }
+
+      .d-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 62px;
+        margin: auto -20px 0;
+        padding: 0 22px 4px;
+        border-top: 1px solid rgba(39, 33, 61, 0.12);
+        background: rgba(242, 239, 248, 0.96);
+        color: #7d7598;
+      }
+
+      .d-nav .nav-item.is-active {
+        color: #27213d;
+        font-weight: 700;
+      }
+
+      .d-nav .nav-item.is-active .icon {
+        padding: 4px;
+        width: 28px;
+        height: 28px;
+        border-radius: 10px;
+        background: #8c7ae6;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9.5V21h14V9.5" />
+        <path d="M9.5 21v-6h5v6" />
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="3" width="14" height="18" rx="2" />
+        <path d="M9 8h6M9 12h6M9 16h4" />
+      </symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8h14" />
+        <path d="m14 4 4 4-4 4" />
+        <path d="M20 16H6" />
+        <path d="m10 20-4-4 4-4" />
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+      </symbol>
+    </svg>
+
+    <main class="page">
+      <header class="intro">
+        <div>
+          <p class="intro-kicker">Family Finance · дизайн-концепции Frontend</p>
+          <h1>Четыре направления для семейного бюджета на двоих</h1>
+        </div>
+        <p>
+          Один и тот же Dashboard в четырёх визуальных системах. Цифры согласованы:
+          баланс 184 500 ₽, резерв 36 200 ₽, свободные деньги 148 300 ₽. Главный
+          сценарий — телефон.
+        </p>
+      </header>
+
+      <div class="concepts">
+        <!-- A -->
+        <section class="concept" id="a">
+          <div class="concept-head">
+            <div>
+              <h2 class="concept-title"><span class="concept-index" style="display: inline-grid; margin-right: 8px">A</span>Домашний гроссбух</h2>
+              <p class="concept-sub">Спокойная бумажная книга: линейки, корешок периода, табличные цифры. Golos Text.</p>
+            </div>
+            <div class="swatches" aria-label="Палитра варианта A">
+              <span style="background: #eef2ea"></span>
+              <span style="background: #1f5b46"></span>
+              <span style="background: #19251f"></span>
+              <span style="background: #c89b3c"></span>
+              <span style="background: #c4553b"></span>
+            </div>
+          </div>
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="screen a-screen" id="screen-a">
+                <div class="a-content">
+                  <div class="a-top">
+                    <span><strong>Декабрь</strong> · до дохода 18 дней</span>
+                    <span>Наша семья</span>
+                  </div>
+
+                  <div class="a-hero">
+                    <p class="a-label">Свободные деньги</p>
+                    <p class="a-hero-value">148 300 ₽</p>
+                    <p class="a-hero-note">После резерва на обязательства до 12 января</p>
+                  </div>
+
+                  <div class="a-ledger">
+                    <div class="a-row">
+                      <span class="a-row-name">Баланс счетов</span>
+                      <span class="a-row-value">184 500 ₽</span>
+                    </div>
+                    <div class="a-row">
+                      <span class="a-row-name">Резерв</span>
+                      <span class="a-row-value">36 200 ₽</span>
+                    </div>
+                  </div>
+
+                  <div class="a-month">
+                    <div>
+                      <span class="a-month-label">Доходы за месяц</span>
+                      <span class="a-month-value is-income">120 000 ₽</span>
+                    </div>
+                    <div>
+                      <span class="a-month-label">Расходы за месяц</span>
+                      <span class="a-month-value">57 700 ₽</span>
+                    </div>
+                  </div>
+
+                  <div class="a-section">
+                    <h3>Ближайшие платежи</h3>
+                    <span>4 обязательства</span>
+                  </div>
+                  <ul class="a-payments">
+                    <li class="a-payment">
+                      <div>
+                        <span class="a-payment-name">Ипотека</span><span class="a-payment-date is-overdue">24 дек · просрочен</span>
+                      </div>
+                      <span class="a-payment-value">27 000 ₽</span>
+                    </li>
+                    <li class="a-payment">
+                      <div>
+                        <span class="a-payment-name">Интернет</span><span class="a-payment-date">30 дек</span>
+                      </div>
+                      <span class="a-payment-value">900 ₽</span>
+                    </li>
+                    <li class="a-payment">
+                      <div>
+                        <span class="a-payment-name">Страховка</span><span class="a-payment-date">4 янв</span>
+                      </div>
+                      <span class="a-payment-value">6 500 ₽</span>
+                    </li>
+                    <li class="a-payment">
+                      <div>
+                        <span class="a-payment-name">Связь</span><span class="a-payment-date">8 янв</span>
+                      </div>
+                      <span class="a-payment-value">1 800 ₽</span>
+                    </li>
+                  </ul>
+
+                  <div class="a-savings">
+                    <div class="a-savings-head">
+                      <h3>Накопления</h3>
+                      <strong>83 400 ₽</strong>
+                    </div>
+                    <div class="a-goal">
+                      <span class="a-goal-name">Отпуск</span>
+                      <span class="a-track"><span class="a-fill" style="width: 51%; display: block"></span></span>
+                      <span class="a-goal-value">61 200 / 120 000</span>
+                    </div>
+                    <div class="a-goal">
+                      <span class="a-goal-name">Подушка</span>
+                      <span class="a-track"><span class="a-fill is-brass" style="width: 44%; display: block"></span></span>
+                      <span class="a-goal-value">22 200 / 50 000</span>
+                    </div>
+                  </div>
+
+                  <nav class="a-nav" aria-label="Навигация варианта A">
+                    <a class="nav-item is-active" href="#a"><svg class="icon"><use href="#i-home" /></svg><span class="nav-label">Главная</span></a>
+                    <a class="nav-item" href="#a"><svg class="icon"><use href="#i-receipt" /></svg><span class="nav-label">Платежи</span></a>
+                    <a class="nav-item" href="#a"><svg class="icon"><use href="#i-swap" /></svg><span class="nav-label">Операции</span></a>
+                    <a class="nav-item" href="#a"><svg class="icon"><use href="#i-target" /></svg><span class="nav-label">Накопления</span></a>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B -->
+        <section class="concept" id="b">
+          <div class="concept-head">
+            <div>
+              <h2 class="concept-title"><span class="concept-index" style="display: inline-grid; margin-right: 8px">B</span>Конверты</h2>
+              <p class="concept-sub">Смелая графика: билет свободных денег, конверты резерва и накоплений. Unbounded + Golos Text.</p>
+            </div>
+            <div class="swatches" aria-label="Палитра варианта B">
+              <span style="background: #faf7ef"></span>
+              <span style="background: #2548e8"></span>
+              <span style="background: #f5d45e"></span>
+              <span style="background: #141b35"></span>
+              <span style="background: #ff6a45"></span>
+            </div>
+          </div>
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="screen b-screen" id="screen-b">
+                <div class="b-content">
+                  <div class="b-top">
+                    <span class="b-brand">Family Finance</span>
+                    <span class="b-period">Декабрь · 18 дней</span>
+                  </div>
+
+                  <div class="b-ticket">
+                    <p class="b-ticket-label">Свободные деньги</p>
+                    <p class="b-ticket-value">148 300 ₽</p>
+                    <div class="b-ticket-perf"></div>
+                    <div class="b-ticket-foot">
+                      <span>Баланс <strong>184 500 ₽</strong></span>
+                      <span>Резерв <strong>36 200 ₽</strong></span>
+                    </div>
+                  </div>
+
+                  <div class="b-envelopes">
+                    <div class="b-envelope is-reserve">
+                      <p class="b-envelope-label">Резерв на обязательства</p>
+                      <p class="b-envelope-value">36 200 ₽</p>
+                      <div class="b-envelope-note"><span>до 12 января</span><span>4 платежа</span></div>
+                    </div>
+                    <div class="b-envelope is-savings">
+                      <p class="b-envelope-label">Наши накопления</p>
+                      <p class="b-envelope-value">83 400 ₽</p>
+                      <div class="b-envelope-note"><span>отпуск и подушка</span><span>2 цели</span></div>
+                    </div>
+                  </div>
+
+                  <div class="b-month">
+                    <div class="b-month-cell"><span>Доходы</span><strong>120 000 ₽</strong></div>
+                    <div class="b-month-cell"><span>Расходы</span><strong>57 700 ₽</strong></div>
+                  </div>
+
+                  <div class="b-section">
+                    <h3>Скоро оплатить</h3>
+                    <span>до следующего дохода</span>
+                  </div>
+                  <div class="b-slip">
+                    <div class="b-slip-main"><span class="b-slip-name">Ипотека</span><span class="b-slip-date is-overdue">24 дек</span></div>
+                    <span class="b-slip-value">27 000 ₽</span>
+                  </div>
+                  <div class="b-slip">
+                    <div class="b-slip-main"><span class="b-slip-name">Интернет</span><span class="b-slip-date">30 дек</span></div>
+                    <span class="b-slip-value">900 ₽</span>
+                  </div>
+                  <div class="b-slip">
+                    <div class="b-slip-main"><span class="b-slip-name">Страховка</span><span class="b-slip-date">4 янв</span></div>
+                    <span class="b-slip-value">6 500 ₽</span>
+                  </div>
+                  <div class="b-slip">
+                    <div class="b-slip-main"><span class="b-slip-name">Связь</span><span class="b-slip-date">8 янв</span></div>
+                    <span class="b-slip-value">1 800 ₽</span>
+                  </div>
+
+                  <nav class="b-nav" aria-label="Навигация варианта B">
+                    <a class="nav-item is-active" href="#b"><svg class="icon"><use href="#i-home" /></svg><span class="nav-label">Главная</span></a>
+                    <a class="nav-item" href="#b"><svg class="icon"><use href="#i-receipt" /></svg><span class="nav-label">Платежи</span></a>
+                    <a class="nav-item" href="#b"><svg class="icon"><use href="#i-swap" /></svg><span class="nav-label">Операции</span></a>
+                    <a class="nav-item" href="#b"><svg class="icon"><use href="#i-target" /></svg><span class="nav-label">Накопления</span></a>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C -->
+        <section class="concept" id="c">
+          <div class="concept-head">
+            <div>
+              <h2 class="concept-title"><span class="concept-index" style="display: inline-grid; margin-right: 8px">C</span>Вечерний разговор</h2>
+              <p class="concept-sub">Тёмный спокойный интерфейс: лунный циферблат до дохода, таймлайн платежей. Onest + Golos Text.</p>
+            </div>
+            <div class="swatches" aria-label="Палитра варианта C">
+              <span style="background: #0d1f24"></span>
+              <span style="background: #f2e9dc"></span>
+              <span style="background: #9adcc5"></span>
+              <span style="background: #ffb48a"></span>
+              <span style="background: #6f8a87"></span>
+            </div>
+          </div>
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="screen c-screen" id="screen-c">
+                <div class="c-content">
+                  <div class="c-top">
+                    <span class="c-family">Семейный бюджет · декабрь</span>
+                    <span class="c-avatar">АМ</span>
+                  </div>
+
+                  <div class="c-period">
+                    <div class="c-period-copy">
+                      <p class="c-period-label">до следующего дохода</p>
+                      <p class="c-period-date">12 января</p>
+                    </div>
+                    <div class="c-dial">
+                      <div class="c-dial-inner"><strong>18</strong><span>дней</span></div>
+                    </div>
+                  </div>
+
+                  <div class="c-hero">
+                    <p class="c-label">Свободные деньги</p>
+                    <p class="c-hero-value">148 300 ₽</p>
+                  </div>
+
+                  <div class="c-stats">
+                    <div>
+                      <span class="c-stat-label">Баланс счетов</span>
+                      <span class="c-stat-value">184 500 ₽</span>
+                    </div>
+                    <div>
+                      <span class="c-stat-label">Резерв</span>
+                      <span class="c-stat-value">36 200 ₽</span>
+                    </div>
+                  </div>
+                  <div class="c-month">
+                    <span>Доходы <strong>120 000 ₽</strong></span>
+                    <span>Расходы <strong>57 700 ₽</strong></span>
+                  </div>
+
+                  <div class="c-section">
+                    <h3>Ближайшие платежи</h3>
+                    <span>4 обязательства</span>
+                  </div>
+                  <ul class="c-timeline">
+                    <li class="c-payment is-overdue">
+                      <span class="c-payment-date">24 дек</span><span class="c-dot"></span><span class="c-payment-name">Ипотека</span><span class="c-payment-value">27 000 ₽</span>
+                    </li>
+                    <li class="c-payment">
+                      <span class="c-payment-date">30 дек</span><span class="c-dot"></span><span class="c-payment-name">Интернет</span><span class="c-payment-value">900 ₽</span>
+                    </li>
+                    <li class="c-payment">
+                      <span class="c-payment-date">4 янв</span><span class="c-dot"></span><span class="c-payment-name">Страховка</span><span class="c-payment-value">6 500 ₽</span>
+                    </li>
+                    <li class="c-payment">
+                      <span class="c-payment-date">8 янв</span><span class="c-dot"></span><span class="c-payment-name">Мобильная связь</span><span class="c-payment-value">1 800 ₽</span>
+                    </li>
+                  </ul>
+
+                  <div class="c-savings">
+                    <div class="c-savings-head">
+                      <h3>Накопления</h3>
+                      <strong>83 400 ₽</strong>
+                    </div>
+                    <div class="c-goals">
+                      <div>
+                        <div class="c-goal-name"><span>Отпуск</span><span>38,5%</span></div>
+                        <div class="c-goal-bar"><span style="width: 38.5%"></span><span class="is-rest" style="width: 61.5%"></span></div>
+                      </div>
+                      <div>
+                        <div class="c-goal-name"><span>Подушка</span><span>44,4%</span></div>
+                        <div class="c-goal-bar"><span style="width: 44.4%"></span><span class="is-rest" style="width: 55.6%"></span></div>
+                      </div>
+                      <div style="grid-column: 1 / -1">
+                        <div class="c-goal-name"><span>Общий резерв</span><span>15 000 ₽</span></div>
+                        <div class="c-goal-bar"><span style="width: 100%"></span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <nav class="c-nav" aria-label="Навигация варианта C">
+                    <a class="nav-item is-active" href="#c"><svg class="icon"><use href="#i-home" /></svg><span class="nav-label">Главная</span></a>
+                    <a class="nav-item" href="#c"><svg class="icon"><use href="#i-receipt" /></svg><span class="nav-label">Платежи</span></a>
+                    <a class="nav-item" href="#c"><svg class="icon"><use href="#i-swap" /></svg><span class="nav-label">Операции</span></a>
+                    <a class="nav-item" href="#c"><svg class="icon"><use href="#i-target" /></svg><span class="nav-label">Накопления</span></a>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- D -->
+        <section class="concept" id="d">
+          <div class="concept-head">
+            <div>
+              <h2 class="concept-title"><span class="concept-index" style="display: inline-grid; margin-right: 8px">D</span>Семейный планер</h2>
+              <p class="concept-sub">Тёплый дружелюбный планер: недельная лента, закладка свободных денег, цели. Onest + Golos Text.</p>
+            </div>
+            <div class="swatches" aria-label="Палитра варианта D">
+              <span style="background: #f2eff8"></span>
+              <span style="background: #8c7ae6"></span>
+              <span style="background: #ffc08a"></span>
+              <span style="background: #bfe6d0"></span>
+              <span style="background: #27213d"></span>
+            </div>
+          </div>
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="screen d-screen" id="screen-d">
+                <div class="d-content">
+                  <div class="d-top">
+                    <h2 class="d-title">Декабрь</h2>
+                    <div class="d-people" aria-label="Два участника семьи"><span class="d-person">А</span><span class="d-person">М</span></div>
+                  </div>
+
+                  <div class="d-week" aria-label="Неделя 21–27 декабря">
+                    <div class="d-day"><span>Пн</span><strong>21</strong><span class="d-day-dot"></span></div>
+                    <div class="d-day"><span>Вт</span><strong>22</strong><span class="d-day-dot"></span></div>
+                    <div class="d-day"><span>Ср</span><strong>23</strong><span class="d-day-dot"></span></div>
+                    <div class="d-day has-overdue"><span>Чт</span><strong>24</strong><span class="d-day-dot"></span></div>
+                    <div class="d-day is-today"><span>Пт</span><strong>25</strong><span class="d-day-dot"></span></div>
+                    <div class="d-day"><span>Сб</span><strong>26</strong><span class="d-day-dot"></span></div>
+                    <div class="d-day"><span>Вс</span><strong>27</strong><span class="d-day-dot"></span></div>
+                  </div>
+
+                  <div class="d-bookmark">
+                    <p class="d-bookmark-label">Свободные деньги · до 12 января</p>
+                    <p class="d-bookmark-value">148 300 ₽</p>
+                    <div class="d-totals">
+                      <span>Баланс <strong>184 500 ₽</strong></span>
+                      <span>Резерв <strong>36 200 ₽</strong></span>
+                      <span>Доходы <strong>120 000 ₽</strong></span>
+                      <span>Расходы <strong>57 700 ₽</strong></span>
+                    </div>
+                  </div>
+
+                  <div class="d-section">
+                    <h3>Ближайшие платежи</h3>
+                    <span>4 обязательства</span>
+                  </div>
+                  <ul class="d-payments">
+                    <li class="d-payment is-overdue">
+                      <span class="d-date-chip">24 дек</span>
+                      <span class="d-payment-name"><strong>Ипотека</strong><span>просрочен · оплатить сегодня</span></span>
+                      <span class="d-payment-value">27 000 ₽</span>
+                    </li>
+                    <li class="d-payment">
+                      <span class="d-date-chip">30 дек</span>
+                      <span class="d-payment-name"><strong>Интернет</strong><span>ежемесячно · по шаблону</span></span>
+                      <span class="d-payment-value">900 ₽</span>
+                    </li>
+                    <li class="d-payment">
+                      <span class="d-date-chip">4 янв</span>
+                      <span class="d-payment-name"><strong>Страховка</strong><span>разовый платёж</span></span>
+                      <span class="d-payment-value">6 500 ₽</span>
+                    </li>
+                    <li class="d-payment">
+                      <span class="d-date-chip">8 янв</span>
+                      <span class="d-payment-name"><strong>Мобильная связь</strong><span>ежемесячно · по шаблону</span></span>
+                      <span class="d-payment-value">1 800 ₽</span>
+                    </li>
+                  </ul>
+
+                  <div class="d-goals">
+                    <div class="d-goals-head">
+                      <h3>Наши цели</h3>
+                      <strong>83 400 ₽</strong>
+                    </div>
+                    <div class="d-goal">
+                      <div class="d-goal-line"><span><strong>Отпуск</strong></span><span>46 200 / 120 000 ₽</span></div>
+                      <div class="d-goal-track"><div class="d-goal-fill" style="width: 38.5%"></div></div>
+                    </div>
+                    <div class="d-goal">
+                      <div class="d-goal-line"><span><strong>Подушка</strong></span><span>22 200 / 50 000 ₽</span></div>
+                      <div class="d-goal-track"><div class="d-goal-fill is-mint" style="width: 44.4%"></div></div>
+                    </div>
+                    <div class="d-goal">
+                      <div class="d-goal-line"><span><strong>Общий резерв</strong></span><span>15 000 ₽ · без цели</span></div>
+                      <div class="d-goal-track"><div class="d-goal-fill" style="width: 100%; background: #f5a55e"></div></div>
+                    </div>
+                  </div>
+
+                  <nav class="d-nav" aria-label="Навигация варианта D">
+                    <a class="nav-item is-active" href="#d"><svg class="icon"><use href="#i-home" /></svg><span class="nav-label">Главная</span></a>
+                    <a class="nav-item" href="#d"><svg class="icon"><use href="#i-receipt" /></svg><span class="nav-label">Платежи</span></a>
+                    <a class="nav-item" href="#d"><svg class="icon"><use href="#i-swap" /></svg><span class="nav-label">Операции</span></a>
+                    <a class="nav-item" href="#d"><svg class="icon"><use href="#i-target" /></svg><span class="nav-label">Накопления</span></a>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      const only = new URLSearchParams(location.search).get("only");
+      if (only && ["a", "b", "c", "d"].includes(only)) {
+        document.documentElement.dataset.only = only;
+      }
+    </script>
+  </body>
+</html>

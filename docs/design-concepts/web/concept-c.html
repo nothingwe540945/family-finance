@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Finance — веб-концепция C «Вечерний разговор»</title>
+    <link rel="stylesheet" href="../fonts/fonts.css" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./c.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-moon" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".28" />
+          <path d="M22.6 8.7a10.7 10.7 0 1 0 4.5 15.8A8.5 8.5 0 1 1 22.6 8.7Z" fill="currentColor" />
+          <circle cx="26" cy="11" r="1.5" fill="currentColor" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" rx="1.8" /><rect x="14" y="3" width="7" height="5" rx="1.8" /><rect x="14" y="12" width="7" height="9" rx="1.8" /><rect x="3" y="16" width="7" height="5" rx="1.8" />
+        </symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12v18l-2.2-1.4L13.6 21 12 19.6 10.4 21l-2.2-1.4L6 21V3Z" /><path d="M9 8h6M9 12h6M9 16h3" />
+        </symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h14" /><path d="m14 4 4 4-4 4" /><path d="M20 16H6" /><path d="m10 20-4-4 4-4" />
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+        </symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="6" width="18" height="14" rx="3" /><path d="M3 10h18" /><path d="M16 15h2" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.2 2.7-5.4 6-5.4s6 2.2 6 5.4" /><path d="M16 5.2a3.2 3.2 0 0 1 0 6.2" /><path d="M17.5 14.9c2.1.6 3.5 2.2 3.5 4.6" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" />
+        </symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z" /><path d="M10 19a2.2 2.2 0 0 0 4 0" />
+        </symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12h16" /><path d="m14 6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12.5 4.5 4.5L19 7.5" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.7" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />
+        </symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6L4.5 10.8 10.2 9 12 3.5Z" /><path d="M19 16.5v3M17.5 18h3" />
+        </symbol>
+        <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 3 3 10.5l6.7 2.4L12 20l3.2-6.3L21 3Z" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 5 6v5c0 4.4 2.9 8.1 7 10 4.1-1.9 7-5.6 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" /><path d="M15 8l4 4-4 4" /><path d="M19 12H9" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="board">
+      <header class="board-head">
+        <div>
+          <p class="board-kicker">Family Finance · веб-концепция C · desktop 1440 × 1024</p>
+          <h1>Вечерний разговор</h1>
+          <p class="board-lead">
+            Тихий премиальный интерфейс для семейного бюджета на двоих. Глубокий петроль,
+            тёплый свет, нефрит для действий и абрикос только для срочного. Крупные цифры —
+            Onest, тело — Golos Text, один курсив Lora для настроения.
+          </p>
+        </div>
+        <nav class="board-nav">
+          <a href="./index.html">← Все веб-концепции</a>
+          <a href="./concept-d.html">Вариант D →</a>
+        </nav>
+      </header>
+
+      <!-- 01 · ВХОД -->
+      <section class="artboard" data-frame="login">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">01</span> Вход</h2>
+          <p class="artboard-meta">Сплит-экран: атмосфера слева, спокойная форма справа. На мобильном форма становится первым экраном.</p>
+        </div>
+        <div class="stage">
+          <div class="frame c-frame">
+            <div class="c-login">
+              <section class="c-login-visual">
+                <div class="c-login-stars"></div>
+                <div class="c-login-brand">
+                  <span class="c-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-moon" /></svg></span>
+                  <span class="c-brand-text"><strong>Family Finance</strong><small>спокойно о деньгах</small></span>
+                </div>
+
+                <div class="c-login-copy">
+                  <p class="c-lora">для вас двоих</p>
+                  <h1>Общий бюджет —<em>без неловких вопросов.</em></h1>
+                  <p class="c-lead">
+                    Доходы, обязательства и накопления — в одном спокойном месте.
+                    Видно, сколько свободно и что оплатить дальше.
+                  </p>
+                  <ul class="c-points">
+                    <li><svg class="ic"><use href="#i-check" /></svg>Один бюджет на двоих</li>
+                    <li><svg class="ic"><use href="#i-check" /></svg>Резерв не списывает деньги со счетов</li>
+                    <li><svg class="ic"><use href="#i-check" /></svg>Работает на компьютере и телефоне</li>
+                  </ul>
+                </div>
+
+                <div class="c-login-art">
+                  <div class="c-big-orbit" aria-hidden="true">
+                    <svg viewBox="0 0 440 440">
+                      <defs>
+                        <radialGradient id="cOrbitGlow" cx="50%" cy="50%" r="50%">
+                          <stop offset="0" stop-color="#9adcc5" stop-opacity=".17" />
+                          <stop offset="1" stop-color="#9adcc5" stop-opacity="0" />
+                        </radialGradient>
+                      </defs>
+                      <circle cx="220" cy="220" r="206" fill="url(#cOrbitGlow)" />
+                      <circle cx="220" cy="220" r="192" fill="none" stroke="rgba(242,233,220,.1)" stroke-width="1" />
+                      <circle cx="220" cy="220" r="154" fill="none" stroke="rgba(242,233,220,.07)" stroke-width="1" stroke-dasharray="2 9" />
+                      <circle cx="220" cy="220" r="112" fill="none" stroke="rgba(154,220,197,.14)" stroke-width="1" />
+                      <circle cx="220" cy="220" r="192" fill="none" stroke="#9adcc5" stroke-width="2.5" pathLength="100" stroke-dasharray="58 42" stroke-linecap="round" transform="rotate(-90 220 220)" />
+                      <g fill="rgba(242,233,220,.3)">
+                        <circle cx="220" cy="28" r="2" /><circle cx="336" cy="60" r="1.6" /><circle cx="404" cy="158" r="1.4" />
+                        <circle cx="382" cy="338" r="1.8" /><circle cx="120" cy="388" r="1.5" /><circle cx="32" cy="250" r="1.7" />
+                      </g>
+                      <circle cx="220" cy="28" r="5" fill="#9adcc5" />
+                      <circle cx="127" cy="388" r="5" fill="#ffb48a" />
+                      <path d="M76 112l10-10M330 386l12 6M96 300l-10 4" stroke="rgba(242,233,220,.22)" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                    <div class="c-orbit-center"><strong>18</strong><span>дней до дохода</span><em>12 января</em></div>
+                  </div>
+                  <div class="c-float-pill"><svg class="ic"><use href="#i-calendar" /></svg>12 января <span>·</span> следующий доход</div>
+                  <div class="c-float-card">
+                    <div class="c-float-top">
+                      <span class="c-eyebrow"><i></i> Свободные деньги</span>
+                      <svg class="ic"><use href="#i-moon" /></svg>
+                    </div>
+                    <strong>148 300 ₽</strong>
+                    <div class="c-float-bottom"><span>Баланс <b>184 500 ₽</b></span><span>Резерв <b>36 200 ₽</b></span></div>
+                  </div>
+                </div>
+
+                <div class="c-login-foot">Family Finance <span>·</span> семейный бюджет на двоих</div>
+              </section>
+
+              <section class="c-login-panel">
+                <div class="c-form">
+                  <div class="c-form-head">
+                    <p class="c-lora">с возвращением</p>
+                    <h2>Войти в бюджет</h2>
+                    <p>Введите email и пароль — и продолжим вечер.</p>
+                  </div>
+                  <div class="c-form-body">
+                    <label class="c-field">
+                      <span>Email</span>
+                      <div class="c-input">
+                        <svg class="ic"><use href="#i-mail" /></svg>
+                        <input type="email" placeholder="anna@example.com" />
+                      </div>
+                    </label>
+                    <label class="c-field">
+                      <span>Пароль</span>
+                      <div class="c-input is-focus">
+                        <svg class="ic"><use href="#i-lock" /></svg>
+                        <input type="password" placeholder="Ваш пароль" />
+                        <svg class="ic"><use href="#i-eye" /></svg>
+                      </div>
+                    </label>
+                    <button class="c-btn c-btn--primary c-btn--block" type="button">Войти <svg class="ic"><use href="#i-arrow-right" /></svg></button>
+                    <div class="c-divider">или</div>
+                    <button class="c-btn c-btn--ghost c-btn--block" type="button">Создать семейный бюджет</button>
+                    <p class="c-form-note">Есть приглашение от партнёра? <a href="./index.html">Присоединиться по ссылке</a></p>
+                  </div>
+                  <p class="c-form-secure"><svg class="ic"><use href="#i-lock" /></svg>Доступ только для участников вашей семьи</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · DASHBOARD -->
+      <section class="artboard" data-frame="dashboard">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">02</span> Обзор</h2>
+          <p class="artboard-meta">Главный вопрос экрана: сколько свободно и что оплатить дальше. Сайдбар 250 px, контент 1110 px.</p>
+        </div>
+        <div class="stage">
+          <div class="frame c-frame">
+            <div class="c-app">
+              <aside class="c-side">
+                <div class="c-brand">
+                  <span class="c-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-moon" /></svg></span>
+                  <span class="c-brand-text"><strong>Family Finance</strong><small>спокойно о деньгах</small></span>
+                </div>
+                <div class="c-family">
+                  <span class="c-avatars"><span class="c-av c-av--peach">А</span><span class="c-av c-av--jade">М</span></span>
+                  <span class="c-family-text"><strong>Наша семья</strong><small>2 участника</small></span>
+                  <svg class="ic ic-14"><use href="#i-chevron-down" /></svg>
+                </div>
+                <div class="c-nav-label">Бюджет</div>
+                <nav class="c-nav">
+                  <div class="c-nav-item is-active"><svg class="ic"><use href="#i-grid" /></svg>Обзор</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-receipt" /></svg>Платежи<span class="c-nav-badge">4</span></div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-swap" /></svg>Операции</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-target" /></svg>Накопления</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-wallet" /></svg>Счета</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-users" /></svg>Семья и категории</div>
+                </nav>
+                <div class="c-side-spacer"></div>
+                <div class="c-side-quote">
+                  <svg class="ic"><use href="#i-sparkle" /></svg>
+                  <p>Откладывайте <strong>10%</strong> с каждого дохода — даже если кажется, что сейчас не до этого.</p>
+                  <span>правило нашей семьи</span>
+                </div>
+                <div class="c-user">
+                  <span class="c-av c-av--ivory">А</span>
+                  <span><strong>Аня</strong><small>Участник семьи</small></span>
+                  <div class="c-icon-btn c-icon-btn--sm"><svg class="ic ic-16"><use href="#i-logout" /></svg></div>
+                </div>
+              </aside>
+
+              <main class="c-main">
+                <header class="c-top">
+                  <div>
+                    <h1>Обзор</h1>
+                    <p class="c-top-sub">Пятница, 25 декабря · до следующего дохода 18 дней</p>
+                  </div>
+                  <div class="c-top-actions">
+                    <div class="c-chip-btn"><svg class="ic"><use href="#i-calendar" /></svg>Декабрь 2026<svg class="ic"><use href="#i-chevron-down" /></svg></div>
+                    <div class="c-icon-btn"><svg class="ic"><use href="#i-bell" /></svg></div>
+                    <button class="c-btn c-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Операция</button>
+                  </div>
+                </header>
+
+                <section class="c-hero">
+                  <div class="c-hero-main">
+                    <p class="c-eyebrow"><i></i> Свободные деньги</p>
+                    <p class="c-hero-value">148 300 ₽</p>
+                    <p class="c-hero-sub">Баланс <b>184 500 ₽</b><span>−</span>резерв <b>36 200 ₽</b></p>
+                    <div class="c-hero-actions">
+                      <button class="c-btn c-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Добавить операцию</button>
+                      <button class="c-btn c-btn--ghost" type="button">Оплатить платёж</button>
+                    </div>
+                  </div>
+                  <div class="c-hero-orbit">
+                    <div class="c-orbit-box" aria-hidden="true">
+                      <svg viewBox="0 0 440 440">
+                        <circle cx="220" cy="220" r="200" fill="none" stroke="rgba(242,233,220,.09)" stroke-width="4" />
+                        <circle cx="220" cy="220" r="160" fill="none" stroke="rgba(242,233,220,.07)" stroke-width="1.2" stroke-dasharray="2 9" />
+                        <circle cx="220" cy="220" r="200" fill="none" stroke="rgba(154,220,197,.16)" stroke-width="4" pathLength="100" stroke-dasharray="58 42" transform="rotate(-90 220 220)" />
+                        <circle cx="220" cy="220" r="200" fill="none" stroke="#9adcc5" stroke-width="4" pathLength="100" stroke-dasharray="58 42" stroke-linecap="round" transform="rotate(-90 220 220)" />
+                        <circle cx="220" cy="20" r="8" fill="#9adcc5" />
+                        <circle cx="124" cy="392" r="7" fill="#ffb48a" />
+                        <g fill="rgba(242,233,220,.28)">
+                          <circle cx="220" cy="20" r="2" /><circle cx="390" cy="140" r="2" /><circle cx="360" cy="350" r="2" /><circle cx="70" cy="310" r="2" /><circle cx="60" cy="100" r="2" />
+                        </g>
+                      </svg>
+                      <div class="c-orbit-center"><strong>18</strong><span>дней</span></div>
+                    </div>
+                    <div class="c-hero-next">
+                      <small>Следующий доход</small>
+                      <strong>12 января</strong>
+                      <div class="c-next-line"><i></i>через 18 дней</div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="c-bottom">
+                  <div class="c-card c-payments-card">
+                    <div class="c-card-head">
+                      <div>
+                        <h2>Ближайшие платежи</h2>
+                        <p>4 обязательства до следующего дохода</p>
+                      </div>
+                      <span class="c-link">Все платежи <svg class="ic"><use href="#i-arrow-right" /></svg></span>
+                    </div>
+                    <div class="c-pay-list">
+                      <div class="c-pay-row">
+                        <div class="c-date-badge is-overdue"><strong>24</strong><span>дек</span></div>
+                        <div class="c-pay-info">
+                          <div class="c-pay-title"><strong>Ипотека</strong><span class="c-pill c-pill--danger">Просрочен</span></div>
+                          <p class="c-pay-meta">Жильё · ежемесячно</p>
+                        </div>
+                        <span class="c-pay-amount">27 000 ₽</span>
+                        <button class="c-pay-btn is-primary" type="button">Оплатить</button>
+                      </div>
+                      <div class="c-pay-row">
+                        <div class="c-date-badge"><strong>30</strong><span>дек</span></div>
+                        <div class="c-pay-info">
+                          <div class="c-pay-title"><strong>Интернет</strong><span class="c-pill c-pill--neutral">Через 5 дней</span></div>
+                          <p class="c-pay-meta">Связь · ежемесячно</p>
+                        </div>
+                        <span class="c-pay-amount">900 ₽</span>
+                        <button class="c-pay-btn" type="button">Оплатить</button>
+                      </div>
+                      <div class="c-pay-row">
+                        <div class="c-date-badge"><strong>4</strong><span>янв</span></div>
+                        <div class="c-pay-info">
+                          <div class="c-pay-title"><strong>Страховка</strong><span class="c-pill c-pill--neutral">Через 10 дней</span></div>
+                          <p class="c-pay-meta">Страхование · разовый</p>
+                        </div>
+                        <span class="c-pay-amount">6 500 ₽</span>
+                        <button class="c-pay-btn" type="button">Оплатить</button>
+                      </div>
+                      <div class="c-pay-row">
+                        <div class="c-date-badge"><strong>8</strong><span>янв</span></div>
+                        <div class="c-pay-info">
+                          <div class="c-pay-title"><strong>Мобильная связь</strong><span class="c-pill c-pill--neutral">Через 14 дней</span></div>
+                          <p class="c-pay-meta">Связь · ежемесячно</p>
+                        </div>
+                        <span class="c-pay-amount">1 800 ₽</span>
+                        <button class="c-pay-btn" type="button">Оплатить</button>
+                      </div>
+                    </div>
+                    <div class="c-reserve-strip">
+                      <div class="c-reserve-head"><span>Резерв покрывает обязательства до 12 января</span><b>36 200 / 36 200 ₽</b></div>
+                      <div class="c-progress"><span style="width: 100%"></span></div>
+                    </div>
+                  </div>
+
+                  <div class="c-right-col">
+                    <div class="c-card c-flow-card">
+                      <div class="c-card-head">
+                        <h2>Доходы и расходы</h2>
+                        <span class="c-pill c-pill--neutral">Декабрь</span>
+                      </div>
+                      <div class="c-flow-grid">
+                        <div>
+                          <span class="c-flow-label"><i></i>Доходы</span>
+                          <p class="c-flow-value is-income">120 000 ₽</p>
+                        </div>
+                        <div>
+                          <span class="c-flow-label is-expense"><i></i>Расходы</span>
+                          <p class="c-flow-value">57 700 ₽</p>
+                        </div>
+                      </div>
+                      <div class="c-flow-bars">
+                        <div class="c-progress"><span style="width: 100%"></span></div>
+                        <div class="c-progress is-expense"><span style="width: 48%"></span></div>
+                      </div>
+                      <div class="c-flow-foot"><span>В месяце осталось</span><b>62 300 ₽</b></div>
+                    </div>
+
+                    <div class="c-card c-savings-card">
+                      <div class="c-card-head">
+                        <div>
+                          <h2>Накопления</h2>
+                          <p>Цели и общий резерв</p>
+                        </div>
+                        <p class="c-savings-total">83 400 ₽</p>
+                      </div>
+                      <div class="c-goal-list">
+                        <div class="c-goal">
+                          <div class="c-goal-icon"><svg class="ic"><use href="#i-plane" /></svg></div>
+                          <div class="c-goal-main">
+                            <div class="c-goal-top"><strong>Отпуск</strong><span><b>46 200</b> / 120 000 ₽</span></div>
+                            <div class="c-progress"><span style="width: 38.5%"></span></div>
+                          </div>
+                        </div>
+                        <div class="c-goal">
+                          <div class="c-goal-icon is-peach"><svg class="ic"><use href="#i-shield" /></svg></div>
+                          <div class="c-goal-main">
+                            <div class="c-goal-top"><strong>Подушка безопасности</strong><span><b>22 200</b> / 50 000 ₽</span></div>
+                            <div class="c-progress is-peach"><span style="width: 44.4%"></span></div>
+                          </div>
+                        </div>
+                        <div class="c-goal">
+                          <div class="c-goal-icon is-ivory"><svg class="ic"><use href="#i-wallet" /></svg></div>
+                          <div class="c-goal-main">
+                            <div class="c-goal-top"><strong>Общий резерв</strong><span><b>15 000 ₽</b> без цели</span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="c-savings-foot"><span>3 копилки</span><span class="c-link">Все накопления <svg class="ic"><use href="#i-arrow-right" /></svg></span></div>
+                    </div>
+                  </div>
+                </section>
+              </main>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · ПЛАТЕЖИ -->
+      <section class="artboard" data-frame="payments">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">03</span> Платежи</h2>
+          <p class="artboard-meta">Список обязательств, резерв и шаблоны. Резерв показан как сумма будущих платежей, а не как списанные деньги.</p>
+        </div>
+        <div class="stage">
+          <div class="frame c-frame">
+            <div class="c-app">
+              <aside class="c-side">
+                <div class="c-brand">
+                  <span class="c-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-moon" /></svg></span>
+                  <span class="c-brand-text"><strong>Family Finance</strong><small>спокойно о деньгах</small></span>
+                </div>
+                <div class="c-family">
+                  <span class="c-avatars"><span class="c-av c-av--peach">А</span><span class="c-av c-av--jade">М</span></span>
+                  <span class="c-family-text"><strong>Наша семья</strong><small>2 участника</small></span>
+                  <svg class="ic ic-14"><use href="#i-chevron-down" /></svg>
+                </div>
+                <div class="c-nav-label">Бюджет</div>
+                <nav class="c-nav">
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-grid" /></svg>Обзор</div>
+                  <div class="c-nav-item is-active"><svg class="ic"><use href="#i-receipt" /></svg>Платежи<span class="c-nav-badge">4</span></div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-swap" /></svg>Операции</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-target" /></svg>Накопления</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-wallet" /></svg>Счета</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-users" /></svg>Семья и категории</div>
+                </nav>
+                <div class="c-side-spacer"></div>
+                <div class="c-side-quote">
+                  <svg class="ic"><use href="#i-sparkle" /></svg>
+                  <p>Откладывайте <strong>10%</strong> с каждого дохода — даже если кажется, что сейчас не до этого.</p>
+                  <span>правило нашей семьи</span>
+                </div>
+                <div class="c-user">
+                  <span class="c-av c-av--ivory">А</span>
+                  <span><strong>Аня</strong><small>Участник семьи</small></span>
+                  <div class="c-icon-btn c-icon-btn--sm"><svg class="ic ic-16"><use href="#i-logout" /></svg></div>
+                </div>
+              </aside>
+
+              <main class="c-main">
+                <header class="c-top">
+                  <div>
+                    <h1>Платежи</h1>
+                    <p class="c-top-sub">4 обязательства до 12 января · оплата в один шаг</p>
+                  </div>
+                  <div class="c-top-actions">
+                    <div class="c-chip-btn"><svg class="ic"><use href="#i-calendar" /></svg>Декабрь — Январь<svg class="ic"><use href="#i-chevron-down" /></svg></div>
+                    <button class="c-btn c-btn--ghost" type="button">Шаблоны</button>
+                    <button class="c-btn c-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Разовый платёж</button>
+                  </div>
+                </header>
+
+                <section class="c-summary">
+                  <div class="c-sum-cell">
+                    <small>Резерв на обязательства</small>
+                    <strong class="is-jade">36 200 ₽<small>4 платежа</small></strong>
+                  </div>
+                  <div class="c-sum-cell">
+                    <small>Свободные деньги</small>
+                    <strong>148 300 ₽<small>после резерва</small></strong>
+                  </div>
+                  <div class="c-sum-cell">
+                    <small>До следующего дохода</small>
+                    <strong>18 дней<small>12 января</small></strong>
+                  </div>
+                </section>
+
+                <section class="c-pay-content">
+                  <div class="c-pay-left">
+                    <div class="c-card c-table-card">
+                      <div class="c-tabs">
+                        <div class="c-tab is-active">Предстоящие <b>4</b></div>
+                        <div class="c-tab">Оплаченные</div>
+                        <div class="c-tab">Пропущенные и отменённые</div>
+                        <span class="c-tab-note">Показаны платежи до 12 января</span>
+                      </div>
+                      <div class="c-table-head"><span>Дата</span><span>Платёж</span><span>Сумма</span><span></span></div>
+                      <div class="c-pay-table">
+                        <div class="c-tr">
+                          <div class="c-date-badge is-overdue"><strong>24</strong><span>дек</span></div>
+                          <div class="c-pay-info">
+                            <div class="c-pay-title"><strong>Ипотека</strong><span class="c-pill c-pill--danger">Просрочен · 1 день</span></div>
+                            <p class="c-pay-meta">Жильё <i></i> ежемесячно <i></i> по шаблону</p>
+                          </div>
+                          <span class="c-pay-amount">27 000 ₽</span>
+                          <button class="c-pay-btn is-primary" type="button">Оплатить</button>
+                        </div>
+                        <div class="c-tr">
+                          <div class="c-date-badge"><strong>30</strong><span>дек</span></div>
+                          <div class="c-pay-info">
+                            <div class="c-pay-title"><strong>Интернет</strong><span class="c-pill c-pill--neutral">Через 5 дней</span></div>
+                            <p class="c-pay-meta">Связь <i></i> ежемесячно <i></i> по шаблону</p>
+                          </div>
+                          <span class="c-pay-amount">900 ₽</span>
+                          <button class="c-pay-btn" type="button">Оплатить</button>
+                        </div>
+                        <div class="c-tr">
+                          <div class="c-date-badge"><strong>4</strong><span>янв</span></div>
+                          <div class="c-pay-info">
+                            <div class="c-pay-title"><strong>Страховка</strong><span class="c-pill c-pill--neutral">Через 10 дней</span></div>
+                            <p class="c-pay-meta">Страхование <i></i> разовый платёж</p>
+                          </div>
+                          <span class="c-pay-amount">6 500 ₽</span>
+                          <button class="c-pay-btn" type="button">Оплатить</button>
+                        </div>
+                        <div class="c-tr">
+                          <div class="c-date-badge"><strong>8</strong><span>янв</span></div>
+                          <div class="c-pay-info">
+                            <div class="c-pay-title"><strong>Мобильная связь</strong><span class="c-pill c-pill--neutral">Через 14 дней</span></div>
+                            <p class="c-pay-meta">Связь <i></i> ежемесячно <i></i> по шаблону</p>
+                          </div>
+                          <span class="c-pay-amount">1 800 ₽</span>
+                          <button class="c-pay-btn" type="button">Оплатить</button>
+                        </div>
+                      </div>
+                      <p class="c-card-footnote"><svg class="ic"><use href="#i-info" /></svg>Оплата создаёт расход, закрывает часть резерва и не отключает шаблон. Счёт для оплаты выбирается при подтверждении.</p>
+                    </div>
+
+                    <div class="c-card c-rules-card">
+                      <div class="c-rule">
+                        <span class="c-rule-icon"><svg class="ic"><use href="#i-receipt" /></svg></span>
+                        <div><strong>Оплата — это расход</strong><span>Сумма попадает в операции и уменьшает баланс выбранного счёта.</span></div>
+                      </div>
+                      <div class="c-rule">
+                        <span class="c-rule-icon"><svg class="ic"><use href="#i-shield" /></svg></span>
+                        <div><strong>Резерв закрывается</strong><span>Оплаченная часть обязательства больше не резервируется.</span></div>
+                      </div>
+                      <div class="c-rule">
+                        <span class="c-rule-icon is-peach"><svg class="ic"><use href="#i-wallet" /></svg></span>
+                        <div><strong>Счёт — при оплате</strong><span>Резерв общий для семьи и не привязан к счёту заранее.</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="c-rail">
+                    <div class="c-card c-reserve-card">
+                      <div class="c-card-head">
+                        <div>
+                          <h2>Из чего складывается резерв</h2>
+                          <p>Обязательства до 12 января</p>
+                        </div>
+                        <span class="c-pill c-pill--calm">100% покрыто</span>
+                      </div>
+                      <div class="c-reserve-total"><strong>36 200 ₽</strong><span>на 4 платежа</span></div>
+                      <div class="c-seg-bar">
+                        <span style="width: 74.6%; background: #9adcc5"></span>
+                        <span style="width: 18%; background: #ffb48a"></span>
+                        <span style="width: 5%; background: #b9a7ff"></span>
+                        <span style="width: 2.4%; background: #5d8f85"></span>
+                      </div>
+                      <div class="c-seg-legend">
+                        <div><i style="background: #9adcc5"></i>Ипотека<b>27 000 ₽</b></div>
+                        <div><i style="background: #ffb48a"></i>Страховка<b>6 500 ₽</b></div>
+                        <div><i style="background: #b9a7ff"></i>Связь<b>1 800 ₽</b></div>
+                        <div><i style="background: #5d8f85"></i>Интернет<b>900 ₽</b></div>
+                      </div>
+                      <div class="c-formula"><b>184 500 ₽</b><span>−</span><b>36 200 ₽</b><span>=</span><em>148 300 ₽</em><span>свободно</span></div>
+                    </div>
+
+                    <div class="c-card c-templates-card">
+                      <div class="c-card-head">
+                        <div>
+                          <h2>Шаблоны платежей</h2>
+                          <p>Повторяются автоматически</p>
+                        </div>
+                        <span class="c-link">Все <svg class="ic"><use href="#i-arrow-right" /></svg></span>
+                      </div>
+                      <div class="c-templates-list">
+                        <div class="c-template">
+                          <span class="c-template-icon"><svg class="ic ic-16"><use href="#i-receipt" /></svg></span>
+                          <div><strong>Ипотека</strong><small>каждый месяц · 28 число</small></div>
+                          <b>27 000 ₽</b>
+                        </div>
+                        <div class="c-template">
+                          <span class="c-template-icon"><svg class="ic ic-16"><use href="#i-receipt" /></svg></span>
+                          <div><strong>Интернет</strong><small>каждый месяц · 30 число</small></div>
+                          <b>900 ₽</b>
+                        </div>
+                        <div class="c-template">
+                          <span class="c-template-icon is-peach"><svg class="ic ic-16"><use href="#i-receipt" /></svg></span>
+                          <div><strong>Мобильная связь</strong><small>каждый месяц · 8 число</small></div>
+                          <b>1 800 ₽</b>
+                        </div>
+                      </div>
+                      <div class="c-templates-foot"><svg class="ic"><use href="#i-sparkle" /></svg>Шаблоны создают платежи сами — вы только подтверждаете оплату.</div>
+                    </div>
+                  </div>
+                </section>
+              </main>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · НАКОПЛЕНИЯ -->
+      <section class="artboard" data-frame="savings">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">04</span> Накопления</h2>
+          <p class="artboard-meta">Цели, общий резерв и рекомендация 10% с дохода. Накопления не смешиваются со свободными деньгами.</p>
+        </div>
+        <div class="stage">
+          <div class="frame c-frame">
+            <div class="c-app">
+              <aside class="c-side">
+                <div class="c-brand">
+                  <span class="c-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-moon" /></svg></span>
+                  <span class="c-brand-text"><strong>Family Finance</strong><small>спокойно о деньгах</small></span>
+                </div>
+                <div class="c-family">
+                  <span class="c-avatars"><span class="c-av c-av--peach">А</span><span class="c-av c-av--jade">М</span></span>
+                  <span class="c-family-text"><strong>Наша семья</strong><small>2 участника</small></span>
+                  <svg class="ic ic-14"><use href="#i-chevron-down" /></svg>
+                </div>
+                <div class="c-nav-label">Бюджет</div>
+                <nav class="c-nav">
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-grid" /></svg>Обзор</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-receipt" /></svg>Платежи<span class="c-nav-badge">4</span></div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-swap" /></svg>Операции</div>
+                  <div class="c-nav-item is-active"><svg class="ic"><use href="#i-target" /></svg>Накопления</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-wallet" /></svg>Счета</div>
+                  <div class="c-nav-item"><svg class="ic"><use href="#i-users" /></svg>Семья и категории</div>
+                </nav>
+                <div class="c-side-spacer"></div>
+                <div class="c-side-quote">
+                  <svg class="ic"><use href="#i-sparkle" /></svg>
+                  <p>Откладывайте <strong>10%</strong> с каждого дохода — даже если кажется, что сейчас не до этого.</p>
+                  <span>правило нашей семьи</span>
+                </div>
+                <div class="c-user">
+                  <span class="c-av c-av--ivory">А</span>
+                  <span><strong>Аня</strong><small>Участник семьи</small></span>
+                  <div class="c-icon-btn c-icon-btn--sm"><svg class="ic ic-16"><use href="#i-logout" /></svg></div>
+                </div>
+              </aside>
+
+              <main class="c-main">
+                <header class="c-top">
+                  <div>
+                    <h1>Накопления</h1>
+                    <p class="c-top-sub">Цели и общий резерв · правило 10% с каждого дохода</p>
+                  </div>
+                  <div class="c-top-actions">
+                    <button class="c-btn c-btn--ghost" type="button"><svg class="ic"><use href="#i-plus" /></svg>Новая цель</button>
+                    <button class="c-btn c-btn--primary" type="button">Пополнить накопления</button>
+                  </div>
+                </header>
+
+                <section class="c-sav-hero">
+                  <div class="c-sav-total">
+                    <p class="c-eyebrow"><i></i> Всего накоплено</p>
+                    <strong>83 400 ₽</strong>
+                    <p><b>15 000 ₽</b> в общем резерве · <b>68 400 ₽</b> на целях</p>
+                  </div>
+                  <div class="c-sav-rec">
+                    <div class="c-sav-rec-top">
+                      <strong><svg class="ic"><use href="#i-sparkle" /></svg>Правило 10%</strong>
+                      <span>с последнего дохода 120 000 ₽</span>
+                    </div>
+                    <div class="c-sav-rec-line">
+                      <strong>12 000 ₽</strong>
+                      <span>можно отложить на цель или в резерв</span>
+                    </div>
+                    <div class="c-sav-rec-actions">
+                      <button class="c-btn c-btn--primary c-btn--sm" type="button">На цель</button>
+                      <button class="c-btn c-btn--ghost c-btn--sm" type="button">В резерв</button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="c-sav-grid">
+                  <article class="c-goal-card">
+                    <div class="c-goal-art">
+                      <svg viewBox="0 0 360 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="cTripSky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#1b3f4a" /><stop offset="1" stop-color="#295b55" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="360" height="124" fill="url(#cTripSky)" />
+                        <circle cx="272" cy="44" r="22" fill="#ffb48a" opacity=".85" />
+                        <path d="M0 100 70 62l60 28 60-38 70 44 60-26 40 22v32H0Z" fill="rgba(154,220,197,.16)" />
+                        <path d="M0 112 60 86l66 18 84-32 76 30 74-20v42H0Z" fill="rgba(10,28,33,.78)" />
+                        <path d="M0 112 60 86l66 18 84-32 76 30 74-20" fill="none" stroke="rgba(154,220,197,.35)" stroke-width="1.2" />
+                        <path d="M34 42c48-22 96-16 150-2" fill="none" stroke="rgba(242,233,220,.45)" stroke-width="1.4" stroke-dasharray="2 7" stroke-linecap="round" />
+                        <path d="m180 34 12 6-12 5 2-5.5-2-5.5Z" fill="rgba(242,233,220,.8)" />
+                        <g fill="rgba(242,233,220,.4)"><circle cx="60" cy="26" r="1.4" /><circle cx="116" cy="52" r="1" /><circle cx="320" cy="92" r="1.3" /></g>
+                      </svg>
+                      <span class="c-goal-art-tag">Отпуск · август 2027</span>
+                    </div>
+                    <div class="c-goal-body">
+                      <div class="c-goal-body-head"><h3>Отпуск</h3><span>цель 120 000 ₽</span></div>
+                      <div class="c-goal-sum"><strong>46 200 ₽</strong><span>из 120 000 ₽</span></div>
+                      <div class="c-progress is-peach"><span style="width: 38.5%"></span></div>
+                      <p class="c-goal-desc">Море, поезд и две недели без рабочих чатов.</p>
+                      <div class="c-goal-foot">
+                        <span class="c-goal-pct"><strong>38,5%</strong> осталось 73 800 ₽</span>
+                        <button class="c-goal-btn" type="button"><svg class="ic"><use href="#i-plus" /></svg>Пополнить</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="c-goal-card">
+                    <div class="c-goal-art">
+                      <svg viewBox="0 0 360 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="cShieldSky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#14313b" /><stop offset="1" stop-color="#1c4248" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="360" height="124" fill="url(#cShieldSky)" />
+                        <circle cx="76" cy="92" r="46" fill="none" stroke="rgba(154,220,197,.12)" stroke-width="1" />
+                        <circle cx="76" cy="92" r="30" fill="none" stroke="rgba(154,220,197,.1)" stroke-width="1" />
+                        <circle cx="300" cy="28" r="16" fill="rgba(154,220,197,.65)" />
+                        <path d="M180 18l54 19v33c0 26-20 41-54 52-34-11-54-26-54-52V37l54-19Z" fill="rgba(154,220,197,.13)" stroke="rgba(154,220,197,.55)" stroke-width="1.5" />
+                        <path d="m161 68 12 12 26-28" fill="none" stroke="#9adcc5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                        <g fill="rgba(255,180,138,.75)"><circle cx="276" cy="76" r="2" /><circle cx="304" cy="58" r="1.4" /><circle cx="54" cy="32" r="1.6" /></g>
+                      </svg>
+                      <span class="c-goal-art-tag">Без срока</span>
+                    </div>
+                    <div class="c-goal-body">
+                      <div class="c-goal-body-head"><h3>Подушка безопасности</h3><span>цель 50 000 ₽</span></div>
+                      <div class="c-goal-sum"><strong>22 200 ₽</strong><span>из 50 000 ₽</span></div>
+                      <div class="c-progress"><span style="width: 44.4%"></span></div>
+                      <p class="c-goal-desc">Спокойствие на случай сюрпризов — копится понемногу.</p>
+                      <div class="c-goal-foot">
+                        <span class="c-goal-pct"><strong>44,4%</strong> осталось 27 800 ₽</span>
+                        <button class="c-goal-btn" type="button"><svg class="ic"><use href="#i-plus" /></svg>Пополнить</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="c-goal-card">
+                    <div class="c-goal-art">
+                      <svg viewBox="0 0 360 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="cReserveSky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#16343b" /><stop offset="1" stop-color="#1b403e" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="360" height="124" fill="url(#cReserveSky)" />
+                        <circle cx="180" cy="66" r="50" fill="none" stroke="rgba(255,180,138,.22)" stroke-width="1.2" />
+                        <circle cx="180" cy="66" r="36" fill="none" stroke="rgba(255,180,138,.35)" stroke-width="1.2" />
+                        <circle cx="180" cy="66" r="24" fill="rgba(255,180,138,.16)" />
+                        <circle cx="180" cy="66" r="15" fill="#ffb48a" />
+                        <path d="M180 59v14M173 66h14" stroke="#173239" stroke-width="2" stroke-linecap="round" />
+                        <g fill="rgba(242,233,220,.32)"><circle cx="84" cy="40" r="1.6" /><circle cx="282" cy="82" r="1.6" /><circle cx="306" cy="38" r="1.2" /><circle cx="58" cy="88" r="1.2" /></g>
+                      </svg>
+                      <span class="c-goal-art-tag">Без цели</span>
+                    </div>
+                    <div class="c-goal-body">
+                      <div class="c-goal-body-head"><h3>Общий резерв</h3><span>в любой момент</span></div>
+                      <div class="c-goal-sum"><strong>15 000 ₽</strong><span>отложено</span></div>
+                      <div class="c-progress"><span style="width: 100%; background: rgba(255, 180, 138, 0.75)"></span></div>
+                      <p class="c-goal-desc">Деньги без конкретной цели — можно пополнить или перевести на цель.</p>
+                      <div class="c-goal-foot">
+                        <span class="c-goal-pct"><strong>Гибко</strong> без срока и цели</span>
+                        <button class="c-goal-btn" type="button"><svg class="ic"><use href="#i-plus" /></svg>Отложить</button>
+                      </div>
+                    </div>
+                  </article>
+                </section>
+
+                <section class="c-card c-history-card">
+                  <div class="c-history-head">
+                    <h2>Последние движения</h2>
+                    <span class="c-link">Вся история <svg class="ic"><use href="#i-arrow-right" /></svg></span>
+                  </div>
+                  <div class="c-history-cols"><span></span><span>Куда</span><span>Дата</span><span>Тип</span><span>Сумма</span></div>
+                  <div class="c-history-list">
+                    <div class="c-history-row">
+                      <span class="c-hist-icon"><svg class="ic"><use href="#i-plus" /></svg></span>
+                      <strong>Отпуск</strong>
+                      <span>20 декабря 2026</span>
+                      <span>Пополнение</span>
+                      <span class="c-hist-amount">+6 000 ₽</span>
+                    </div>
+                    <div class="c-history-row">
+                      <span class="c-hist-icon is-peach"><svg class="ic"><use href="#i-plus" /></svg></span>
+                      <strong>Подушка безопасности</strong>
+                      <span>12 декабря 2026</span>
+                      <span>Пополнение</span>
+                      <span class="c-hist-amount">+2 200 ₽</span>
+                    </div>
+                    <div class="c-history-row">
+                      <span class="c-hist-icon is-lilac"><svg class="ic"><use href="#i-plus" /></svg></span>
+                      <strong>Общий резерв</strong>
+                      <span>5 декабря 2026</span>
+                      <span>Пополнение</span>
+                      <span class="c-hist-amount">+1 500 ₽</span>
+                    </div>
+                    <div class="c-history-row">
+                      <span class="c-hist-icon"><svg class="ic"><use href="#i-plus" /></svg></span>
+                      <strong>Отпуск</strong>
+                      <span>1 декабря 2026</span>
+                      <span>Пополнение</span>
+                      <span class="c-hist-amount">+4 000 ₽</span>
+                    </div>
+                  </div>
+                </section>
+              </main>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · UI-КИТ -->
+      <section class="artboard" data-frame="kit">
+        <div class="artboard-head">
+          <h2 class="artboard-title"><span class="artboard-num">05</span> UI-кит и адаптация</h2>
+          <p class="artboard-meta">Токены, шрифты, компоненты и правила сетки — чтобы экраны собирались из одной системы, а не заново.</p>
+        </div>
+        <div class="stage">
+          <div class="frame c-frame">
+            <div class="c-kit">
+              <header class="c-kit-head">
+                <div>
+                  <p class="c-lora">тихий вечер</p>
+                  <h1>UI-кит · Вечерний разговор</h1>
+                </div>
+                <span>Веб-концепция C · desktop 1440 × 1024<br />Mobile-first адаптация описана в правой колонке</span>
+              </header>
+
+              <div class="c-kit-grid">
+                <div class="c-kit-col">
+                  <div class="c-kit-card">
+                    <div class="c-kit-title"><h3>Логотип и характер</h3><span>01</span></div>
+                    <div class="c-kit-brand-row">
+                      <span class="c-brand-mark"><svg viewBox="0 0 36 36"><use href="#i-moon" /></svg></span>
+                      <span><strong>Family Finance</strong><small>спокойно о деньгах</small></span>
+                    </div>
+                    <p class="c-kit-note">Месяц и точка — знак тишины и ежемесячного цикла. В шапке знак тонкий, в акцентах — нефритовый. Никаких кубков, графиков-стрелок и «финансовых» клише.</p>
+                  </div>
+
+                  <div class="c-kit-card">
+                    <div class="c-kit-title"><h3>Типографика</h3><span>Onest · Golos Text · Lora</span></div>
+                    <div class="c-type-row"><span class="c-type-display">148 300 ₽</span><span>Onest 700 · 70/70</span></div>
+                    <div class="c-type-row"><span class="c-type-h2">Ближайшие платежи</span><span>Onest 600 · 18–24</span></div>
+                    <div class="c-type-row"><span class="c-type-body">Баланс счетов, резерв и обязательства — простыми словами.</span><span>Golos Text · 12–14</span></div>
+                    <div class="c-type-row"><span class="c-type-lora">спокойного вечера</span><span>Lora Italic · только акценты</span></div>
+                    <p class="c-kit-note">Числа — с табличными цифрами и отрицательным трекингом. Курсив Lora появляется 1–2 раза на экран и никогда не несёт данные.</p>
+                  </div>
+
+                  <div class="c-kit-card">
+                    <div class="c-kit-title"><h3>Иконки</h3><span>24 px · штрих 1.7</span></div>
+                    <div class="c-kit-icons">
+                      <span class="c-kit-icon"><svg class="ic"><use href="#i-grid" /></svg></span>
+                      <span class="c-kit-icon"><svg class="ic"><use href="#i-receipt" /></svg></span>
+                      <span class="c-kit-icon"><svg class="ic"><use href="#i-swap" /></svg></span>
+                      <span class="c-kit-icon"><svg class="ic"><use href="#i-target" /></svg></span>
+                      <span class="c-kit-icon"><svg class="ic"><use href="#i-wallet" /></svg></span>
+                      <span class="c-kit-icon"><svg class="ic"><use href="#i-users" /></svg></span>
+                      <span class="c-kit-icon"><svg class="ic"><use href="#i-shield" /></svg></span>
+                      <span class="c-kit-icon"><svg class="ic"><use href="#i-sparkle" /></svg></span>
+                    </div>
+                  </div>
+
+                  <div class="c-kit-card c-kit-rhythm">
+                    <div>
+                      <div class="c-kit-title"><h3>Форма и ритм</h3><span>радиусы · отступы</span></div>
+                      <div class="c-kit-sub">Радиусы: 10 · 13 · 18 · 24</div>
+                      <div class="c-kit-radii">
+                        <span class="c-kit-radius" style="border-radius: 10px">10</span>
+                        <span class="c-kit-radius" style="border-radius: 13px">13</span>
+                        <span class="c-kit-radius" style="border-radius: 18px">18</span>
+                        <span class="c-kit-radius" style="border-radius: 24px">24</span>
+                        <span class="c-kit-radius" style="border-radius: 999px; width: 82px">pill</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="c-kit-sub">Шкала отступов: 4 · 8 · 12 · 16 · 24 · 32 · 40 · 48</div>
+                      <div class="c-kit-space">
+                        <i style="height: 8%"></i><i style="height: 17%"></i><i style="height: 25%"></i>
+                        <i style="height: 33%"></i><i style="height: 50%"></i><i style="height: 67%"></i>
+                        <i style="height: 83%"></i><i style="height: 100%"></i>
+                      </div>
+                      <div class="c-kit-space-scale"><span>4</span><span>8</span><span>12</span><span>16</span><span>24</span><span>32</span><span>40</span><span>48</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="c-kit-col">
+                  <div class="c-kit-card">
+                    <div class="c-kit-title"><h3>Цвет</h3><span>8 токенов</span></div>
+                    <div class="c-swatches">
+                      <div class="c-swatch"><i style="background: #09181d"></i><b>Ночь</b><span>#09181D</span></div>
+                      <div class="c-swatch"><i style="background: #0f242a"></i><b>Петроль</b><span>#0F242A</span></div>
+                      <div class="c-swatch"><i style="background: #17353c"></i><b>Глубина</b><span>#17353C</span></div>
+                      <div class="c-swatch"><i style="background: #f2e9dc"></i><b>Тёплый свет</b><span>#F2E9DC</span></div>
+                      <div class="c-swatch"><i style="background: #9adcc5"></i><b>Нефрит</b><span>#9ADCC5</span></div>
+                      <div class="c-swatch"><i style="background: #7bd0b4"></i><b>Нефрит+</b><span>#7BD0B4</span></div>
+                      <div class="c-swatch"><i style="background: #ffb48a"></i><b>Абрикос</b><span>#FFB48A</span></div>
+                      <div class="c-swatch"><i style="background: #7e9691"></i><b>Шалфей</b><span>#7E9691</span></div>
+                    </div>
+                  </div>
+
+                  <div class="c-kit-card">
+                    <div class="c-kit-title"><h3>Иллюстрации</h3><span>SVG · без стоков</span></div>
+                    <div class="c-kit-illus">
+                      <div class="c-kit-illus-tile">
+                        <svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                          <rect width="120" height="72" fill="#1b3f4a" />
+                          <circle cx="84" cy="24" r="11" fill="#ffb48a" opacity=".85" />
+                          <path d="M0 58 26 34l22 16 24-22 26 26 22-14v32H0Z" fill="rgba(154,220,197,.2)" />
+                          <path d="M0 66 22 50l26 10 30-16 24 18 18-8v18H0Z" fill="rgba(10,28,33,.8)" />
+                          <path d="M12 22c18-9 36-6 54-1" fill="none" stroke="rgba(242,233,220,.5)" stroke-width="1.1" stroke-dasharray="2 5" stroke-linecap="round" />
+                        </svg>
+                      </div>
+                      <div class="c-kit-illus-tile">
+                        <svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                          <rect width="120" height="72" fill="#14313b" />
+                          <circle cx="28" cy="58" r="28" fill="none" stroke="rgba(154,220,197,.14)" />
+                          <circle cx="98" cy="14" r="9" fill="rgba(154,220,197,.65)" />
+                          <path d="M60 10l18 7v12c0 10-7 15-18 19-11-4-18-9-18-19V17l18-7Z" fill="rgba(154,220,197,.14)" stroke="rgba(154,220,197,.6)" stroke-width="1.2" />
+                          <path d="m53 30 5 5 10-11" fill="none" stroke="#9adcc5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                      <div class="c-kit-illus-tile">
+                        <svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                          <rect width="120" height="72" fill="#16343b" />
+                          <circle cx="60" cy="38" r="24" fill="none" stroke="rgba(255,180,138,.22)" />
+                          <circle cx="60" cy="38" r="15" fill="none" stroke="rgba(255,180,138,.38)" />
+                          <circle cx="60" cy="38" r="9" fill="#ffb48a" />
+                          <path d="M60 34v8M56 38h8" stroke="#173239" stroke-width="1.6" stroke-linecap="round" />
+                          <circle cx="22" cy="18" r="1.3" fill="rgba(242,233,220,.4)" />
+                          <circle cx="100" cy="54" r="1.3" fill="rgba(242,233,220,.4)" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="c-kit-card c-kit-mood" style="flex: 1">
+                    <div>
+                      <div class="c-kit-title"><h3>Настроение</h3><span>тихий вечер</span></div>
+                      <p>Как будто выключили верхний свет и остались на кухне вдвоём. Ничего не кричит, цифры читаются с первого взгляда, а срочное помечено тёплым абрикосом.</p>
+                      <span class="c-lora">Деньги любят тишину.</span>
+                    </div>
+                    <div class="c-kit-mini-orbit" aria-hidden="true">
+                      <div class="c-orbit-box">
+                        <svg viewBox="0 0 440 440">
+                          <circle cx="220" cy="220" r="200" fill="none" stroke="rgba(242,233,220,.09)" stroke-width="4" />
+                          <circle cx="220" cy="220" r="160" fill="none" stroke="rgba(242,233,220,.07)" stroke-width="1.2" stroke-dasharray="2 9" />
+                          <circle cx="220" cy="220" r="200" fill="none" stroke="#9adcc5" stroke-width="4" pathLength="100" stroke-dasharray="58 42" stroke-linecap="round" transform="rotate(-90 220 220)" />
+                          <circle cx="220" cy="20" r="8" fill="#9adcc5" />
+                          <circle cx="124" cy="392" r="7" fill="#ffb48a" />
+                        </svg>
+                        <div class="c-orbit-center"><strong>18</strong><span>дней</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="c-kit-col">
+                  <div class="c-kit-card">
+                    <div class="c-kit-title"><h3>Компоненты</h3><span>состояния</span></div>
+                    <div class="c-kit-btns">
+                      <button class="c-btn c-btn--primary" type="button"><svg class="ic"><use href="#i-plus" /></svg>Операция</button>
+                      <button class="c-btn c-btn--ghost" type="button">Шаблоны</button>
+                      <button class="c-btn c-btn--primary c-btn--sm" type="button">Оплатить</button>
+                      <button class="c-btn c-btn--ghost c-btn--sm" type="button">Ещё</button>
+                    </div>
+                    <div class="c-kit-fields">
+                      <label class="c-field"><span>Email</span><div class="c-input"><svg class="ic ic-14"><use href="#i-mail" /></svg><input type="email" placeholder="anna@example.com" /></div></label>
+                      <label class="c-field"><span>Пароль · фокус</span><div class="c-input is-focus"><svg class="ic ic-14"><use href="#i-lock" /></svg><input type="password" placeholder="••••••••" /></div></label>
+                    </div>
+                    <div class="c-kit-pills">
+                      <span class="c-pill c-pill--danger">Просрочен</span>
+                      <span class="c-pill c-pill--calm">Оплачено</span>
+                      <span class="c-pill c-pill--neutral">Через 5 дней</span>
+                    </div>
+                    <div class="c-kit-progress">
+                      <div><span>Отпуск</span><b>46 200 / 120 000 ₽ · 38,5%</b></div>
+                      <div class="c-progress"><span style="width: 38.5%"></span></div>
+                    </div>
+                  </div>
+
+                  <div class="c-kit-card">
+                    <div class="c-kit-title"><h3>Сетка и адаптация</h3><span>12 колонок</span></div>
+                    <div class="c-kit-responsive" aria-hidden="true">
+                      <div class="c-kit-dev-wrap">
+                        <div class="c-kit-dev c-kit-dev--desktop"><span class="c-kit-dev-side"></span><div class="c-kit-dev-body"><b></b><i></i><i class="is-short"></i></div></div>
+                        <span>Desktop · ≥ 1280</span>
+                      </div>
+                      <div class="c-kit-dev-wrap">
+                        <div class="c-kit-dev c-kit-dev--tablet"><span class="c-kit-dev-bar"></span><div class="c-kit-dev-cols"><i></i><i></i></div></div>
+                        <span>Tablet · 768–1279</span>
+                      </div>
+                      <div class="c-kit-dev-wrap">
+                        <div class="c-kit-dev c-kit-dev--mobile"><span class="c-kit-dev-notch"></span><div class="c-kit-dev-body"><i></i></div><span class="c-kit-dev-tabs"></span></div>
+                        <span>Mobile</span>
+                      </div>
+                    </div>
+                    <div class="c-kit-meta">
+                      <div class="c-kit-meta-item">
+                        <svg class="ic"><use href="#i-grid" /></svg>
+                        <div><strong>Desktop · ≥ 1280 px</strong><span>Сайдбар 250 px, контент до 1188 px, сетка 12 колонок, отступы 32–40 px.</span></div>
+                      </div>
+                      <div class="c-kit-meta-item">
+                        <svg class="ic"><use href="#i-swap" /></svg>
+                        <div><strong>Tablet · 768–1279 px</strong><span>Сайдбар уходит в верхнее меню, карточки — в 2 колонки, герой остаётся первым.</span></div>
+                      </div>
+                      <div class="c-kit-meta-item">
+                        <svg class="ic"><use href="#i-users" /></svg>
+                        <div><strong>Mobile · &lt; 768 px</strong><span>Нижняя панель из 4 вкладок, одна колонка, липкая кнопка «+». Мобильный макет — <b>../03-vecherniy-razgovor.png</b>.</span></div>
+                      </div>
+                      <div class="c-kit-meta-item">
+                        <svg class="ic"><use href="#i-shield" /></svg>
+                        <div><strong>Доступность</strong><span>Контраст ≥ 4.5:1, фокус-кольцо нефритом, зоны нажатия ≥ 44 px, reduced-motion, суммы через Intl.</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="c-kit-card c-kit-tone">
+                    <div class="c-kit-title"><h3>Тон текста</h3><span>без давления и стыда</span></div>
+                    <div class="c-kit-tone-item">
+                      <span>Ошибка: недостаточно средств</span>
+                      <strong>На счёте пока меньше — выберите другой счёт или пополните этот.</strong>
+                    </div>
+                    <div class="c-kit-tone-item">
+                      <span>Списано 27 000 ₽</span>
+                      <strong>Ипотека оплачена. Резерв уменьшился на 27 000 ₽ — свободные деньги не изменились.</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      (() => {
+        const frameId = new URLSearchParams(location.search).get("frame");
+        const root = document.documentElement;
+        if (frameId) {
+          root.classList.add("export");
+          const target = document.querySelector(`.artboard[data-frame="${frameId}"]`);
+          if (target) {
+            document.querySelectorAll(".artboard").forEach((a) => {
+              if (a !== target) a.remove();
+            });
+          }
+          return;
+        }
+        const layout = () => {
+          document.querySelectorAll(".artboard").forEach((a) => {
+            const stage = a.querySelector(".stage");
+            if (!stage) return;
+            a.style.setProperty("--scale", String(stage.clientWidth / 1440));
+          });
+        };
+        layout();
+        window.addEventListener("resize", layout);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      })();
+    </script>
+  </body>
+</html>

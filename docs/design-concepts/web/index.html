@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Finance — веб-концепции C и D</title>
+    <link rel="stylesheet" href="../fonts/fonts.css" />
+    <style>
+      *,
+      *::before,
+      *::after { box-sizing: border-box; }
+
+      html, body { margin: 0; padding: 0; }
+
+      body {
+        background:
+          radial-gradient(900px 520px at 12% -6%, rgba(154, 220, 197, 0.16), transparent 62%),
+          radial-gradient(780px 540px at 96% 4%, rgba(140, 122, 230, 0.14), transparent 64%),
+          #e9e6df;
+        color: #1d211d;
+        font-family: "Golos Text", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      a { color: inherit; }
+
+      .g-page {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 42px 56px 72px;
+      }
+
+      .g-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+        align-items: end;
+        gap: 48px;
+        padding-bottom: 36px;
+        border-bottom: 1px solid rgba(29, 33, 29, 0.13);
+      }
+
+      .g-kicker {
+        margin: 0 0 14px;
+        color: #5b625b;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+      }
+
+      .g-hero h1 {
+        margin: 0;
+        max-width: 790px;
+        font-family: "Onest", "Segoe UI", sans-serif;
+        font-size: clamp(42px, 4.45vw, 64px);
+        font-weight: 700;
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        text-wrap: balance;
+      }
+
+      .g-hero h1 em {
+        font-family: "Lora", Georgia, serif;
+        font-size: 0.93em;
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: -0.025em;
+        color: #2f6355;
+      }
+
+      .g-lead {
+        max-width: 670px;
+        margin: 18px 0 0;
+        color: #4f5750;
+        font-size: 14.5px;
+        line-height: 1.62;
+      }
+
+      .g-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .g-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 42px;
+        padding: 0 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .g-btn:hover { transform: translateY(-1px); }
+      .g-btn .ic { width: 16px; height: 16px; }
+
+      .g-btn--ink { background: #1d211d; color: #f8f5ee; }
+      .g-btn--ink:hover { background: #2c322c; }
+
+      .g-btn--line {
+        border: 1px solid rgba(29, 33, 29, 0.15);
+        background: rgba(255, 255, 255, 0.56);
+        color: #1d211d;
+      }
+
+      .g-btn--line:hover { background: #fff; }
+
+      .g-link {
+        margin-left: 6px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid rgba(29, 33, 29, 0.24);
+        color: #4f5750;
+        font-size: 12.5px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .g-link:hover { color: #1d211d; border-color: #1d211d; }
+
+      .g-demo {
+        padding: 22px 24px 20px;
+        border: 1px solid rgba(29, 33, 29, 0.1);
+        border-radius: 26px;
+        background:
+          radial-gradient(rgba(29, 33, 29, 0.055) 1px, transparent 1.2px) 0 0 / 20px 20px,
+          rgba(250, 248, 242, 0.82);
+        box-shadow: 0 16px 40px rgba(29, 33, 29, 0.06);
+      }
+
+      .g-demo-kicker {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 16px;
+        color: #4f5750;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+
+      .g-demo-kicker i {
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #6fcaa4;
+        box-shadow: 0 0 0 4px rgba(111, 202, 164, 0.2);
+      }
+
+      .g-demo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 22px;
+      }
+
+      .g-demo-grid > div {
+        padding-top: 13px;
+        border-top: 1px solid rgba(29, 33, 29, 0.1);
+      }
+
+      .g-demo-grid > div:nth-child(-n + 2) { padding-top: 0; border-top: 0; }
+
+      .g-demo-grid span {
+        display: block;
+        color: #5b625b;
+        font-size: 10.5px;
+        font-weight: 500;
+      }
+
+      .g-demo-grid strong {
+        display: block;
+        margin-top: 4px;
+        font-family: "Onest", sans-serif;
+        font-size: 25px;
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+        white-space: nowrap;
+      }
+
+      .g-demo-grid small {
+        display: block;
+        margin-top: 4px;
+        color: #6e756e;
+        font-size: 10px;
+        line-height: 1.35;
+      }
+
+      /* ---------- направление ---------- */
+
+      .g-dir {
+        position: relative;
+        margin-top: 34px;
+        padding: 34px 36px 36px;
+        border-radius: 34px;
+        overflow: hidden;
+      }
+
+      .g-dir > * { position: relative; z-index: 1; }
+
+      .g-dir--c {
+        color: #f2e9dc;
+        background:
+          radial-gradient(760px 520px at 90% -12%, rgba(154, 220, 197, 0.17), transparent 64%),
+          radial-gradient(560px 460px at 0% 106%, rgba(255, 180, 138, 0.1), transparent 70%),
+          linear-gradient(155deg, #0d2127 0%, #0b1d22 52%, #08171b 100%);
+        box-shadow: 0 28px 64px rgba(11, 29, 34, 0.24);
+      }
+
+      .g-dir--c::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image: radial-gradient(rgba(242, 233, 220, 0.2) 1px, transparent 1.2px);
+        background-size: 30px 30px;
+        opacity: 0.34;
+        -webkit-mask-image: linear-gradient(130deg, transparent 12%, #000 100%);
+        mask-image: linear-gradient(130deg, transparent 12%, #000 100%);
+      }
+
+      .g-dir--d {
+        margin-top: 28px;
+        border: 1px solid rgba(39, 33, 61, 0.1);
+        color: #27213d;
+        background:
+          radial-gradient(rgba(108, 88, 217, 0.1) 1px, transparent 1.2px) 0 0 / 22px 22px,
+          radial-gradient(720px 500px at 100% 0%, rgba(255, 192, 138, 0.26), transparent 64%),
+          radial-gradient(640px 480px at 0% 100%, rgba(140, 122, 230, 0.19), transparent 68%),
+          #f4f1fa;
+        box-shadow: 0 24px 56px rgba(39, 33, 61, 0.1);
+      }
+
+      .g-dir-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+        align-items: end;
+        gap: 44px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid rgba(242, 233, 220, 0.14);
+      }
+
+      .g-dir--d .g-dir-head { border-bottom-color: rgba(39, 33, 61, 0.11); }
+
+      .g-dir-title {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-width: 0;
+      }
+
+      .g-letter {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 64px;
+        height: 64px;
+        border-radius: 21px;
+        font-family: "Onest", sans-serif;
+        font-size: 31px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .g-dir--c .g-letter {
+        border: 1px solid rgba(154, 220, 197, 0.32);
+        background: rgba(154, 220, 197, 0.12);
+        color: #9adcc5;
+      }
+
+      .g-dir--d .g-letter {
+        background: #6c58d9;
+        color: #fff;
+        box-shadow: 0 10px 22px rgba(108, 88, 217, 0.3);
+      }
+
+      .g-eyebrow {
+        margin: 0 0 4px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .g-dir--c .g-eyebrow { color: #9db1ac; }
+      .g-dir--d .g-eyebrow { color: #756e8e; }
+
+      .g-pill {
+        display: inline-flex;
+        align-items: center;
+        height: 21px;
+        margin-left: 8px;
+        padding: 0 9px;
+        border-radius: 999px;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        vertical-align: middle;
+      }
+
+      .g-dir--c .g-pill {
+        border: 1px solid rgba(154, 220, 197, 0.3);
+        background: rgba(154, 220, 197, 0.14);
+        color: #9adcc5;
+      }
+
+      .g-dir--d .g-pill {
+        background: #6c58d9;
+        color: #fff;
+        box-shadow: 0 4px 10px rgba(108, 88, 217, 0.25);
+      }
+
+      .g-dir h2 {
+        margin: 0;
+        font-family: "Onest", sans-serif;
+        font-size: clamp(32px, 3.1vw, 44px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+
+      .g-dir--c h2 em {
+        font-family: "Lora", Georgia, serif;
+        font-size: 1.02em;
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: -0.025em;
+        color: #9adcc5;
+      }
+
+      .g-dir--d h2 em {
+        display: inline-block;
+        margin-left: 4px;
+        font-family: "Caveat", cursive;
+        font-size: 1.24em;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: #4e3cb8;
+        transform: rotate(-2deg);
+      }
+
+      .g-dir-lead {
+        max-width: 590px;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.62;
+      }
+
+      .g-dir--c .g-dir-lead { color: #b9cbc6; }
+      .g-dir--d .g-dir-lead { color: #625a7d; }
+
+      .g-dir--c .g-dir-lead em {
+        color: #f2e9dc;
+        font-family: "Lora", Georgia, serif;
+        font-size: 15.5px;
+        font-style: italic;
+      }
+
+      .g-dir--d .g-dir-lead em {
+        color: #4e3cb8;
+        font-family: "Caveat", cursive;
+        font-size: 21px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .g-showcase {
+        display: grid;
+        grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 28px;
+        margin-top: 26px;
+      }
+
+      .g-shot {
+        position: relative;
+        display: block;
+        align-self: start;
+        border: 1px solid rgba(242, 233, 220, 0.15);
+        border-radius: 21px;
+        background: #0a1a1f;
+        box-shadow: 0 24px 54px rgba(0, 0, 0, 0.32);
+        overflow: hidden;
+        text-decoration: none;
+      }
+
+      .g-dir--d .g-shot {
+        border-color: rgba(39, 33, 61, 0.11);
+        background: #fff;
+        box-shadow: 0 22px 48px rgba(39, 33, 61, 0.13);
+      }
+
+      .g-shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1440 / 1024;
+        transition: transform 0.35s ease;
+      }
+
+      .g-shot:hover img { transform: scale(1.012); }
+
+      .g-shot-tag {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        display: inline-flex;
+        align-items: center;
+        height: 30px;
+        padding: 0 13px;
+        border: 1px solid rgba(242, 233, 220, 0.22);
+        border-radius: 999px;
+        background: rgba(7, 22, 27, 0.76);
+        color: #f2e9dc;
+        font-size: 11px;
+        font-weight: 600;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+
+      .g-dir--d .g-shot-tag {
+        border-color: rgba(39, 33, 61, 0.1);
+        background: rgba(255, 255, 255, 0.92);
+        color: #27213d;
+        box-shadow: 0 5px 14px rgba(39, 33, 61, 0.12);
+      }
+
+      .g-brief {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-self: stretch;
+        padding: 3px 0 2px;
+      }
+
+      .g-facts { margin: 0; }
+
+      .g-facts > div {
+        padding: 15px 0;
+        border-top: 1px solid rgba(242, 233, 220, 0.13);
+      }
+
+      .g-facts > div:first-child { padding-top: 0; border-top: 0; }
+      .g-facts > div:last-child { padding-bottom: 16px; }
+
+      .g-dir--d .g-facts > div { border-top-color: rgba(39, 33, 61, 0.1); }
+
+      .g-facts dt {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.035em;
+      }
+
+      .g-facts dt::before {
+        content: "";
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .g-dir--c .g-facts dt { color: #9adcc5; }
+      .g-dir--d .g-facts dt { color: #6c58d9; }
+
+      .g-facts dd {
+        margin: 6px 0 0;
+        font-size: 13px;
+        line-height: 1.52;
+      }
+
+      .g-dir--c .g-facts dd { color: #c7d6d2; }
+      .g-dir--d .g-facts dd { color: #514a6a; }
+
+      .g-facts dd b { font-weight: 600; white-space: nowrap; }
+      .g-dir--c .g-facts dd b { color: #f2e9dc; }
+      .g-dir--d .g-facts dd b { color: #27213d; }
+
+      .g-dir-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 8px;
+      }
+
+      .g-btn--jade {
+        background: #9adcc5;
+        color: #0b2024;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      }
+
+      .g-btn--jade:hover { background: #b2e7d5; }
+
+      .g-btn--outline-light {
+        border: 1px solid rgba(242, 233, 220, 0.24);
+        background: rgba(255, 255, 255, 0.04);
+        color: #f2e9dc;
+      }
+
+      .g-btn--outline-light:hover { background: rgba(255, 255, 255, 0.1); }
+
+      .g-btn--purple {
+        background: #6c58d9;
+        color: #fff;
+        box-shadow: 0 10px 22px rgba(108, 88, 217, 0.27);
+      }
+
+      .g-btn--purple:hover { background: #5d48cf; }
+
+      .g-btn--outline-ink {
+        border: 1px solid rgba(39, 33, 61, 0.15);
+        background: rgba(255, 255, 255, 0.62);
+        color: #27213d;
+      }
+
+      .g-btn--outline-ink:hover { background: #fff; }
+
+      .g-thumbs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .g-thumb {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .g-thumb-img {
+        display: block;
+        border: 1px solid rgba(242, 233, 220, 0.14);
+        border-radius: 16px;
+        background: #0a1a1f;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+        overflow: hidden;
+      }
+
+      .g-dir--d .g-thumb-img {
+        border-color: rgba(39, 33, 61, 0.1);
+        background: #fff;
+        box-shadow: 0 12px 26px rgba(39, 33, 61, 0.09);
+      }
+
+      .g-thumb-img img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1440 / 1024;
+        transition: transform 0.28s ease;
+      }
+
+      .g-thumb:hover .g-thumb-img img { transform: scale(1.025); }
+
+      .g-thumb-cap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 2px 7px;
+        padding: 0 3px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .g-thumb-cap b {
+        font-family: "Onest", sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+
+      .g-dir--c .g-thumb-cap b { color: #9adcc5; }
+      .g-dir--d .g-thumb-cap b { color: #8c7ae6; }
+
+      .g-thumb-cap small {
+        flex-basis: 100%;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.4;
+      }
+
+      .g-dir--c .g-thumb-cap small { color: #9db1ac; }
+      .g-dir--d .g-thumb-cap small { color: #756e8e; }
+
+      .g-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 28px;
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(29, 33, 29, 0.13);
+        color: #5b625b;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .g-foot span b { color: #1d211d; font-weight: 600; }
+      .g-foot a { color: #2f6355; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(47, 99, 85, 0.3); }
+
+      @media (max-width: 1120px) {
+        .g-page { padding: 34px 32px 60px; }
+        .g-hero { grid-template-columns: 1fr; gap: 28px; }
+        .g-demo { max-width: 620px; }
+        .g-dir-head { grid-template-columns: 1fr; gap: 16px; align-items: start; }
+        .g-showcase { grid-template-columns: 1fr; gap: 22px; }
+        .g-brief { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; align-items: end; }
+        .g-dir-actions { padding-top: 0; }
+      }
+
+      @media (max-width: 820px) {
+        .g-thumbs { grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+        .g-brief { display: flex; align-items: stretch; gap: 0; }
+        .g-dir-actions { padding-top: 8px; }
+      }
+
+      @media (max-width: 600px) {
+        .g-page { padding: 24px 18px 48px; }
+        .g-hero h1 { font-size: 38px; }
+        .g-lead { font-size: 13.5px; }
+        .g-demo { padding: 18px 18px 16px; border-radius: 22px; }
+        .g-demo-grid { gap: 12px 14px; }
+        .g-demo-grid strong { font-size: 21px; }
+        .g-dir { padding: 24px 18px 24px; border-radius: 26px; }
+        .g-dir-title { gap: 14px; }
+        .g-letter { width: 52px; height: 52px; border-radius: 17px; font-size: 26px; }
+        .g-dir-actions .g-btn { flex: 1 1 auto; }
+        .g-thumb-cap small { font-size: 10.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="g-page">
+      <header class="g-hero">
+        <div>
+          <p class="g-kicker">Family Finance · веб-концепции · desktop 1440 × 1024</p>
+          <h1>Два характера одного <em>семейного бюджета.</em></h1>
+          <p class="g-lead">
+            C «Вечерний разговор» и D «Семейный планер» — два desktop-направления для сайта.
+            В каждом по пять экранов: вход, обзор, платежи, накопления и UI-кит с адаптацией.
+            Цифры, сценарии и структура одинаковые: для первого запуска выбран C, а D
+            остаётся в планах как основа будущей светлой темы.
+          </p>
+          <div class="g-actions">
+            <a class="g-btn g-btn--ink" href="#c">Вариант C · Вечерний разговор</a>
+            <a class="g-btn g-btn--line" href="#d">Вариант D · Семейный планер</a>
+            <a class="g-link" href="../index.html">Мобильные A–D →</a>
+          </div>
+        </div>
+
+        <aside class="g-demo" aria-label="Демо-данные, общие для C и D">
+          <p class="g-demo-kicker"><i></i>Демо-день · пятница, 25 декабря 2026</p>
+          <div class="g-demo-grid">
+            <div><span>Свободные деньги</span><strong>148 300 ₽</strong><small>184 500 − резерв 36 200</small></div>
+            <div><span>Резерв на обязательства</span><strong>36 200 ₽</strong><small>4 платежа до 12 января</small></div>
+            <div><span>Накопления</span><strong>83 400 ₽</strong><small>15 000 + 46 200 + 22 200</small></div>
+            <div><span>Правило 10%</span><strong>12 000 ₽</strong><small>с дохода 120 000 ₽</small></div>
+          </div>
+        </aside>
+      </header>
+
+      <!-- C -->
+      <section class="g-dir g-dir--c" id="c" aria-labelledby="g-c-title">
+        <header class="g-dir-head">
+          <div class="g-dir-title">
+            <span class="g-letter" aria-hidden="true">C</span>
+            <div>
+              <p class="g-eyebrow">тёмный · собранный · вечерний<span class="g-pill">Выбрано для первого запуска</span></p>
+              <h2 id="g-c-title">Вечерний <em>разговор</em></h2>
+            </div>
+          </div>
+          <p class="g-dir-lead">
+            Как разговор на кухне при выключенном верхнем свете: <em>спокойно, по делу, без лишних слов.</em>
+            Луна задаёт цикл до дохода, нефрит держит акценты, тёплый свет не слепит.
+          </p>
+        </header>
+
+        <div class="g-showcase">
+          <a class="g-shot" href="./c/02-dashboard.png" target="_blank" rel="noopener" aria-label="Открыть экран «Обзор» концепции C в полном размере">
+            <img src="./c/02-dashboard.png" alt="Концепция C, экран «Обзор»: боковое меню, свободные деньги 148 300 ₽, лунный циферблат, платежи и накопления" width="1440" height="1024" />
+            <span class="g-shot-tag">02 · Обзор</span>
+          </a>
+
+          <aside class="g-brief">
+            <dl class="g-facts">
+              <div>
+                <dt>Настроение</dt>
+                <dd>Тихий вечер, глубокий петроль, мягкое свечение луны и только один тёплый акцент для срочного.</dd>
+              </div>
+              <div>
+                <dt>Типографика</dt>
+                <dd><b>Onest</b> для сумм, <b>Golos Text</b> для текста, <b>Lora Italic</b> — 1–2 редакторские фразы на экран.</dd>
+              </div>
+              <div>
+                <dt>Композиция</dt>
+                <dd>Боковое меню 250 px, лунный циферблат «18 дней до дохода» и вертикальная лента обязательств.</dd>
+              </div>
+              <div>
+                <dt>Адаптация</dt>
+                <dd>На планшете меню уходит наверх, на телефоне — нижние вкладки и одна колонка. Мобильный макет — <b>03-vecherniy-razgovor.png</b>.</dd>
+              </div>
+            </dl>
+            <div class="g-dir-actions">
+              <a class="g-btn g-btn--jade" href="./concept-c.html">
+                Открыть доску C
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16" /><path d="m14 6 6 6-6 6" /></svg>
+              </a>
+              <a class="g-btn g-btn--outline-light" href="./concept-c.html?frame=kit">UI-кит и адаптация</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="g-thumbs">
+          <a class="g-thumb" href="./c/01-login.png" target="_blank" rel="noopener">
+            <span class="g-thumb-img"><img src="./c/01-login.png" alt="Концепция C, экран входа" loading="lazy" width="1440" height="1024" /></span>
+            <span class="g-thumb-cap"><b>01</b>Вход<small>форма справа, лунный циферблат и карточка свободных денег</small></span>
+          </a>
+          <a class="g-thumb" href="./c/03-payments.png" target="_blank" rel="noopener">
+            <span class="g-thumb-img"><img src="./c/03-payments.png" alt="Концепция C, экран платежей" loading="lazy" width="1440" height="1024" /></span>
+            <span class="g-thumb-cap"><b>03</b>Платежи<small>лента обязательств, разбор резерва и шаблоны</small></span>
+          </a>
+          <a class="g-thumb" href="./c/04-savings.png" target="_blank" rel="noopener">
+            <span class="g-thumb-img"><img src="./c/04-savings.png" alt="Концепция C, экран накоплений" loading="lazy" width="1440" height="1024" /></span>
+            <span class="g-thumb-cap"><b>04</b>Накопления<small>три копилки, правило 10% и история движений</small></span>
+          </a>
+          <a class="g-thumb" href="./c/05-kit.png" target="_blank" rel="noopener">
+            <span class="g-thumb-img"><img src="./c/05-kit.png" alt="Концепция C, UI-кит" loading="lazy" width="1440" height="1024" /></span>
+            <span class="g-thumb-cap"><b>05</b>UI-кит<small>токены, типографика, иконки, сетка и адаптация</small></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- D -->
+      <section class="g-dir g-dir--d" id="d" aria-labelledby="g-d-title">
+        <header class="g-dir-head">
+          <div class="g-dir-title">
+            <span class="g-letter" aria-hidden="true">D</span>
+            <div>
+              <p class="g-eyebrow">светлый · тёплый · бумажный<span class="g-pill">В будущем · светлая тема</span></p>
+              <h2 id="g-d-title">Семейный <em>планер</em></h2>
+            </div>
+          </div>
+          <p class="g-dir-lead">
+            Общий блокнот на кухонном столе: светлая бумага в точку, лавандовая закладка свободных денег,
+            персиковые и мятные стикеры. <em>Тепло, но без детскости.</em>
+          </p>
+        </header>
+
+        <div class="g-showcase">
+          <a class="g-shot" href="./d/02-dashboard.png" target="_blank" rel="noopener" aria-label="Открыть экран «Обзор» концепции D в полном размере">
+            <img src="./d/02-dashboard.png" alt="Концепция D, экран «Обзор»: верхнее меню, недельная лента 21–27 декабря, закладка свободных денег 148 300 ₽, платежи, цели и правило 10%" width="1440" height="1024" />
+            <span class="g-shot-tag">02 · Обзор</span>
+          </a>
+
+          <aside class="g-brief">
+            <dl class="g-facts">
+              <div>
+                <dt>Настроение</dt>
+                <dd>Светлая бумага, лаванда, персик и мята, лёгкие тени и ощущение живого блокнота, который ведут вдвоём.</dd>
+              </div>
+              <div>
+                <dt>Типографика</dt>
+                <dd><b>Onest</b> для сумм и заголовков, <b>Golos Text</b> для текста, <b>Caveat</b> — только для рукописных пометок.</dd>
+              </div>
+              <div>
+                <dt>Композиция</dt>
+                <dd>Верхнее меню 74 px, недельная лента 21–27 декабря, закладка свободных денег, цели и тёплая карточка «Правило 10%».</dd>
+              </div>
+              <div>
+                <dt>Адаптация</dt>
+                <dd>На планшете правая колонка уходит под основную, на телефоне — нижние вкладки и одна колонка. Мобильный макет — <b>04-semeynyy-planer.png</b>.</dd>
+              </div>
+            </dl>
+            <div class="g-dir-actions">
+              <a class="g-btn g-btn--purple" href="./concept-d.html">
+                Открыть доску D
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16" /><path d="m14 6 6 6-6 6" /></svg>
+              </a>
+              <a class="g-btn g-btn--outline-ink" href="./concept-d.html?frame=kit">UI-кит и адаптация</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="g-thumbs">
+          <a class="g-thumb" href="./d/01-login.png" target="_blank" rel="noopener">
+            <span class="g-thumb-img"><img src="./d/01-login.png" alt="Концепция D, экран входа" loading="lazy" width="1440" height="1024" /></span>
+            <span class="g-thumb-cap"><b>01</b>Вход<small>форма слева, справа — живой планер со стикерами и растением</small></span>
+          </a>
+          <a class="g-thumb" href="./d/03-payments.png" target="_blank" rel="noopener">
+            <span class="g-thumb-img"><img src="./d/03-payments.png" alt="Концепция D, экран платежей" loading="lazy" width="1440" height="1024" /></span>
+            <span class="g-thumb-cap"><b>03</b>Платежи<small>таблица обязательств, разбор резерва и карточка шаблонов</small></span>
+          </a>
+          <a class="g-thumb" href="./d/04-savings.png" target="_blank" rel="noopener">
+            <span class="g-thumb-img"><img src="./d/04-savings.png" alt="Концепция D, экран накоплений" loading="lazy" width="1440" height="1024" /></span>
+            <span class="g-thumb-cap"><b>04</b>Накопления<small>цели с иллюстрациями, общий резерв, правило 10% и история</small></span>
+          </a>
+          <a class="g-thumb" href="./d/05-kit.png" target="_blank" rel="noopener">
+            <span class="g-thumb-img"><img src="./d/05-kit.png" alt="Концепция D, UI-кит" loading="lazy" width="1440" height="1024" /></span>
+            <span class="g-thumb-cap"><b>05</b>UI-кит<small>бренд, цвет, иллюстрации, компоненты и адаптация</small></span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="g-foot">
+        <span><b>Family Finance · 2026.</b> Демо-числа и сценарии в C и D совпадают — сравниваем только характер.</span>
+        <span><a href="./concept-c.html">Доска C</a> · <a href="./concept-d.html">Доска D</a> · <a href="../index.html">Мобильные A–D</a></span>
+      </footer>
+    </main>
+  </body>
+</html>
