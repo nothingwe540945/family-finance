@@ -8,5 +8,6 @@ import { SavingsService } from './savings.service.js';
   imports: [PrismaModule, AuthModule],
   controllers: [SavingsController],
   providers: [SavingsService],
+  exports: [SavingsService],
 })
 export class SavingsModule {}

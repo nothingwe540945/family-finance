@@ -6,6 +6,7 @@ import { AccountsModule } from './modules/accounts/accounts.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { BudgetsModule } from './modules/budgets/budgets.module.js';
 import { CategoriesModule } from './modules/categories/categories.module.js';
+import { DashboardModule } from './modules/dashboard/dashboard.module.js';
 import { FamilyModule } from './modules/family/family.module.js';
 import { PaymentTemplatesModule } from './modules/payment-template/payment-templates.module.js';
 import { PaymentsModule } from './modules/payment/payments.module.js';
@@ -30,6 +31,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
     ReservationsModule,
     BudgetsModule,
     SavingsModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],

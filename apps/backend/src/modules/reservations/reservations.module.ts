@@ -9,5 +9,6 @@ import { ReservationsService } from './reservations.service.js';
   imports: [PrismaModule, AuthModule, AccountsModule],
   controllers: [ReservationsController],
   providers: [ReservationsService],
+  exports: [ReservationsService],
 })
 export class ReservationsModule {}
