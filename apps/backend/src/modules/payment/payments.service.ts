@@ -6,6 +6,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { CreatePaymentPartDto } from '../../common/dto/create-payment-part.dto.js';
+import { CreatePaymentDto } from '../../common/dto/create-payment.dto.js';
+import { UpdatePaymentStatusDto } from '../../common/dto/update-payment-status.dto.js';
 import { JwtPayload } from '../../common/types/jwt-payload.interface.js';
 import { getNextDueDate } from '../../common/utils/get-next-due-date.js';
 import { Prisma } from '../../generated/prisma/client.js';
@@ -282,5 +284,69 @@ export class PaymentsService {
 
       throw error;
     }
+  }
+
+  async createPayment(data: CreatePaymentDto, user: JwtPayload) {
+    if (data.categoryId) {
+      const category = await this.prisma.category.findFirst({
+        where: {
+          id: data.categoryId,
+          familyId: user.familyId,
+          type: 'EXPENSE',
+          isActive: true,
+        },
+      });
+
+      if (!category) {
+        throw new NotFoundException('Категория не найдена');
+      }
+    }
+
+    const dueDate = new Date(`${data.dueDate.slice(0, 10)}T00:00:00.000Z`);
+
+    return this.prisma.payment.create({
+      data: {
+        familyId: user.familyId,
+        name: data.name,
+        amount: data.amount,
+        categoryId: data.categoryId ?? null,
+        originalDueDate: new Date(dueDate),
+        dueDate: new Date(dueDate),
+      },
+    });
+  }
+
+  async updatePaymentStatus(
+    id: string,
+    data: UpdatePaymentStatusDto,
+    user: JwtPayload,
+  ) {
+    const payment = await this.prisma.payment.findFirst({
+      where: {
+        id,
+        familyId: user.familyId,
+      },
+    });
+
+    if (!payment) {
+      throw new NotFoundException('Платёж не найден');
+    }
+
+    if (
+      payment.status === 'PAID' ||
+      payment.status === 'SKIPPED' ||
+      payment.status === 'CANCELLED'
+    ) {
+      throw new ConflictException('Статус платежа не подходит');
+    }
+
+    return await this.prisma.payment.update({
+      where: {
+        id: payment.id,
+      },
+      data: {
+        status: data.status,
+      },
+    });
   }
 }
