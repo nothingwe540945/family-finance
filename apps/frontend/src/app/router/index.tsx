@@ -1,15 +1,36 @@
-import { createBrowserRouter } from "react-router-dom";
-import LoginPage from "@/pages/login/LoginPage";
+import { GuestRoute, ProtectedRoute } from "@/features/auth/RouteGuards";
 import DashboardPage from "@/pages/dashboard/DashboardPage";
+import InvitePage from "@/pages/invite/InvitePage";
+import LoginPage from "@/pages/login/LoginPage";
+import RegisterPage from "@/pages/register/RegisterPage";
+import { createBrowserRouter } from "react-router-dom";
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <DashboardPage />,
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: "/",
+        element: <DashboardPage />,
+      },
+    ],
   },
   {
-    path: "/login",
-    element: <LoginPage />,
+    element: <GuestRoute />,
+    children: [
+      {
+        path: "/login",
+        element: <LoginPage />,
+      },
+      {
+        path: "/register",
+        element: <RegisterPage />,
+      },
+      {
+        path: "/invite",
+        element: <InvitePage />,
+      },
+    ],
   },
 ]);
 
