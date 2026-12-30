@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { DashboardHero } from "@/features/dashboard/components/DashboardHero";
+import { MonthCard } from "@/features/dashboard/components/MonthCard";
+import { ObligationsSection } from "@/features/dashboard/components/ObligationsSection";
+import { SavingsCard } from "@/features/dashboard/components/SavingsCard";
 import { useDashboard } from "@/features/dashboard/hooks/useDashboard";
-import { formatDate, formatMoney } from "@/shared/lib/formatters";
 
 function DashboardPage() {
   const { user, logout } = useAuth();
@@ -53,79 +55,20 @@ function DashboardPage() {
               reserved={data.reserved}
               periodEnd={data.periodEnd}
             />
-            <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card p-5">
-                <dt className="text-xs leading-normal text-muted-foreground">
-                  Доходы за месяц
-                </dt>
-                <dd className="m-0 font-display text-2xl leading-none font-semibold tracking-[-0.02em] text-foreground">
-                  {formatMoney(data.month.income)}
-                </dd>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+              <ObligationsSection obligations={data.obligations} />
+              <div className="flex min-w-0 flex-col gap-6">
+                <MonthCard
+                  income={data.month.income}
+                  expense={data.month.expense}
+                />
+                <SavingsCard
+                  total={data.savings.total}
+                  reserve={data.savings.reserve}
+                  goals={data.savings.goals}
+                />
               </div>
-              <div className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card p-5">
-                <dt className="text-xs leading-normal text-muted-foreground">
-                  Расходы за месяц
-                </dt>
-                <dd className="m-0 font-display text-2xl leading-none font-semibold tracking-[-0.02em] text-foreground">
-                  {formatMoney(data.month.expense)}
-                </dd>
-              </div>
-              <div className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card p-5">
-                <dt className="text-xs leading-normal text-muted-foreground">
-                  Накопления
-                </dt>
-                <dd className="m-0 font-display text-2xl leading-none font-semibold tracking-[-0.02em] text-foreground">
-                  {formatMoney(data.savings.total)}
-                </dd>
-              </div>
-              <div className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card p-5">
-                <dt className="text-xs leading-normal text-muted-foreground">
-                  Резерв накоплений
-                </dt>
-                <dd className="m-0 font-display text-2xl leading-none font-semibold tracking-[-0.02em] text-foreground">
-                  {formatMoney(data.savings.reserve)}
-                </dd>
-              </div>
-            </dl>
-
-            <section
-              aria-labelledby="obligations-title"
-              className="flex flex-col gap-3"
-            >
-              <h3
-                id="obligations-title"
-                className="font-display text-lg font-semibold tracking-[-0.02em] text-foreground"
-              >
-                Обязательства
-              </h3>
-              {data.obligations.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border bg-card/60 px-5 py-8 text-center text-sm text-muted-foreground">
-                  Нет предстоящих обязательств
-                </p>
-              ) : (
-                <ul className="m-0 flex list-none flex-col divide-y divide-border overflow-hidden rounded-lg border border-border bg-card p-0">
-                  {data.obligations.map((item) => (
-                    <li
-                      key={item.id}
-                      className="grid gap-x-4 gap-y-1 px-4 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center"
-                    >
-                      <p className="font-medium wrap-break-word text-foreground">
-                        {item.name}
-                      </p>
-                      <time
-                        dateTime={item.dueDate}
-                        className="text-xs text-muted-foreground sm:text-right"
-                      >
-                        {formatDate(item.dueDate)}
-                      </time>
-                      <p className="font-display text-base font-semibold tracking-[-0.02em] whitespace-nowrap text-foreground">
-                        {formatMoney(item.remaining)}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
+            </div>
           </div>
         )}
       </div>

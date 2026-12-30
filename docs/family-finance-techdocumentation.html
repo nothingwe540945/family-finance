@@ -748,10 +748,10 @@
 │     │  ├─ app/                 # providers/QueryProvider, router/index
 │     │  ├─ components/          # layout/AuthLayout, ui/button
 │     │  ├─ features/auth/       # AuthProvider, RouteGuards, api, lib, types
-│     │  ├─ features/dashboard/  # api/dashboardApi, hooks/useDashboard, types
+│     │  ├─ features/dashboard/  # api, hooks, components (Hero, Obligations, Month, Savings), types
 │     │  ├─ pages/               # login, register, invite, dashboard
 │     │  ├─ shared/api/          # http.ts, tokenStore.ts
-│     │  ├─ shared/lib/          # formatters.ts (Intl для сумм и дат)
+│     │  ├─ shared/lib/          # formatters.ts (Intl: суммы, даты, день, месяц)
 │     │  ├─ assets/fonts/        # Onest, Golos Text, Lora
 │     │  └─ index.css            # Tailwind v4, шрифты, токены темы
 │     └─ vite.config.ts          # alias @, proxy /api → localhost:4000
@@ -1870,8 +1870,9 @@ npx prisma generate</code></pre>
                 <tr>
                   <td><code>/</code></td>
                   <td>
-                    <code>DashboardPage</code> — сводка <code>GET /dashboard</code>:
-                    карточки показателей, обязательства, состояния загрузки и
+                    <code>DashboardPage</code> — сводка
+                    <code>GET /dashboard</code>: hero, две колонки (обязательства
+                    и доходы/расходы с накоплениями), состояния загрузки и
                     ошибки; email и кнопка «Выйти»
                   </td>
                   <td><code>ProtectedRoute</code></td>
@@ -1978,17 +1979,45 @@ npx prisma generate</code></pre>
             <li>
               <code>shared/lib/formatters.ts</code> — <code>formatMoney</code>
               (ru-RU, RUB, перевод строки в <code>Number</code> только для
-              отображения) и <code>formatDate</code> (ru-RU, фиксированный
+              отображения), <code>formatDate</code> (ru-RU, фиксированный
               <code>timeZone: 'UTC'</code>, чтобы календарные даты не сдвигались
-              в браузерах с отрицательным смещением).
+              в браузерах с отрицательным смещением), <code>formatDay</code> и
+              <code>formatMonthShort</code> (короткий месяц без точки, как
+              «дек») для бейджа даты.
             </li>
             <li>
-              <code>DashboardPage</code> — шапка с email и выходом, карточки
-              показателей через <code>&lt;dl&gt;</code>, обязательства в
-              отдельной <code>&lt;section&gt;</code> с
-              <code>&lt;ul&gt;</code> и <code>&lt;time&gt;</code>, пустое
-              состояние, состояния загрузки и ошибки. Вёрстка адаптивная
-              (1/2/4 колонки).
+              <code>DashboardPage</code> — шапка с email и выходом, состояния
+              загрузки/ошибки, <code>DashboardHero</code> и сетка из двух
+              колонок с <code>lg</code>: слева обязательства, справа
+              <code>MonthCard</code> и <code>SavingsCard</code>; до <code>lg</code>
+              блоки идут в одну колонку. Данные передаются в компоненты узкими
+              пропсами.
+            </li>
+            <li>
+              <code>DashboardHero</code> — свободные деньги, строка «Баланс −
+              резерв», обратный отсчёт до <code>periodEnd</code> (число дней и
+              дата в <code>&lt;time&gt;</code>) или заглушка, если дата не
+              задана. Дни считаются в UTC по календарным датам (хелпер
+              <code>daysUntil</code>), отрицательная разница обрезается до нуля.
+            </li>
+            <li>
+              <code>ObligationsSection</code> — список платежей: бейдж даты
+              (число и короткий месяц без точки, 48×50), название, бейдж
+              «Частично оплачен» при
+              статусе <code>PARTIALLY_PAID</code>, остаток; пустое состояние
+              «Нет предстоящих обязательств».
+            </li>
+            <li>
+              <code>MonthCard</code> — доходы и расходы месяца, полоса доли
+              расходов от доходов (<code>role="progressbar"</code>; при доходе
+              ≤ 0 доля равна 0, значение ограничено 0–100) и остаток
+              <code>income − expense</code>.
+            </li>
+            <li>
+              <code>SavingsCard</code> — итог накоплений, цели с прогрессом
+              <code>saved / targetAmount</code> (процент ограничен 0–100, при
+              цели ≤ 0 равен 0), пустое состояние «Целей пока нет» и строка
+              общего резерва.
             </li>
           </ul>
         </section>
